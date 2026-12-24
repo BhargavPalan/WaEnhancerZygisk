@@ -98,7 +98,7 @@ object FeatureLoader : BaseHooker() {
             WaeLog.log("Custom KeyBox is Injected")
         }
 
-        WaeLog.log(versionName)
+        WaeLog.log("WhatsApp version: ${versionName.ifEmpty { "unknown" }}")
         currentVersion = versionName
         CrashHandler.install(application, versionName)
         supportedVersions = application.resources.getStringArray(supportedVersionsRes(application)).toList()

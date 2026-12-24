@@ -8,6 +8,7 @@ import android.view.WindowManager
 import com.highcapable.kavaref.KavaRef.Companion.resolve
 import com.v7878.zygisk.ZygoteLoader
 import com.wmods.wppenhacer.App
+import com.wmods.wppenhacer.BuildConfig
 import com.wmods.wppenhacer.hook.HookBridge
 import com.wmods.wppenhacer.hook.HookEnv
 import com.wmods.wppenhacer.hook.PackageParam
@@ -18,6 +19,7 @@ import com.wmods.wppenhacer.xposed.bridge.ScopeHook
 import com.wmods.wppenhacer.xposed.core.FeatureLoader
 import com.wmods.wppenhacer.xposed.core.patch.GlobalResourceHooker
 import com.wmods.wppenhacer.xposed.downgrade.Patch
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 
 /**
@@ -48,6 +50,14 @@ object ZygiskEntry {
         val processName = runCatching { ZygoteLoader.getProcessName() }.getOrDefault("")
         HookEnv.packageName = packageName
         HookEnv.processName = processName
+
+        if (ModuleSafety.isSafeMode()) {
+            ModuleSafety.logSafeMode(packageName, processName)
+            return
+        }
+
+        val process = processName.ifEmpty { packageName.ifEmpty { "unknown" } }
+        WaeLog.log("WaEnhancer ${BuildConfig.VERSION_NAME} starting in $process")
 
         if (packageName == PACKAGE_SYSTEM) {
             installSystemServerHooks()

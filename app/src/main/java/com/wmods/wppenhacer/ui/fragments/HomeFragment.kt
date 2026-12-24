@@ -54,6 +54,8 @@ class HomeFragment : BaseFragment() {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
     private var wppStatusReceiver: BroadcastReceiver? = null
+    private var wppRestartToken = 0
+    private var businessRestartToken = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -96,8 +98,8 @@ class HomeFragment : BaseFragment() {
 
         binding.rebootBtn.setOnClickListener { view ->
             animateClick(view)
+            showRestartingWpp()
             App.instance.restartApp(FeatureLoader.PACKAGE_WPP)
-            disableWpp()
         }
 
         binding.scrollDiagBtn.setOnClickListener { view ->
@@ -111,8 +113,8 @@ class HomeFragment : BaseFragment() {
 
         binding.rebootBtn2.setOnClickListener { view ->
             animateClick(view)
+            showRestartingBusiness()
             App.instance.restartApp(FeatureLoader.PACKAGE_BUSINESS)
-            disableBusiness()
         }
 
         binding.exportBtn.setOnClickListener { view ->
@@ -490,6 +492,38 @@ class HomeFragment : BaseFragment() {
                 )
             )
         }
+    }
+
+    private fun showRestartingBusiness() {
+        val token = ++businessRestartToken
+        binding.statusIcon3.setImageResource(R.drawable.ic_round_update_24)
+        binding.statusTitle3.setText(R.string.restarting_business)
+        binding.statusSummary3.setText(R.string.restarting_business_summary)
+        binding.statusSummary3.visibility = View.VISIBLE
+        binding.status3.getChildAt(0).setBackgroundResource(R.drawable.gradient_update)
+        binding.rebootBtn2.visibility = View.GONE
+        binding.root.postDelayed({
+            if (!isAdded || _binding == null || token != businessRestartToken) return@postDelayed
+            if (binding.statusTitle3.text?.toString() == getString(R.string.restarting_business)) {
+                disableBusiness()
+            }
+        }, 20000)
+    }
+
+    private fun showRestartingWpp() {
+        val token = ++wppRestartToken
+        binding.statusIcon2.setImageResource(R.drawable.ic_round_update_24)
+        binding.statusTitle2.setText(R.string.restarting_whatsapp)
+        binding.statusSummary1.setText(R.string.restarting_whatsapp_summary)
+        binding.statusSummary1.visibility = View.VISIBLE
+        binding.status2.getChildAt(0).setBackgroundResource(R.drawable.gradient_update)
+        binding.rebootBtn.visibility = View.GONE
+        binding.root.postDelayed({
+            if (!isAdded || _binding == null || token != wppRestartToken) return@postDelayed
+            if (binding.statusTitle2.text?.toString() == getString(R.string.restarting_whatsapp)) {
+                disableWpp()
+            }
+        }, 20000)
     }
 
     private fun disableBusiness() {

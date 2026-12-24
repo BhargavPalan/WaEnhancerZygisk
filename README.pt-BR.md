@@ -160,9 +160,31 @@ O WaEnhancer é um **módulo Zygisk independente** e não requer LSPosed, Xposed
 Cada ZIP do módulo contém `module.prop`, a biblioteca nativa Zygisk de cada ABI em `zygisk/`, os arquivos dex do módulo e o APK correspondente em `apk/`.
 
 ### Releases e tags
-As releases são publicadas a partir de tags no formato `v<versão>` iguais a `moduleVersion` em `app/build.gradle.kts` (por exemplo `v1.7.1`). Enviar essa tag executa o workflow de release e publica os APKs e as três variantes de ZIP Zygisk na página de [Releases](https://github.com/BhargavPalan/WaEnhancerZygisk/releases). O verificador de atualizações do app lê a release mais recente e usa a maior tag de versão como alternativa quando não existe release.
+As releases são publicadas a partir de tags no formato `v<versão>` iguais a `moduleVersion` em `app/build.gradle.kts` (por exemplo `v1.7.2`). Enviar essa tag executa o workflow de release e publica os APKs e as três variantes de ZIP Zygisk na página de [Releases](https://github.com/BhargavPalan/WaEnhancerZygisk/releases). O verificador de atualizações do app lê a release mais recente e usa a maior tag de versão como alternativa quando não existe release.
 ### O que é instalado
 Os APKs são estritamente o app de configurações/módulo do WaEnhancer, **não** um aplicativo WhatsApp modificado. Todas as modificações são feitas dinamicamente na memória do WhatsApp no seu dispositivo.
+
+## Proteção contra bootloop
+
+O WaEnhancer mantém um contador de tentativas de boot no diretório do módulo e o incrementa no `post-fs-data` antes de o módulo ser carregado. Quando o Android termina de iniciar (`sys.boot_completed=1`), o `service.sh` limpa o contador. Se três tentativas seguidas não concluírem o boot, ou o `system_server` reiniciar três vezes no mesmo boot, o módulo cria `.wae_safe` e `disable` e permanece inativo.
+
+Arquivos de estado em `/data/adb/modules/com.wmods.wppenhacer/`:
+
+| Arquivo | Significado |
+| --- | --- |
+| `.wae_boot_count` | contador da tentativa de boot atual |
+| `.wae_framework_restarts` | reinícios do `system_server` detectados no boot atual |
+| `.wae_guard.log` | eventos da proteção de boot |
+| `.wae_safe` | marcador de modo seguro: o módulo fica inativo |
+| `disable` | flag do gerenciador: o módulo não é carregado |
+
+Recuperação: reinstale o ZIP do módulo ou apague `disable`, `.wae_safe`, `.wae_boot_count`, `.wae_framework_restarts` e `.wae_guard.log` de `/data/adb/modules/com.wmods.wppenhacer/` e reinicie.
+
+## Diagnóstico
+
+- Toque no botão **Ação** do módulo no KernelSU/FinaSU/APatch/Magisk para ver o estado do módulo, o log da proteção de boot e os logs recentes do WaEnhancer.
+- Execute `su -c sh /data/adb/modules/com.wmods.wppenhacer/report.sh` para gerar um relatório de diagnóstico em `/data/local/tmp/WaEnhancer-report-*.txt`. Copie com `adb pull <caminho>` e revise antes de compartilhar.
+- Os logs do módulo usam a tag `WaEnhancer` do logcat e também são gravados pelo `service.sh` em `/data/adb/modules/com.wmods.wppenhacer/wae.log` (com rotação para `wae.old.log` do boot anterior), sobrevivendo a buffers pequenos do logcat.
 
 ## Compilando a partir do código-fonte
 

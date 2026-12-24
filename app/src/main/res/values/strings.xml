@@ -129,6 +129,10 @@
     <string name="version_s">Version %s</string>
     <string name="module_disabled">Module disabled</string>
     <string name="whatsapp_in_background">WhatsApp in background</string>
+    <string name="restarting_whatsapp">Restarting WhatsApp…</string>
+    <string name="restarting_whatsapp_summary">Waiting for WhatsApp to start</string>
+    <string name="restarting_business">Restarting WhatsApp Business…</string>
+    <string name="restarting_business_summary">Waiting for WhatsApp Business to start</string>
     <string name="whatsapp_is_not_running_or_has_not_been_activated_in_zygisk">WhatsApp is not running or has not been activated in Zygisk</string>
     <string name="business_is_not_running_or_has_not_been_activated_in_zygisk">Business is not running or has not been activated in Zygisk</string>
     <string name="restart_wpp">It is necessary to restart WhatsApp for the changes in Wa Enhancer to take effect.\n\nDo you want to restart?</string>

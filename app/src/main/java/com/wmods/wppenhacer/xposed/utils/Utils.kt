@@ -89,7 +89,13 @@ object Utils {
         val mainIntent = Intent.makeRestartActivityTask(componentName)
         mainIntent.setPackage(context.packageName)
         context.startActivity(mainIntent)
-        Runtime.getRuntime().exit(0)
+        Thread {
+            try {
+                Thread.sleep(300)
+            } catch (_: InterruptedException) {
+            }
+            Runtime.getRuntime().exit(0)
+        }.start()
         return true
     }
 

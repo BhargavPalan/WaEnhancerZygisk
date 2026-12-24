@@ -28,7 +28,7 @@ body:
     id: wae_version
     attributes:
       label: WaEnhancer version
-      description: Shown on the WaEnhancer home screen, e.g. 1.7.1 (v1.7.1).
+      description: Shown on the WaEnhancer home screen, e.g. 1.7.2 (v1.7.2).
     validations:
       required: true
   - type: dropdown
@@ -97,6 +97,7 @@ body:
         - **"Error detected" dialog**: tap **Copy to clipboard** and paste here.
         - **WhatsApp crash report** screen shown by WaEnhancer after a crash: copy the whole text.
         - **Root Diagnostics** output from the WaEnhancer home screen.
+        - **Module report**: run `su -c sh /data/adb/modules/com.wmods.wppenhacer/report.sh` and attach `/data/local/tmp/WaEnhancer-report-*.txt`.
         - **Zygisk manager logs**: save the module/Zygisk log from your root manager or Zygisk provider and attach it here.
         Large logs can be attached as a .txt or .zip file.
       render: shell

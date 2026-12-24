@@ -14,7 +14,7 @@ plugins {
     alias(libs.plugins.zygoteloader)
 }
 
-val moduleVersion = "1.7.1"
+val moduleVersion = "1.7.2"
 val gitCommit = runCatching {
     val process = ProcessBuilder("git", "rev-parse", "--short=8", "HEAD")
         .directory(rootProject.projectDir)
@@ -51,7 +51,7 @@ android {
         minSdk = 28
         //noinspection OldTargetApi
         targetSdk = 34
-        versionCode = 171
+        versionCode = 172
         versionName = moduleVersion
         buildConfigField("String", "GIT_COMMIT", "\"$gitCommit\"")
         multiDexEnabled = true
@@ -303,10 +303,17 @@ zygisk {
     attachNativeLibs = true
     includeModuleApk = false
     moduleFiles("customize.d", "src/magisk/customize.d")
+    moduleFiles(
+        "",
+        "src/magisk/post-fs-data.sh",
+        "src/magisk/service.sh",
+        "src/magisk/action.sh",
+        "src/magisk/report.sh"
+    )
     setGenerateChecksums(true)
     hotInstall = false
     property("version", moduleVersion)
-    property("versionCode", "171")
+    property("versionCode", "172")
     property("url", "https://github.com/BhargavPalan/WaEnhancerZygisk")
 }
 

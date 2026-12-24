@@ -11,13 +11,18 @@ object WaeLog {
         if (obj is Throwable) {
             error(obj.message ?: obj.javaClass.name, obj)
         } else {
-            debug(obj.toString())
+            info(obj.toString())
         }
     }
 
     @JvmStatic
     fun log(message: String, throwable: Throwable? = null) {
-        if (throwable != null) error(message, throwable) else debug(message)
+        if (throwable != null) error(message, throwable) else info(message)
+    }
+
+    @JvmStatic
+    fun info(msg: String, e: Throwable? = null) {
+        if (e != null) Log.i(TAG, msg, e) else Log.i(TAG, msg)
     }
 
     @JvmStatic

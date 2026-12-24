@@ -1,13 +1,15 @@
 [NEW]
-* Standalone Zygisk module: no LSPosed, Xposed or YukiHook required
-* Zygisk ZIP variants for WhatsApp, WhatsApp Business and both apps, with automatic APK installation
-* Added support for WhatsApp 2.26.49.93
+* Bootloop protection: WaEnhancer counts incomplete boots and automatically disables itself after 3 failed boot attempts, or after repeated system_server restarts during the same boot
+* Module Action button in the root manager shows bootloop guard state, recent guard events and recent module logs
+* Added report.sh to create a shareable diagnostic report with device, module, Zygisk and logcat details
+* Module logs are streamed to a persistent wae.log file (rotated to wae.old.log) so they survive small logcat buffers on HyperOS/MIUI and similar ROMs
 
 [IMPROVED]
-* The Chats and Groups tab badges now count the same unread chats WhatsApp counts, so channels, status and hidden chats no longer raise them and chats marked as unread are counted
-* WhatsApp uses less memory over time: closed chats and screens are no longer kept in memory, and caches that grew for the whole session are now cleared
-* WhatsApp starts faster after an update, since several hook lookups now need a single search
+* Restarting WhatsApp from the Home screen now shows a proper "Restarting WhatsApp…" status instead of a temporary error card, and gives the relaunch request time to settle before the old process exits
+* Informational WaEnhancer logs are now kept in release builds under the WaEnhancer logcat tag
+* Zygisk startup now logs the module version and process, and stays inert when safe mode is active
+* report.sh includes the persistent module log and current logcat in the generated report
 
 [FIXED]
-* Fixed the Home tabs failing to load with "Separate groups" on WhatsApp 2.26.49.93
-* Fixed WaEnhancer crashing when the screen was closed or rotated while backing up or restoring stickers
+* Fixed release builds silently dropping informational module logs
+* Fixed the Home screen showing a misleading red error while WhatsApp was restarting

@@ -4,7 +4,7 @@
 <div align="center">
   <p><strong>WaEnhancer is a standalone Zygisk module that enhances your WhatsApp experience.</strong></p>
   <p><strong>Warning:</strong> This module is intended for educational purposes only, you may have problems with your WhatsApp account, risk of banning! Use it at your own risk.</p>
-  <p>Please note that this project is currently in development, so bugs and crashes may occur. If you encounter any issues report them in our group or create an <a href="https://github.com/BhargavPalan/WaEnhancerZygisk/issues">issue</a> here.</p>
+  <p>WaEnhancer is under active development, so bugs and crashes can happen. If you encounter a problem, please <a href="https://github.com/BhargavPalan/WaEnhancerZygisk/issues">open an issue</a>.</p>
 </div>
 
 ---
@@ -133,7 +133,7 @@ All modifications are made dynamically in the memory of the user's own device th
 - `Wallpaper & Transparency Settings`
 - `Hide Tabs`
 - `Custom Filters and Theme`
-- `Custom CSS Themes`
+- `Custom CSS Themes` ([customization guide](docs/Theme.md))
 - `Custom DPI`
 - `Theme Manager`
 - `Animation Emojis`
@@ -181,8 +181,24 @@ Releases are published from tags named `v<version>` matching `moduleVersion` in 
 ### What gets installed
 The APKs are strictly the WaEnhancer settings/module app, **not** a modified WhatsApp application. All modifications are made dynamically in the memory of WhatsApp on your device.
 
+## Building from source
+
+Requirements: JDK 21, the Android SDK with platform 37 and NDK 28.2.13676358, and Git with the native submodules initialized.
+
+```bash
+git clone --recursive https://github.com/BhargavPalan/WaEnhancerZygisk.git
+cd WaEnhancerZygisk
+./gradlew :app:packageZygiskModule :app:testWhatsappDebugUnitTest
+```
+
+Set `ANDROID_HOME` or create `local.properties` with `sdk.dir=/path/to/android-sdk` if Gradle cannot find the SDK. Release builds use the debug signing key unless the `androidStoreFile`, `androidStorePassword`, `androidKeyAlias` and `androidKeyPassword` properties are configured.
+
+Build outputs:
+* `app/build/outputs/zygisk/` - the three flashable Zygisk ZIP variants.
+* `app/build/outputs/apk/whatsapp/release/` and `app/build/outputs/apk/business/release/` - the standalone module APKs.
+
 ## Support
-If you encounter any issues or have questions about WaEnhancer, please [Visit Telegram](https://t.me/waenhancer).
+If you encounter any issues or have questions about WaEnhancer, please [open an issue](https://github.com/BhargavPalan/WaEnhancerZygisk/issues) or [visit the Telegram community](https://t.me/waenhancer).
 
 ## License & Copyright Warning
 This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)** - see the [LICENSE](LICENSE) file for details.

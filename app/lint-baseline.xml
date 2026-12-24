@@ -2337,16 +2337,6 @@
             column="1"/>
     </issue>
 
-    <issue
-        id="UnusedResources"
-        message="The resource `R.layout.dialog_update_available` appears to be unused"
-        errorLine1="&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;"
-        errorLine2="^">
-        <location
-            file="src/main/res/layout/dialog_update_available.xml"
-            line="2"
-            column="1"/>
-    </issue>
 
     <issue
         id="UnusedResources"
@@ -4137,148 +4127,18 @@
             column="13"/>
     </issue>
 
-    <issue
-        id="HardcodedText"
-        message="Hardcoded string &quot;🎉&quot;, should use `@string` resource"
-        errorLine1="            android:text=&quot;🎉&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/dialog_update_available.xml"
-            line="19"
-            column="13"/>
-    </issue>
 
-    <issue
-        id="HardcodedText"
-        message="Hardcoded string &quot;New Update Available!&quot;, should use `@string` resource"
-        errorLine1="                android:text=&quot;New Update Available!&quot;"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/dialog_update_available.xml"
-            line="34"
-            column="17"/>
-    </issue>
 
-    <issue
-        id="HardcodedText"
-        message="Hardcoded string &quot;A newer version is ready to install&quot;, should use `@string` resource"
-        errorLine1="                android:text=&quot;A newer version is ready to install&quot;"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/dialog_update_available.xml"
-            line="43"
-            column="17"/>
-    </issue>
 
-    <issue
-        id="HardcodedText"
-        message="Hardcoded string &quot;Version&quot;, should use `@string` resource"
-        errorLine1="                android:text=&quot;Version&quot;"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/dialog_update_available.xml"
-            line="68"
-            column="17"/>
-    </issue>
 
-    <issue
-        id="HardcodedText"
-        message="Hardcoded string &quot;debug-abc123&quot;, should use `@string` resource"
-        errorLine1="                android:text=&quot;debug-abc123&quot;"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/dialog_update_available.xml"
-            line="83"
-            column="17"/>
-    </issue>
 
-    <issue
-        id="HardcodedText"
-        message="Hardcoded string &quot;Released&quot;, should use `@string` resource"
-        errorLine1="                android:text=&quot;Released&quot;"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/dialog_update_available.xml"
-            line="103"
-            column="17"/>
-    </issue>
 
-    <issue
-        id="HardcodedText"
-        message="Hardcoded string &quot;Feb 14, 2026&quot;, should use `@string` resource"
-        errorLine1="                android:text=&quot;Feb 14, 2026&quot;"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/dialog_update_available.xml"
-            line="118"
-            column="17"/>
-    </issue>
 
-    <issue
-        id="HardcodedText"
-        message="Hardcoded string &quot;What&apos;s New&quot;, should use `@string` resource"
-        errorLine1="        android:text=&quot;What&apos;s New&quot;"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/dialog_update_available.xml"
-            line="127"
-            column="9"/>
-    </issue>
 
-    <issue
-        id="HardcodedText"
-        message="Hardcoded string &quot;Loading changelog...&quot;, should use `@string` resource"
-        errorLine1="            android:text=&quot;Loading changelog...&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/dialog_update_available.xml"
-            line="144"
-            column="13"/>
-    </issue>
 
-    <issue
-        id="HardcodedText"
-        message="Hardcoded string &quot;Ignore&quot;, should use `@string` resource"
-        errorLine1="            android:text=&quot;Ignore&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/dialog_update_available.xml"
-            line="162"
-            column="13"/>
-    </issue>
 
-    <issue
-        id="HardcodedText"
-        message="Hardcoded string &quot;Update Now&quot;, should use `@string` resource"
-        errorLine1="            android:text=&quot;Update Now&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/dialog_update_available.xml"
-            line="179"
-            column="13"/>
-    </issue>
 
-    <issue
-        id="HardcodedText"
-        message="Hardcoded string &quot;string/developer_warning_title&quot;, should use `@string` resource"
-        errorLine1="                            android:text=&quot;string/developer_warning_title&quot;"
-        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/fragment_home.xml"
-            line="226"
-            column="29"/>
-    </issue>
 
-    <issue
-        id="HardcodedText"
-        message="Hardcoded string &quot;string/developer_warning_summary&quot;, should use `@string` resource"
-        errorLine1="                            android:text=&quot;string/developer_warning_summary&quot;"
-        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/fragment_home.xml"
-            line="234"
-            column="29"/>
-    </issue>
 
     <issue
         id="HardcodedText"

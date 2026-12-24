@@ -5,7 +5,7 @@
 <div align="center">
   <p><strong>WaEnhancer é um módulo Zygisk independente que melhora sua experiência no WhatsApp.</strong></p>
   <p><strong>Aviso:</strong> Este módulo é destinado apenas para fins educacionais. Você pode ter problemas com sua conta do WhatsApp, incluindo risco de banimento! Use por sua conta e risco.</p>
-  <p>Observe que este projeto está atualmente em desenvolvimento, então bugs e falhas podem ocorrer. Se encontrar algum problema, reporte em nosso grupo ou crie um <a href="https://github.com/BhargavPalan/WaEnhancerZygisk/issues">relatório de problema</a> aqui.</p>
+  <p>O WaEnhancer está em desenvolvimento ativo, então bugs e falhas podem ocorrer. Se encontrar algum problema, por favor <a href="https://github.com/BhargavPalan/WaEnhancerZygisk/issues">abra um issue</a>.</p>
 </div>
 
 ## Principais Funcionalidades
@@ -36,6 +36,8 @@
 - `Privacidade e Bloqueio de Chamadas`
 - `Informações de Chamadas`
 - `Lista Branca/Lista Negra de Contatos para Chamadas`
+- `Pesquisa Global`
+- `Recuperar Mensagens Apagadas`
 </details>
 
 <details closed>
@@ -98,6 +100,7 @@
 - `Enviar Áudio como Nota de Voz/Áudio`
 - `Ativar Pré-visualização de Mídia`
 - `Local de Download Personalizado`
+- `Forçar Restauração de Backup na Nuvem`
 
 </details>
 
@@ -114,7 +117,7 @@
 - `Configurações de Papel de Parede e Transparência`
 - `Ocultar Abas`
 - `Filtros e Temas Personalizados`
-- `Temas CSS Personalizados`
+- `Temas CSS Personalizados` ([guia de personalização](docs/Theme.md))
 - `DPI Personalizado`
 - `Gerenciador de Temas`
 - `Emojis Animados`
@@ -161,11 +164,30 @@ As releases são publicadas a partir de tags no formato `v<versão>` iguais a `m
 ### O que é instalado
 Os APKs são estritamente o app de configurações/módulo do WaEnhancer, **não** um aplicativo WhatsApp modificado. Todas as modificações são feitas dinamicamente na memória do WhatsApp no seu dispositivo.
 
+## Compilando a partir do código-fonte
+
+Requisitos: JDK 21, Android SDK com a plataforma 37 e NDK 28.2.13676358, e Git com os submódulos nativos inicializados.
+
+```bash
+git clone --recursive https://github.com/BhargavPalan/WaEnhancerZygisk.git
+cd WaEnhancerZygisk
+./gradlew :app:packageZygiskModule :app:testWhatsappDebugUnitTest
+```
+
+Defina `ANDROID_HOME` ou crie `local.properties` com `sdk.dir=/caminho/para/android-sdk` se o Gradle não encontrar o SDK. Builds de release usam a chave de depuração a menos que as propriedades `androidStoreFile`, `androidStorePassword`, `androidKeyAlias` e `androidKeyPassword` estejam configuradas.
+
+Arquivos gerados:
+* `app/build/outputs/zygisk/` - as três variantes de ZIP Zygisk para instalação.
+* `app/build/outputs/apk/whatsapp/release/` e `app/build/outputs/apk/business/release/` - os APKs do módulo.
+
 ## Suporte
-Se você encontrar algum problema ou tiver dúvidas sobre o WaEnhancer, por favor [Visite o Telegram](https://t.me/waenhancer).
+Se você encontrar algum problema ou tiver dúvidas sobre o WaEnhancer, por favor [abra um issue](https://github.com/BhargavPalan/WaEnhancerZygisk/issues) ou [visite a comunidade no Telegram](https://t.me/waenhancer).
 
 ## Licença
-Este projeto está licenciado sob a Licença GNU - veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+Este projeto está licenciado sob a **GNU General Public License v3.0 (GPL-3.0)** - veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+
+**Aviso importante para forks e obras derivadas:**
+Esta é uma licença copyleft forte. Qualquer obra derivada, fork ou software compilado junto com este código (incluindo via submódulos Git) **deve** também ser open-source e distribuído sob os mesmos termos da GPL-3.0. Tentar usar este código para criar modificações proprietárias, de código fechado ou comercializadas sem liberar o código-fonte completo viola diretamente os direitos autorais e os termos da GPL-3.0.
 
 ## Agradecimentos
 

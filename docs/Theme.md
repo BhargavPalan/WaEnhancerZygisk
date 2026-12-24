@@ -1,4 +1,4 @@
-# Customization Guide for WhatsApp Enhancer
+# Customization Guide for WaEnhancer
 
 Custom CSS allows you to modify the appearance of the application, including colors, layouts, and
 visibility of elements. This guide details the available customization options supported by the
@@ -195,5 +195,5 @@ TextView:contains(Archived) {
 
 ## Obtaining IDs
 
-Use the **Assistant Developer** application/tool to inspect the layout and find the resource IDs (
-`#id`) or class names of the elements you wish to customize.
+Use Android Studio's **Layout Inspector** to inspect the WhatsApp layout and find the resource IDs
+(`#id`) or class names of the elements you wish to customize.

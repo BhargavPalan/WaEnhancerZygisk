@@ -42,7 +42,7 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
 
         private fun hashFromTag(tagName: String): String {
             val parts = tagName.split("-", limit = 2)
-            return parts.getOrNull(1)?.trim()?.takeIf { it.isNotEmpty() } ?: parts[0].trim()
+            return parts.getOrNull(1)?.trim()?.takeIf { it.isNotEmpty() } ?: tagName.trim()
         }
 
         fun fetchLatestReleaseInfo(): UpdateInfo? {
@@ -93,9 +93,14 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
             }
         }
 
+        private fun normalizeTag(tag: String): String =
+            tag.trim().removePrefix("v").removePrefix("V")
+
         private fun compareVersions(a: String, b: String): Int {
-            val pa = a.substringBefore("-").split(".").map { it.toIntOrNull() ?: 0 }
-            val pb = b.substringBefore("-").split(".").map { it.toIntOrNull() ?: 0 }
+            val pa = normalizeTag(a).substringBefore("-").substringBefore("+")
+                .split(".").map { it.toIntOrNull() ?: 0 }
+            val pb = normalizeTag(b).substringBefore("-").substringBefore("+")
+                .split(".").map { it.toIntOrNull() ?: 0 }
             for (i in 0 until maxOf(pa.size, pb.size)) {
                 val diff = pa.getOrElse(i) { 0 } - pb.getOrElse(i) { 0 }
                 if (diff != 0) return diff
@@ -103,27 +108,35 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
             return 0
         }
 
+        private fun isVersionTag(name: String): Boolean {
+            val normalized = normalizeTag(name)
+            return normalized.isNotEmpty() && normalized[0].isDigit()
+        }
+
         private fun selectLatestTag(names: List<String>): String? {
             var latest: String? = null
             for (name in names) {
+                if (!isVersionTag(name)) continue
                 if (latest == null || compareVersions(name, latest) > 0) latest = name
             }
             return latest
         }
 
         fun isNewerVersion(tagName: String): Boolean {
-            val parts = tagName.split("-", limit = 2)
+            val normalized = normalizeTag(tagName)
+            val parts = normalized.split("-", limit = 2)
             val tagVersion = parts[0].trim()
-            val hash = parts.getOrNull(1)?.trim().orEmpty()
-            if (hash.isEmpty()) return false
+            val tagHash = parts.getOrNull(1)?.trim().orEmpty()
+            val cmp = compareVersions(tagVersion, BuildConfig.VERSION_NAME)
+            if (cmp > 0) return true
+            if (cmp < 0) return false
+            if (tagHash.isEmpty()) return false
             val installedHash = BuildConfig.GIT_COMMIT
             if (installedHash.isNotEmpty()) {
-                val sameVersion = BuildConfig.VERSION_NAME.equals(tagVersion, ignoreCase = true)
-                val sameCommit = hash.startsWith(installedHash, ignoreCase = true) ||
-                        installedHash.startsWith(hash, ignoreCase = true)
-                return !(sameVersion && sameCommit)
+                return !(tagHash.startsWith(installedHash, ignoreCase = true) ||
+                        installedHash.startsWith(tagHash, ignoreCase = true))
             }
-            return !BuildConfig.VERSION_NAME.lowercase().contains(hash.lowercase())
+            return !BuildConfig.VERSION_NAME.lowercase().contains(tagHash.lowercase())
         }
     }
 
@@ -151,9 +164,9 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
             val formattedDate = formatPublishedDate(info.publishedAt)
 
             val message = buildString {
-                append("?? **Version:** `").append(info.hash).append("`\n")
+                append("**Version:** `").append(info.tagName).append("`\n")
                 if (formattedDate.isNotEmpty()) {
-                    append("?? **Released:** ").append(formattedDate).append("\n")
+                    append("**Released:** ").append(formattedDate).append("\n")
                 }
                 if (info.changelog.isNotEmpty()) {
                     append("\n### What's New\n\n").append(info.changelog)
@@ -161,7 +174,7 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
                 append("\n\n[View Release](").append(info.releaseUrl).append(")")
             }
 
-            dialog.setTitle("?? New Update Available!")
+            dialog.setTitle("New Update Available!")
             dialog.setMessage(markwon.toMarkdown(message))
             dialog.setNegativeButton("Ignore") { dialog, _ ->
                 WppCore.setPrivString("ignored_version", info.hash)
@@ -173,7 +186,7 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
             }
             dialog.show()
         } catch (e: Exception) {
-            e.printStackTrace()
+            WaeLog.log(e)
         }
     }
 

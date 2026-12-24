@@ -1,14 +1,16 @@
 name: Release
 
 on:
+  push:
+    tags:
+      - 'v*'
   workflow_dispatch:
 
 jobs:
   release:
-    permissions: write-all
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
-    outputs:
-      tag: ${{ steps.vars.outputs.tag }}
     env:
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
       CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
@@ -29,13 +31,27 @@ jobs:
             gradle/libs.versions.toml
             **/gradle.properties
 
-      - name: Get version and SHA
+      - name: Resolve release tag
         id: vars
+        shell: bash
         run: |
           VERSION=$(grep -m1 'val moduleVersion =' app/build.gradle.kts | sed -n 's/.*"\([^"]*\)".*/\1/p')
-          SHA8=$(git rev-parse --short=8 HEAD)
-          echo "version=$VERSION" >> $GITHUB_OUTPUT
-          echo "tag=$VERSION-$SHA8" >> $GITHUB_OUTPUT
+          if [ -z "$VERSION" ]; then
+            echo "Unable to read moduleVersion from app/build.gradle.kts" >&2
+            exit 1
+          fi
+          if [ "${{ github.event_name }}" = "push" ]; then
+            TAG="${GITHUB_REF_NAME}"
+          else
+            TAG="v${VERSION}"
+          fi
+          if [ "$TAG" != "v${VERSION}" ]; then
+            echo "Release tag ${TAG} does not match moduleVersion v${VERSION}" >&2
+            exit 1
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "release_name=WaEnhancer ${TAG}" >> "$GITHUB_OUTPUT"
 
       - name: Write key
         env:
@@ -52,8 +68,8 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Build all variants
-        run: ./gradlew assembleWhatsappRelease assembleBusinessRelease packageZygiskModule
+      - name: Build and test all variants
+        run: ./gradlew testWhatsappDebugUnitTest assembleWhatsappRelease assembleBusinessRelease packageZygiskModule
 
       - name: Verify build outputs
         run: |
@@ -74,13 +90,14 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          name: WaEnhancer ${{ steps.vars.outputs.version }}
+          name: ${{ steps.vars.outputs.release_name }}
           body_path: changelog.txt
+          tag_name: ${{ steps.vars.outputs.tag }}
+          fail_on_unmatched_files: true
           files: |
             app/build/outputs/apk/whatsapp/release/WaEnhancer*.apk
             app/build/outputs/apk/business/release/WaEnhancer-Business*.apk
             app/build/outputs/zygisk/WaEnhancer-*-zygisk.zip
-          tag_name: ${{ steps.vars.outputs.tag }}
 
       - name: Read changelog
         id: changelog

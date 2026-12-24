@@ -175,6 +175,9 @@ WaEnhancer is a **standalone Zygisk module** and does not require LSPosed, Xpose
 
 Each module ZIP contains `module.prop`, the Zygisk native library for each ABI under `zygisk/`, the module dex files, and the matching APK under `apk/`.
 
+### Releases and tags
+Releases are published from tags named `v<version>` matching `moduleVersion` in `app/build.gradle.kts` (for example `v1.7.1`). Pushing such a tag runs the release workflow and publishes the APKs and all three Zygisk ZIP variants on the [Releases](https://github.com/BhargavPalan/WaEnhancerZygisk/releases) page. The in-app update checker reads the latest release and falls back to the highest version tag when no release exists.
+
 ### What gets installed
 The APKs are strictly the WaEnhancer settings/module app, **not** a modified WhatsApp application. All modifications are made dynamically in the memory of WhatsApp on your device.
 

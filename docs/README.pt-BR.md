@@ -155,6 +155,9 @@ O WaEnhancer é um **módulo Zygisk independente** e não requer LSPosed, Xposed
 5. Ative o módulo e reinicie. O WhatsApp será aprimorado na próxima inicialização.
 
 Cada ZIP do módulo contém `module.prop`, a biblioteca nativa Zygisk de cada ABI em `zygisk/`, os arquivos dex do módulo e o APK correspondente em `apk/`.
+
+### Releases e tags
+As releases são publicadas a partir de tags no formato `v<versão>` iguais a `moduleVersion` em `app/build.gradle.kts` (por exemplo `v1.7.1`). Enviar essa tag executa o workflow de release e publica os APKs e as três variantes de ZIP Zygisk na página de [Releases](https://github.com/BhargavPalan/WaEnhancerZygisk/releases). O verificador de atualizações do app lê a release mais recente e usa a maior tag de versão como alternativa quando não existe release.
 ### O que é instalado
 Os APKs são estritamente o app de configurações/módulo do WaEnhancer, **não** um aplicativo WhatsApp modificado. Todas as modificações são feitas dinamicamente na memória do WhatsApp no seu dispositivo.
 

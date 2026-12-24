@@ -28,7 +28,7 @@ body:
     id: wae_version
     attributes:
       label: WaEnhancer version
-      description: Shown on the WaEnhancer home screen, e.g. 1.6.8 (B3184915).
+      description: Shown on the WaEnhancer home screen, e.g. 1.7.1 (v1.7.1).
     validations:
       required: true
   - type: dropdown

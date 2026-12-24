@@ -337,7 +337,7 @@
     <string name="developer" translatable="false">Developer: Dev4Mod</string>
     <string name="about_info">Wa Enhancer is a Zygisk module that enhances your WhatsApp experience by offering advanced privacy features, home screen customization, general tweaks, and media improvements.</string>
     <string name="installation">Installation</string>
-    <string name="installation_desc">1. Ensure that your device is rooted.\n2. Install a Zygisk-compatible manager (Magisk, ZygiskNext, ReZygisk, or KernelSU).\n3. Download the WaEnhancer Zygisk ZIP for WhatsApp, Business, or Both from the Actions section or a release.\n4. Flash the ZIP in your Zygisk module manager; the installer automatically installs the matching WaEnhancer APK.\n5. Reboot and enable the module in your Zygisk manager.</string>
+    <string name="installation_desc">1. Ensure that your device is rooted.\n2. Install a Zygisk-compatible manager (Magisk, ZygiskNext, ReZygisk, or KernelSU).\n3. Download the WaEnhancer Zygisk ZIP for WhatsApp, Business, or Both from the Releases page.\n4. Flash the ZIP in your Zygisk module manager; the installer automatically installs the matching WaEnhancer APK.\n5. Reboot and enable the module in your Zygisk manager.</string>
     <string name="go_to_telegram">Go to Telegram</string>
     <string name="go_to_github">Go to GitHub</string>
     <string name="contributors">Contributors</string>

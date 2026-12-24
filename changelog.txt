@@ -1,4 +1,6 @@
 [NEW]
+* Standalone Zygisk module: no LSPosed, Xposed or YukiHook required
+* Zygisk ZIP variants for WhatsApp, WhatsApp Business and both apps, with automatic APK installation
 * Added support for WhatsApp 2.26.49.93
 
 [IMPROVED]

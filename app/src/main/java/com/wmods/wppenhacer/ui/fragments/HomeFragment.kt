@@ -39,18 +39,14 @@ import com.wmods.wppenhacer.xposed.utils.Utils
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import okhttp3.OkHttpClient
-import okhttp3.Request
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 import rikka.core.util.IOUtils
-import java.net.UnknownHostException
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.concurrent.ConcurrentLinkedQueue
-import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
 class HomeFragment : BaseFragment() {
@@ -123,7 +119,7 @@ class HomeFragment : BaseFragment() {
 
         binding.updateCard.setOnClickListener { view ->
             animateClick(view)
-            Utils.openLink(requireActivity(), "https://t.me/waenhancher")
+            Utils.openLink(requireActivity(), UpdateChecker.RELEASE_PAGE_URL)
         }
 
         binding.diagBtn.setOnClickListener { view ->
@@ -508,41 +504,17 @@ class HomeFragment : BaseFragment() {
 
         lifecycleScope.launch(Dispatchers.IO) {
             try {
-                val client = OkHttpClient.Builder()
-                    .connectTimeout(10, TimeUnit.SECONDS)
-                    .readTimeout(10, TimeUnit.SECONDS)
-                    .build()
-
-                val request = Request.Builder()
-                    .url("https://api.github.com/repos/Waenhancer-Dev/WaEnhancer/releases/latest")
-                    .build()
-
-                client.newCall(request).execute().use { response ->
-                    if (!response.isSuccessful) {
-                        updateCardState(success = false, isUpToDate = false, newVersion = null)
-                        return@use
-                    }
-
-                    val body = response.body
-                    val content = body.string()
-                    val release = JSONObject(content)
-                    val tagName = release.optString("tag_name", "")
-
-                    if (tagName.isBlank()) {
-                        updateCardState(success = true, isUpToDate = true, newVersion = null)
-                        return@use
-                    }
-
-                    val isNewVersion = UpdateChecker.isNewerVersion(tagName)
-
-                    updateCardState(
-                        success = true,
-                        isUpToDate = !isNewVersion,
-                        newVersion = tagName
-                    )
+                val info = UpdateChecker.fetchLatestReleaseInfo()
+                if (info == null) {
+                    updateCardState(success = false, isUpToDate = false, newVersion = null)
+                    return@launch
                 }
-            } catch (_: UnknownHostException) {
-                updateCardState(success = false, isUpToDate = false, newVersion = null)
+                val isNewVersion = UpdateChecker.isNewerVersion(info.tagName)
+                updateCardState(
+                    success = true,
+                    isUpToDate = !isNewVersion,
+                    newVersion = info.tagName
+                )
             } catch (_: Exception) {
                 updateCardState(success = false, isUpToDate = false, newVersion = null)
             }

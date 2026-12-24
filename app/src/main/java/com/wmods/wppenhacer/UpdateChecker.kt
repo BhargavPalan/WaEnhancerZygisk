@@ -7,6 +7,8 @@ import com.wmods.wppenhacer.xposed.utils.Utils
 import com.wmods.wppenhacer.xposed.utils.WaeLog
 import io.noties.markwon.Markwon
 import okhttp3.OkHttpClient
+import okhttp3.Request
+import org.json.JSONArray
 import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -14,10 +16,100 @@ import java.util.concurrent.TimeUnit
 
 class UpdateChecker(private val mActivity: Activity) : Runnable {
 
+    data class UpdateInfo(
+        val tagName: String,
+        val hash: String,
+        val changelog: String,
+        val publishedAt: String,
+        val releaseUrl: String,
+    )
+
     companion object {
+        const val REPOSITORY = "BhargavPalan/WaEnhancerZygisk"
+        const val RELEASE_PAGE_URL = "https://github.com/$REPOSITORY/releases"
         private const val LATEST_RELEASE_API =
-            "https://api.github.com/repos/Waenhancer-Dev/WaEnhancer/releases/latest"
-        private const val TELEGRAM_UPDATE_URL = "https://t.me/waenhancher"
+            "https://api.github.com/repos/$REPOSITORY/releases/latest"
+        private const val TAGS_API =
+            "https://api.github.com/repos/$REPOSITORY/tags?per_page=100"
+
+        private val httpClient: OkHttpClient by lazy {
+            OkHttpClient.Builder()
+                .connectTimeout(10, TimeUnit.SECONDS)
+                .readTimeout(10, TimeUnit.SECONDS)
+                .writeTimeout(10, TimeUnit.SECONDS)
+                .build()
+        }
+
+        private fun hashFromTag(tagName: String): String {
+            val parts = tagName.split("-", limit = 2)
+            return parts.getOrNull(1)?.trim()?.takeIf { it.isNotEmpty() } ?: parts[0].trim()
+        }
+
+        fun fetchLatestReleaseInfo(): UpdateInfo? {
+            val releaseRequest = Request.Builder()
+                .url(LATEST_RELEASE_API)
+                .header("Accept", "application/vnd.github+json")
+                .build()
+            httpClient.newCall(releaseRequest).execute().use { response ->
+                if (response.isSuccessful) {
+                    val release = JSONObject(response.body.string())
+                    val tagName = release.optString("tag_name", "").trim()
+                    if (tagName.isNotEmpty()) {
+                        return UpdateInfo(
+                            tagName = tagName,
+                            hash = hashFromTag(tagName),
+                            changelog = release.optString("body", "No changelog available.").trim(),
+                            publishedAt = release.optString("published_at", ""),
+                            releaseUrl = release.optString("html_url", "").trim()
+                                .takeIf { it.isNotEmpty() } ?: RELEASE_PAGE_URL,
+                        )
+                    }
+                } else if (response.code != 404) {
+                    return null
+                }
+            }
+
+            // Repositories that publish tags without a GitHub Release still support updates.
+            val tagsRequest = Request.Builder()
+                .url(TAGS_API)
+                .header("Accept", "application/vnd.github+json")
+                .build()
+            httpClient.newCall(tagsRequest).execute().use { response ->
+                if (!response.isSuccessful) return null
+                val tags = JSONArray(response.body.string())
+                val names = ArrayList<String>(tags.length())
+                for (i in 0 until tags.length()) {
+                    val name = tags.optJSONObject(i)?.optString("name", "")?.trim().orEmpty()
+                    if (name.isNotEmpty()) names.add(name)
+                }
+                val tagName = selectLatestTag(names) ?: return null
+                return UpdateInfo(
+                    tagName = tagName,
+                    hash = hashFromTag(tagName),
+                    changelog = "",
+                    publishedAt = "",
+                    releaseUrl = RELEASE_PAGE_URL,
+                )
+            }
+        }
+
+        private fun compareVersions(a: String, b: String): Int {
+            val pa = a.substringBefore("-").split(".").map { it.toIntOrNull() ?: 0 }
+            val pb = b.substringBefore("-").split(".").map { it.toIntOrNull() ?: 0 }
+            for (i in 0 until maxOf(pa.size, pb.size)) {
+                val diff = pa.getOrElse(i) { 0 } - pb.getOrElse(i) { 0 }
+                if (diff != 0) return diff
+            }
+            return 0
+        }
+
+        private fun selectLatestTag(names: List<String>): String? {
+            var latest: String? = null
+            for (name in names) {
+                if (latest == null || compareVersions(name, latest) > 0) latest = name
+            }
+            return latest
+        }
 
         fun isNewerVersion(tagName: String): Boolean {
             val parts = tagName.split("-", limit = 2)
@@ -33,50 +125,17 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
             }
             return !BuildConfig.VERSION_NAME.lowercase().contains(hash.lowercase())
         }
-
-        private val httpClient: OkHttpClient by lazy {
-            OkHttpClient.Builder()
-                .connectTimeout(10, TimeUnit.SECONDS)
-                .readTimeout(10, TimeUnit.SECONDS)
-                .writeTimeout(10, TimeUnit.SECONDS)
-                .build()
-        }
     }
 
     override fun run() {
         try {
-            val request = okhttp3.Request.Builder()
-                .url(LATEST_RELEASE_API)
-                .build()
+            val info = fetchLatestReleaseInfo() ?: return
+            if (info.hash.isBlank()) return
 
-            val tagName: String
-            val hash: String
-            val changelog: String
-            val publishedAt: String
-
-            httpClient.newCall(request).execute().use { response ->
-                if (!response.isSuccessful) return
-
-                val content = response.body.string()
-                val release = JSONObject(content)
-                tagName = release.optString("tag_name", "")
-
-                if (tagName.isBlank()) return
-
-                val tagParts = tagName.split("-", limit = 2)
-                hash = tagParts.getOrNull(1)?.trim()?.takeIf { it.isNotEmpty() } ?: tagParts[0].trim()
-                changelog = release.optString("body", "No changelog available.").trim()
-                publishedAt = release.optString("published_at", "")
-            }
-
-            if (hash.isBlank()) return
-
-            val isNewVersion = isNewerVersion(tagName)
-            val isIgnored = WppCore.getPrivString("ignored_version", "") == hash
-
-            if (isNewVersion && !isIgnored) {
+            val isIgnored = WppCore.getPrivString("ignored_version", "") == info.hash
+            if (isNewerVersion(info.tagName) && !isIgnored) {
                 mActivity.runOnUiThread {
-                    showUpdateDialog(hash, changelog, publishedAt)
+                    showUpdateDialog(info)
                 }
             }
         } catch (e: Exception) {
@@ -84,29 +143,32 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
         }
     }
 
-    private fun showUpdateDialog(hash: String, changelog: String, publishedAt: String) {
+    private fun showUpdateDialog(info: UpdateInfo) {
         try {
             val markwon = Markwon.create(mActivity)
             val dialog = AlertDialogWpp(mActivity)
 
-            val formattedDate = formatPublishedDate(publishedAt)
+            val formattedDate = formatPublishedDate(info.publishedAt)
 
             val message = buildString {
-                append("📦 **Version:** `").append(hash).append("`\n")
+                append("?? **Version:** `").append(info.hash).append("`\n")
                 if (formattedDate.isNotEmpty()) {
-                    append("📅 **Released:** ").append(formattedDate).append("\n")
+                    append("?? **Released:** ").append(formattedDate).append("\n")
                 }
-                append("\n### What's New\n\n").append(changelog)
+                if (info.changelog.isNotEmpty()) {
+                    append("\n### What's New\n\n").append(info.changelog)
+                }
+                append("\n\n[View Release](").append(info.releaseUrl).append(")")
             }
 
-            dialog.setTitle("🎉 New Update Available!")
+            dialog.setTitle("?? New Update Available!")
             dialog.setMessage(markwon.toMarkdown(message))
             dialog.setNegativeButton("Ignore") { dialog, _ ->
-                WppCore.setPrivString("ignored_version", hash)
+                WppCore.setPrivString("ignored_version", info.hash)
                 dialog.dismiss()
             }
             dialog.setPositiveButton("Update Now") { dialog, _ ->
-                Utils.openLink(mActivity, TELEGRAM_UPDATE_URL)
+                Utils.openLink(mActivity, info.releaseUrl)
                 dialog.dismiss()
             }
             dialog.show()

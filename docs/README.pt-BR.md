@@ -5,7 +5,7 @@
 <div align="center">
   <p><strong>WaEnhancer é um módulo Zygisk independente que melhora sua experiência no WhatsApp.</strong></p>
   <p><strong>Aviso:</strong> Este módulo é destinado apenas para fins educacionais. Você pode ter problemas com sua conta do WhatsApp, incluindo risco de banimento! Use por sua conta e risco.</p>
-  <p>Observe que este projeto está atualmente em desenvolvimento, então bugs e falhas podem ocorrer. Se encontrar algum problema, reporte em nosso grupo ou crie um <a href="https://github.com/Waenhancer-Dev/WaEnhancer/issues">relatório de problema</a> aqui.</p>
+  <p>Observe que este projeto está atualmente em desenvolvimento, então bugs e falhas podem ocorrer. Se encontrar algum problema, reporte em nosso grupo ou crie um <a href="https://github.com/BhargavPalan/WaEnhancerZygisk/issues">relatório de problema</a> aqui.</p>
 </div>
 
 ## Principais Funcionalidades
@@ -146,7 +146,7 @@ O WaEnhancer é um **módulo Zygisk independente** e não requer LSPosed, Xposed
    * [ReZygisk](https://github.com/ReZygisk/ReZygisk)
    * [KernelSU](https://kernelsu.org/) (modo Zygisk)
    * [FinaSU](https://github.com/LyraVoid/FinaSU) (motor FolkZygisk embutido)
-2. Escolha e baixe um dos ZIPs Zygisk na aba [Actions](https://github.com/Waenhancer-Dev/WaEnhancer/actions) ou em uma release:
+2. Escolha e baixe um dos ZIPs Zygisk na página de [Releases](https://github.com/BhargavPalan/WaEnhancerZygisk/releases) ou na aba [Actions](https://github.com/BhargavPalan/WaEnhancerZygisk/actions):
    * `WaEnhancer-WhatsApp-*-zygisk.zip` — ativa apenas o WhatsApp.
    * `WaEnhancer-Business-*-zygisk.zip` — ativa apenas o WhatsApp Business.
    * `WaEnhancer-*-zygisk.zip` — ativa WhatsApp e WhatsApp Business.

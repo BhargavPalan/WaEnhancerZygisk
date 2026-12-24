@@ -307,7 +307,7 @@ zygisk {
     hotInstall = false
     property("version", moduleVersion)
     property("versionCode", "171")
-    property("url", "https://github.com/Waenhancer-Dev/WaEnhancer")
+    property("url", "https://github.com/BhargavPalan/WaEnhancerZygisk")
 }
 
 kotlin {

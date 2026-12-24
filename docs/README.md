@@ -4,7 +4,7 @@
 <div align="center">
   <p><strong>WaEnhancer is a standalone Zygisk module that enhances your WhatsApp experience.</strong></p>
   <p><strong>Warning:</strong> This module is intended for educational purposes only, you may have problems with your WhatsApp account, risk of banning! Use it at your own risk.</p>
-  <p>Please note that this project is currently in development, so bugs and crashes may occur. If you encounter any issues report them in our group or create an <a href="https://github.com/Waenhancer-Dev/WaEnhancer/issues">issue</a> here.</p>
+  <p>Please note that this project is currently in development, so bugs and crashes may occur. If you encounter any issues report them in our group or create an <a href="https://github.com/BhargavPalan/WaEnhancerZygisk/issues">issue</a> here.</p>
 </div>
 
 ---
@@ -165,7 +165,7 @@ WaEnhancer is a **standalone Zygisk module** and does not require LSPosed, Xpose
    * [ReZygisk](https://github.com/ReZygisk/ReZygisk)
    * [KernelSU](https://kernelsu.org/) (Zygisk mode)
    * [FinaSU](https://github.com/LyraVoid/FinaSU) (built-in FolkZygisk engine)
-2. Choose and download one of the Zygisk ZIPs from the [Actions](https://github.com/Waenhancer-Dev/WaEnhancer/actions) section or a release:
+2. Choose and download one of the Zygisk ZIPs from the [Releases](https://github.com/BhargavPalan/WaEnhancerZygisk/releases) page or the [Actions](https://github.com/BhargavPalan/WaEnhancerZygisk/actions) section:
    * `WaEnhancer-WhatsApp-*-zygisk.zip` — hooks WhatsApp only.
    * `WaEnhancer-Business-*-zygisk.zip` — hooks WhatsApp Business only.
    * `WaEnhancer-*-zygisk.zip` — hooks both WhatsApp and WhatsApp Business.
@@ -199,10 +199,10 @@ This is a strong copyleft open-source license. Any derivative works, forks, or s
 
 ## Star History
 
-<a href="https://www.star-history.com/?repos=Waenhancer-Dev%2FWaEnhancer&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=BhargavPalan%2FWaEnhancerZygisk&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=Waenhancer-Dev/WaEnhancer&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=Waenhancer-Dev/WaEnhancer&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=Waenhancer-Dev/WaEnhancer&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=BhargavPalan/WaEnhancerZygisk&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=BhargavPalan/WaEnhancerZygisk&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=BhargavPalan/WaEnhancerZygisk&type=date&legend=top-left" />
  </picture>
 </a>

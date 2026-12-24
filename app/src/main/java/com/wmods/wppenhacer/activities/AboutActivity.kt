@@ -38,7 +38,9 @@ class AboutActivity : BaseActivity() {
         setContentView(binding.root)
 
         binding.btnTelegram.setOnClickListener { openUrl("https://t.me/waenhancer") }
-        binding.btnGithub.setOnClickListener { openUrl("https://github.com/Waenhancer-Dev/WaEnhancer") }
+        binding.btnGithub.setOnClickListener {
+            openUrl("https://github.com/BhargavPalan/WaEnhancerZygisk")
+        }
 
         val contributorTopMargin = resources.getDimensionPixelSize(R.dimen.spacing_small)
         contributors.forEachIndexed { index, contributor ->

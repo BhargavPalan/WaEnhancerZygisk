@@ -5,14 +5,16 @@ import android.content.ContentValues
 import android.database.Cursor
 import android.net.Uri
 import android.os.Bundle
+import com.wmods.wppenhacer.provider.ProviderCallerGuard
 import com.wmods.wppenhacer.xposed.bridge.service.HookBinder
 
 class HookProvider : ContentProvider() {
     override fun onCreate(): Boolean {
-        return false
+        return true
     }
 
     override fun call(method: String, arg: String?, extras: Bundle?): Bundle? {
+        if (!ProviderCallerGuard.isAllowed(context)) return null
         if (method == "getHookBinder") {
             val result = Bundle()
             result.putBinder("binder", HookBinder)

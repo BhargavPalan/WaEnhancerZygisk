@@ -1,42 +1,23 @@
 package com.wmods.wppenhacer.xposed.core.patch
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.AssetManager
 import android.content.res.Resources
-import com.highcapable.kavaref.KavaRef.Companion.asResolver
 import com.highcapable.kavaref.KavaRef.Companion.resolve
 import com.wmods.wppenhacer.hook.HookEnv
 import com.wmods.wppenhacer.hook.HookStatus
-import com.wmods.wppenhacer.hook.AndroidHiddenApiBypassResolver
 import com.wmods.wppenhacer.hook.BaseHooker
 import com.wmods.wppenhacer.hook.injectModuleResources
 import com.wmods.wppenhacer.xposed.utils.WaeLog
 
 class GlobalResourceHooker : BaseHooker() {
 
-    @SuppressLint("DiscouragedPrivateApi")
     private fun injectIntoAssetManager(assetManager: AssetManager) {
         if (!HookStatus.isHostEnvironment) {
             WaeLog.error("You can only inject module resources in Zygisk environment")
             return
         }
-
-        val pathToInject = HookEnv.resolveModuleApkPath() ?: return
-        if (!HookEnv.claimAssetManager(assetManager)) return
-
-        runCatching {
-            assetManager.asResolver()
-                .processor(AndroidHiddenApiBypassResolver())
-                .optional(silent = true)
-                .firstMethodOrNull {
-                    name = "addAssetPath"
-                    parameters(String::class)
-                }?.invoke(pathToInject)
-        }.onFailure {
-            HookEnv.releaseAssetManager(assetManager)
-            WaeLog.error("Failed to inject module resources into [$assetManager]", it)
-        }
+        HookEnv.injectModuleResources(assetManager)
     }
 
     private fun assetsOf(resourcesImplClass: Class<*>, resourcesImpl: Any): AssetManager? =

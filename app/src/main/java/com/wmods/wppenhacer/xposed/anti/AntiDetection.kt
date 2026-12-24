@@ -45,7 +45,8 @@ object AntiDetection : BaseHooker() {
 
     private const val PM_IMPL = "android.app.ApplicationPackageManager"
 
-    private val ROOT_PREFIXES = ROOT_PATHS.map { it.trimEnd('*') }
+    private val ROOT_EXACT = ROOT_PATHS.filterNot { it.endsWith("*") || it.endsWith("/") }.toSet()
+    private val ROOT_PREFIXES = ROOT_PATHS.filter { it.endsWith("*") }.map { it.trimEnd('*') }
 
     override fun onHook() {
         // No per-package init needed; everything happens in loadSystem/loadApp below.
@@ -58,11 +59,10 @@ object AntiDetection : BaseHooker() {
 
     /** Called in the WhatsApp main process to protect against app-level detection. */
     fun loadApp(param: PackageParam, loader: ClassLoader) {
-        hideDebuggableFlag(loader)
         hideInstalledPackages(loader)
         hideRootPaths()
         hideSafetyNetAndIntegrity(loader)
-        hideApplicationFlags(loader)
+        hideApplicationInfo(loader)
         hideZygiskDenyList(loader)
         hideLoadedLibraries()
         hideProcessNames()
@@ -100,47 +100,23 @@ object AntiDetection : BaseHooker() {
         }
     }
 
-    private fun hideDebuggableFlag(loader: ClassLoader) {
-        runCatching {
-            packageManagerImpl(loader).resolve().firstMethod {
-                name = "getApplicationInfo"
-                parameters(String::class, Int::class)
-            }.hook {
-                after {
-                    val info = result as? ApplicationInfo ?: return@after
-                    info.flags = info.flags and ApplicationInfo.FLAG_DEBUGGABLE.inv()
-                }
-            }
-        }.onFailure { WaeLog.log("AntiDetection: could not hook debuggable flag", it) }
-    }
-
     private fun hideInstalledPackages(loader: ClassLoader) {
         val pm = packageManagerImpl(loader)
         val hooks = listOf(
             runCatching {
-                pm.resolve().firstMethod {
+                pm.resolve().method {
                     name = "getInstalledPackages"
-                    parameters(Int::class)
-                }.hook {
-                    after { filterPackages(result) }
+                }.hookAll {
+                    after { result = filterPackages(result) }
                 }
             },
             runCatching {
-                pm.resolve().firstMethod {
-                    name = "getInstalledPackages"
-                    parameters(Int::class, Int::class)
-                }.hook {
-                    after { filterPackages(result) }
-                }
-            },
-            runCatching {
-                pm.resolve().firstMethod {
+                pm.resolve().method {
                     name = "getInstalledApplications"
-                    parameters(Int::class)
-                }.hook {
+                }.hookAll {
                     after {
-                        val apps = result as? MutableList<ApplicationInfo> ?: return@after
-                        apps.removeAll { isHiddenPackage(it.packageName) }
+                        val apps = result as? List<ApplicationInfo> ?: return@after
+                        result = apps.filterNot { isHiddenPackage(it.packageName) }
                     }
                 }
             }
@@ -150,9 +126,9 @@ object AntiDetection : BaseHooker() {
         }
     }
 
-    private fun filterPackages(result: Any?) {
-        val pkgs = result as? MutableList<PackageInfo> ?: return
-        pkgs.removeAll { isHiddenPackage(it.packageName) }
+    private fun filterPackages(result: Any?): Any? {
+        val pkgs = result as? List<PackageInfo> ?: return result
+        return pkgs.filterNot { isHiddenPackage(it.packageName) }
     }
 
     private fun isHiddenPackage(packageName: String?): Boolean {
@@ -211,6 +187,7 @@ object AntiDetection : BaseHooker() {
             !path.startsWith("/sbin/") && !path.startsWith("/cache/") &&
             !path.startsWith("/dev/")
         ) return false
+        if (path in ROOT_EXACT || path == "/data/adb" || path.startsWith("/data/adb/")) return true
         for (prefix in ROOT_PREFIXES) {
             if (path.startsWith(prefix)) return true
         }
@@ -270,16 +247,15 @@ object AntiDetection : BaseHooker() {
         }
     }
 
-    private fun hideApplicationFlags(loader: ClassLoader) {
+    private fun hideApplicationInfo(loader: ClassLoader) {
         runCatching {
-            packageManagerImpl(loader).resolve().firstMethod {
+            packageManagerImpl(loader).resolve().method {
                 name = "getApplicationInfo"
-                parameters(String::class, Int::class)
             }.hookAll {
                 after {
                     val info = result as? ApplicationInfo ?: return@after
+                    info.flags = info.flags and ApplicationInfo.FLAG_DEBUGGABLE.inv()
                     if (isHiddenPackage(info.packageName)) {
-                        info.flags = info.flags and ApplicationInfo.FLAG_DEBUGGABLE.inv()
                         info.enabled = false
                     }
                 }
@@ -290,10 +266,9 @@ object AntiDetection : BaseHooker() {
     /** Hide our module and root-management packages from package queries. */
     private fun hideZygiskDenyList(loader: ClassLoader) {
         runCatching {
-            packageManagerImpl(loader).resolve().firstMethodOrNull {
+            packageManagerImpl(loader).resolve().method {
                 name = "getPackageInfo"
-                parameters(String::class, Int::class)
-            }?.hook {
+            }.hookAll {
                 after {
                     val info = result as? PackageInfo ?: return@after
                     if (isHiddenPackage(info.packageName)) {
@@ -315,9 +290,9 @@ object AntiDetection : BaseHooker() {
                         val files = result as? Array<File> ?: return@after
                         result = files.filterNot { f ->
                             val name = f.name.lowercase()
-                            name.contains("waenhancer") || name.contains("wae_") ||
-                                    name.contains("magisk") || name.contains("kernelsu") ||
-                                    name.contains("zygisk")
+                            name.contains("waenhancer") || name.contains("wppenhacer") ||
+                                    name.contains("wae_") || name.contains("magisk") ||
+                                    name.contains("kernelsu") || name.contains("zygisk")
                         }.toTypedArray()
                     }
                 }
@@ -356,7 +331,9 @@ object AntiDetection : BaseHooker() {
     private fun isHiddenLibrary(name: String): Boolean {
         val lower = name.lowercase()
         return lower.contains("wae_") || lower.contains("waenhancer") ||
-                lower.contains("zygisk") || lower.contains("kernelsu")
+                lower.contains("wppenhacer") || lower.contains("dexkit") ||
+                lower.contains("audio_opus_converter") || lower.contains("zygisk") ||
+                lower.contains("zygisk_loader") || lower.contains("kernelsu")
     }
 
     private fun hideProcessNames() {

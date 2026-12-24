@@ -31,9 +31,9 @@ object HookEnv {
         java.util.Collections.newSetFromMap(java.util.IdentityHashMap<AssetManager, Boolean>())
     )
 
-    fun claimAssetManager(assets: AssetManager): Boolean = injectedAssetManagers.add(assets)
+    private fun claimAssetManager(assets: AssetManager): Boolean = injectedAssetManagers.add(assets)
 
-    fun releaseAssetManager(assets: AssetManager) {
+    private fun releaseAssetManager(assets: AssetManager) {
         injectedAssetManagers.remove(assets)
     }
 
@@ -46,6 +46,22 @@ object HookEnv {
         }.onFailure {
             HookBridge.logWarn("Failed to resolve installed module APK path: ${it.message}")
         }.getOrNull()?.also { moduleApkPath = it }
+    }
+
+    /** Adds the installed module APK to [assets] once and returns whether it is available. */
+    fun injectModuleResources(assets: AssetManager): Boolean {
+        val path = resolveModuleApkPath() ?: return false
+        if (!claimAssetManager(assets)) return true
+        return try {
+            val method = AssetManager::class.java.getDeclaredMethod("addAssetPath", String::class.java)
+            method.isAccessible = true
+            method.invoke(assets, path)
+            true
+        } catch (th: Throwable) {
+            releaseAssetManager(assets)
+            HookBridge.logError("Failed to inject module resources into AssetManager", th)
+            false
+        }
     }
 }
 
@@ -121,10 +137,8 @@ open class PackageParam {
     private fun hookExecutable(executable: Executable, priority: HookPriority): HookCreator.ClassicMemberHooker =
         HookCreator.ClassicMemberHooker(executable, priority)
 
-    private fun hookExecutables(executables: List<Executable>, priority: HookPriority): HookCreator.ClassicMemberHooker {
-        require(executables.isNotEmpty()) { "No hookable members in collection" }
-        return HookCreator.ClassicMemberHooker(executables, priority)
-    }
+    private fun hookExecutables(executables: List<Executable>, priority: HookPriority): HookCreator.ClassicMemberHooker =
+        HookCreator.ClassicMemberHooker(executables, priority)
 
     // ---- class loading helpers ----
 
@@ -142,24 +156,10 @@ abstract class BaseHooker : PackageParam() {
 
 // ---- Module resource injection ----
 
-private fun injectAssetPath(assets: AssetManager, path: String) {
-    if (!HookEnv.claimAssetManager(assets)) return
-    runCatching {
-        val method = AssetManager::class.java.getDeclaredMethod("addAssetPath", String::class.java)
-        method.isAccessible = true
-        method.invoke(assets, path)
-    }.onFailure {
-        HookEnv.releaseAssetManager(assets)
-        HookBridge.logError("Failed to inject module resources into AssetManager", it)
-    }
-}
-
 fun Resources.injectModuleResources() {
-    val path = HookEnv.resolveModuleApkPath() ?: return
-    injectAssetPath(assets, path)
+    HookEnv.injectModuleResources(assets)
 }
 
 fun Context.injectModuleResources() {
-    val path = HookEnv.resolveModuleApkPath() ?: return
-    injectAssetPath(resources.assets, path)
+    HookEnv.injectModuleResources(resources.assets)
 }

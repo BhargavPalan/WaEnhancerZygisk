@@ -14,6 +14,7 @@ class PrefsProvider : ContentProvider() {
     override fun call(method: String, arg: String?, extras: Bundle?): Bundle? {
         if (method != METHOD_GET_ALL) return null
         val context = context ?: return null
+        if (!ProviderCallerGuard.isAllowed(context)) return null
         val prefs = PreferenceManager.getDefaultSharedPreferences(context)
 
         val values = Bundle()

@@ -99,7 +99,9 @@ internal object ZygiskBootstrap {
         packageNameField = loadedApk.getDeclaredField("mPackageName").apply { isAccessible = true }
         classLoaderField = loadedApk.getDeclaredField("mClassLoader").apply { isAccessible = true }
         this.listener = listener
-        val target = loadedApk.declaredMethods.first { it.name == TARGET }
+        val target = loadedApk.declaredMethods.firstOrNull {
+            it.name == TARGET && it.parameterCount == 1
+        } ?: loadedApk.declaredMethods.first { it.name == TARGET }
         val hooker = ZygiskBootstrap::class.java.getDeclaredMethod(
             TARGET, Any::class.java, Any::class.java
         )

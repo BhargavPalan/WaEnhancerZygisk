@@ -171,21 +171,34 @@ object ScopeHook : BaseHooker() {
         if (callingUid == Process.SYSTEM_UID) return false
 
         val callingApps = getPackagesForUid(if (tiramisu) args[0] else pmsRef.get(), callingUid)
+            ?: getPackagesForUid(packageService(), callingUid)
             ?: return false
         return callingApps.any { it == FeatureLoader.PACKAGE_WPP || it == FeatureLoader.PACKAGE_BUSINESS }
+    }
+
+    private fun packageService(): Any? {
+        pmsRef.get()?.let { return it }
+        return runCatching {
+            val globals = Class.forName("android.app.AppGlobals")
+            val method = globals.getDeclaredMethod("getPackageManager")
+            method.isAccessible = true
+            method.invoke(null)
+        }.getOrNull()?.also { pmsRef.compareAndSet(null, it) }
     }
 
     @Suppress("UNCHECKED_CAST")
     private fun getPackagesForUid(computer: Any?, uid: Int): Array<String>? {
         if (computer == null) return null
-        return Utils.binderLocalScope {
-            val method = getPackagesForUidMethod
-                ?.takeIf { it.declaringClass.isInstance(computer) }
-                ?: ReflectionUtils.findMethodUsingFilter(computer.javaClass) {
-                    it.name == "getPackagesForUid" && it.parameterTypes.contentEquals(arrayOf(Int::class.java))
-                }.also { getPackagesForUidMethod = it }
-            ReflectionUtils.callMethod(method, computer, uid) as? Array<String>
-        }
+        return runCatching {
+            Utils.binderLocalScope {
+                val method = getPackagesForUidMethod
+                    ?.takeIf { it.declaringClass.isInstance(computer) }
+                    ?: ReflectionUtils.findMethodUsingFilter(computer.javaClass) {
+                        it.name == "getPackagesForUid" && it.parameterTypes.contentEquals(arrayOf(Int::class.java))
+                    }.also { getPackagesForUidMethod = it }
+                ReflectionUtils.callMethod(method, computer, uid) as? Array<String>
+            }
+        }.getOrNull()
     }
 
     private fun getPackageNameFromPackageSettings(packageSettings: Any?): String? {

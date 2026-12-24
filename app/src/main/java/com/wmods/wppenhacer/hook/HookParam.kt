@@ -5,6 +5,7 @@ package com.wmods.wppenhacer.hook
 import android.os.Bundle
 import java.lang.reflect.Executable
 import java.lang.reflect.Method
+import java.util.ArrayDeque
 
 enum class HookPriority {
     HIGHEST, HIGH, DEFAULT, LOW, LOWEST
@@ -96,7 +97,7 @@ object HookCreator {
         private var beforeCallback: (HookParam.() -> Unit)? = null
         private var afterCallback: (HookParam.() -> Unit)? = null
         private var interceptCallback: (HookParam.() -> Any?)? = null
-        private val dataExtra = Bundle()
+        private val dataExtraPool = ThreadLocal.withInitial { ArrayDeque<Bundle>() }
 
         @Volatile
         private var active = true
@@ -134,6 +135,14 @@ object HookCreator {
         fun replaceAny(callback: HookParam.() -> Any?) = intercept(callback)
         fun replaceUnit(callback: HookParam.() -> Unit) = intercept { callback(); null }
 
+        private fun acquireDataExtra(): Bundle = dataExtraPool.get().pollLast() ?: Bundle()
+
+        private fun releaseDataExtra(data: Bundle) {
+            data.clear()
+            val pool = dataExtraPool.get()
+            if (pool.size < 8) pool.addLast(data)
+        }
+
         private fun ensureInstalled() {
             if (installed) return
             synchronized(this) {
@@ -151,61 +160,65 @@ object HookCreator {
 
         private fun onIntercept(target: Executable, chain: HookChain): Any? {
             if (!active) return chain.proceed()
-
-            interceptCallback?.let { callback ->
-                val param = HookParam(target, chain, null, dataExtra)
-                var failure: Throwable? = null
-                try {
-                    val value = callback(param)
+            val dataExtra = acquireDataExtra()
+            try {
+                interceptCallback?.let { callback ->
+                    val param = HookParam(target, chain, null, dataExtra)
+                    var failure: Throwable? = null
+                    try {
+                        val value = callback(param)
+                        param.hostThrowable?.let { throw it }
+                        return value
+                    } catch (th: Throwable) {
+                        failure = th
+                    }
                     param.hostThrowable?.let { throw it }
-                    return value
-                } catch (th: Throwable) {
-                    failure = th
+                    HookBridge.logError("intercept callback failed for $target", failure)
+                    return if (param.hasAccessedArgs()) chain.proceed(param.args) else chain.proceed()
                 }
-                param.hostThrowable?.let { throw it }
-                HookBridge.logError("intercept callback failed for $target", failure)
-                return if (param.hasAccessedArgs()) chain.proceed(param.args) else chain.proceed()
-            }
 
-            val before = beforeCallback
-            var beforeParam: HookParam? = null
-            if (before != null) {
-                val param = HookParam(target, chain, null, dataExtra)
-                beforeParam = param
-                try {
-                    before(param)
-                } catch (th: Throwable) {
-                    if (param.hostThrowable == null) {
-                        HookBridge.logError("before callback failed for $target", th)
+                val before = beforeCallback
+                var beforeParam: HookParam? = null
+                if (before != null) {
+                    val param = HookParam(target, chain, null, dataExtra)
+                    beforeParam = param
+                    try {
+                        before(param)
+                    } catch (th: Throwable) {
+                        if (param.hostThrowable == null) {
+                            HookBridge.logError("before callback failed for $target", th)
+                        }
                     }
+                    param.hostThrowable?.let { throw it }
+                    if (param.resultSet) return param.result
                 }
-                param.hostThrowable?.let { throw it }
-                if (param.resultSet) return param.result
-            }
 
-            val originalResult = if (beforeParam != null && beforeParam.hasAccessedArgs()) {
-                chain.proceed(beforeParam.args)
-            } else {
-                chain.proceed()
-            }
+                val originalResult = if (beforeParam != null && beforeParam.hasAccessedArgs()) {
+                    chain.proceed(beforeParam.args)
+                } else {
+                    chain.proceed()
+                }
 
-            val after = afterCallback
-            if (after != null) {
-                val afterParam = HookParam(target, chain, null, dataExtra)
-                afterParam.resultSet = false
-                afterParam.result = originalResult
-                afterParam.resultSet = false
-                try {
-                    after(afterParam)
-                } catch (th: Throwable) {
-                    if (afterParam.hostThrowable == null) {
-                        HookBridge.logError("after callback failed for $target", th)
+                val after = afterCallback
+                if (after != null) {
+                    val afterParam = HookParam(target, chain, null, dataExtra)
+                    afterParam.resultSet = false
+                    afterParam.result = originalResult
+                    afterParam.resultSet = false
+                    try {
+                        after(afterParam)
+                    } catch (th: Throwable) {
+                        if (afterParam.hostThrowable == null) {
+                            HookBridge.logError("after callback failed for $target", th)
+                        }
                     }
+                    afterParam.hostThrowable?.let { throw it }
+                    return if (afterParam.resultSet) afterParam.result else originalResult
                 }
-                afterParam.hostThrowable?.let { throw it }
-                return if (afterParam.resultSet) afterParam.result else originalResult
+                return originalResult
+            } finally {
+                releaseDataExtra(dataExtra)
             }
-            return originalResult
         }
     }
 }

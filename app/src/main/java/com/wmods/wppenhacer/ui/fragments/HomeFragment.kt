@@ -53,12 +53,13 @@ class HomeFragment : BaseFragment() {
 
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
+    private var wppStatusReceiver: BroadcastReceiver? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         val intentFilter = IntentFilter("${BuildConfig.APPLICATION_ID}.RECEIVER_WPP")
-        ContextCompat.registerReceiver(requireContext(), object : BroadcastReceiver() {
+        val receiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
                 try {
                     if (FeatureLoader.PACKAGE_WPP == intent.getStringExtra("PKG")) {
@@ -69,7 +70,19 @@ class HomeFragment : BaseFragment() {
                 } catch (_: Exception) {
                 }
             }
-        }, intentFilter, ContextCompat.RECEIVER_EXPORTED)
+        }
+        wppStatusReceiver = receiver
+        ContextCompat.registerReceiver(
+            requireContext(), receiver, intentFilter, ContextCompat.RECEIVER_EXPORTED
+        )
+    }
+
+    override fun onDestroy() {
+        wppStatusReceiver?.let { receiver ->
+            runCatching { requireContext().unregisterReceiver(receiver) }
+        }
+        wppStatusReceiver = null
+        super.onDestroy()
     }
 
     override fun onCreateView(
@@ -349,7 +362,9 @@ class HomeFragment : BaseFragment() {
                 } catch (e: Exception) {
                     Log.e("importConfigs", e.message ?: "", e)
                     withContext(Dispatchers.Main) {
-                        Toast.makeText(context, e.message, Toast.LENGTH_SHORT).show()
+                        if (_binding != null && isAdded) {
+                            Toast.makeText(context, e.message, Toast.LENGTH_SHORT).show()
+                        }
                     }
                 }
             }

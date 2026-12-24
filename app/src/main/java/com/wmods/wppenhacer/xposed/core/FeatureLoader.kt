@@ -12,7 +12,6 @@ import android.os.Bundle
 import android.widget.Toast
 import com.highcapable.kavaref.KavaRef.Companion.resolve
 import com.wmods.wppenhacer.hook.BaseHooker
-import com.wmods.wppenhacer.App
 import com.wmods.wppenhacer.BuildConfig
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.UpdateChecker
@@ -63,8 +62,10 @@ object FeatureLoader : BaseHooker() {
      */
     @JvmStatic
     fun start(loader: ClassLoader, application: Application, sourceDir: String) {
-        val versionName = application.packageManager
-            .getPackageInfo(application.packageName, 0).versionName
+        val versionName = runCatching {
+            application.packageManager
+                .getPackageInfo(application.packageName, 0).versionName.orEmpty()
+        }.getOrDefault("")
         try {
             load(loader, application, sourceDir, versionName.orEmpty())
         } catch (e: Throwable) {
@@ -192,7 +193,7 @@ object FeatureLoader : BaseHooker() {
             if (type != WppCore.ActivityChangeState.ChangeType.RESUMED) return@addListenerActivity
             PluginLoadingNotifier.dismissLeftover()
             askRestartIfNeeded(activity)
-            if (App.isOriginalPackage && pref.getBoolean("update_check", true)) {
+            if (pref.getBoolean("update_check", true)) {
                 scheduleUpdateCheck(activity)
             }
         }
@@ -268,7 +269,9 @@ object FeatureLoader : BaseHooker() {
         }
 
         executor.shutdown()
-        executor.awaitTermination(PLUGIN_LOAD_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+        if (!executor.awaitTermination(PLUGIN_LOAD_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
+            WaeLog.warn("Feature loading exceeded ${PLUGIN_LOAD_TIMEOUT_SECONDS}s, continuing")
+        }
 
         if (debugLogs) {
             WaeLog.log(timings?.let { synchronized(it) { it.joinToString("\n") } }.orEmpty())

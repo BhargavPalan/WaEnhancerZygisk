@@ -1,7 +1,7 @@
 package com.wmods.wppenhacer.xposed.features.general
 
 import android.content.SharedPreferences
-import com.highcapable.yukihookapi.hook.core.api.priority.YukiHookPriority
+import com.wmods.wppenhacer.hook.HookPriority
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.WppCore
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator
@@ -31,7 +31,7 @@ class PropsHook(classLoader: ClassLoader, preferences: SharedPreferences) :
         val idIndex = method.parameterTypes.indexOfLast { it == Int::class.javaPrimitiveType }
         if (idIndex < 0) throw IllegalStateException("No prop id parameter in $method")
 
-        method.hook(priority = YukiHookPriority.HIGHEST).after {
+        method.hook(priority = HookPriority.HIGHEST).after {
             val id = args[idIndex] as? Int ?: return@after
             val override = resolve(id, result) ?: return@after
             result = override

@@ -1,7 +1,7 @@
 package com.wmods.wppenhacer.xposed.core.datastore
 
 import android.content.Context
-import com.highcapable.yukihookapi.hook.log.YLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import java.io.BufferedOutputStream
 import java.io.ByteArrayInputStream
 import java.io.DataInputStream
@@ -41,7 +41,7 @@ class UnobfuscatorCacheDataStore private constructor(context: Context) {
         try {
             DataInputStream(ByteArrayInputStream(cacheFile.readBytes())).use { input ->
                 if (input.readInt() != FILE_MAGIC || input.readInt() != FILE_VERSION) {
-                    YLog.warn("Unobfuscator cache file has an unknown format, starting empty")
+                    WaeLog.warn("Unobfuscator cache file has an unknown format, starting empty")
                     return
                 }
                 repeat(input.readInt()) {
@@ -50,7 +50,7 @@ class UnobfuscatorCacheDataStore private constructor(context: Context) {
                 }
             }
         } catch (e: Exception) {
-            YLog.error("Unobfuscator cache file is corrupt, starting empty", e)
+            WaeLog.error("Unobfuscator cache file is corrupt, starting empty", e)
             memoryCache.clear()
         }
     }
@@ -89,7 +89,7 @@ class UnobfuscatorCacheDataStore private constructor(context: Context) {
         try {
             writer.submit { flush() }.get()
         } catch (e: Exception) {
-            YLog.error("flushBlocking failed", e)
+            WaeLog.error("flushBlocking failed", e)
         }
     }
 
@@ -112,11 +112,11 @@ class UnobfuscatorCacheDataStore private constructor(context: Context) {
                 }
             }
             if (!tmpFile.renameTo(cacheFile)) {
-                YLog.error("Failed to replace the unobfuscator cache file")
+                WaeLog.error("Failed to replace the unobfuscator cache file")
                 tmpFile.delete()
             }
         } catch (e: Exception) {
-            YLog.error("Failed to persist the unobfuscator cache", e)
+            WaeLog.error("Failed to persist the unobfuscator cache", e)
             tmpFile.delete()
         }
     }
@@ -124,7 +124,7 @@ class UnobfuscatorCacheDataStore private constructor(context: Context) {
     private fun deleteLegacyDataStore() {
         val legacyFile = File(appContext.filesDir, LEGACY_DATASTORE_PATH)
         if (legacyFile.exists() && !legacyFile.delete()) {
-            YLog.warn("Unable to delete the legacy unobfuscator DataStore file")
+            WaeLog.warn("Unable to delete the legacy unobfuscator DataStore file")
         }
     }
 

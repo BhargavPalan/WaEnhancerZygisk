@@ -2,11 +2,8 @@ package com.wmods.wppenhacer.xposed.downgrade
 
 import android.os.Build
 import com.highcapable.kavaref.KavaRef.Companion.resolve
-import com.highcapable.yukihookapi.extension.kavaref.hook
-import com.highcapable.yukihookapi.extension.kavaref.hookAll
-import com.highcapable.yukihookapi.extension.kavaref.toClassOrNull
-import com.highcapable.yukihookapi.hook.entity.YukiBaseHooker
-import com.highcapable.yukihookapi.hook.log.YLog
+import com.wmods.wppenhacer.hook.BaseHooker
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import com.wmods.wppenhacer.xposed.core.FeatureLoader
 
 /**
@@ -18,7 +15,7 @@ import com.wmods.wppenhacer.xposed.core.FeatureLoader
  * The hooks below mirror CorePatch's per-version `checkDowngrade` targets but
  * are scoped to our supported packages only.
  */
-object Patch : YukiBaseHooker() {
+object Patch : BaseHooker() {
 
     override fun onHook() {
         when (Build.VERSION.SDK_INT) {
@@ -48,7 +45,7 @@ object Patch : YukiBaseHooker() {
             Build.VERSION_CODES.Q,
             Build.VERSION_CODES.P -> hookApi28to29()
 
-            else -> YLog.debug("Patch: Unsupported Android version ${Build.VERSION.SDK_INT}")
+            else -> WaeLog.debug("Patch: Unsupported Android version ${Build.VERSION.SDK_INT}")
         }
     }
 
@@ -87,7 +84,7 @@ object Patch : YukiBaseHooker() {
                     }
                 }
             }
-        }.onFailure { YLog.error("Patch: failed to hook $utilsClass#checkDowngrade", it) }
+        }.onFailure { WaeLog.error("Patch: failed to hook $utilsClass#checkDowngrade", it) }
     }
 
     /**
@@ -123,7 +120,7 @@ object Patch : YukiBaseHooker() {
                     }
                 }
             }.onFailure {
-                YLog.error(
+                WaeLog.error(
                     "Patch: failed to hook PMS#checkDowngrade(AndroidPackage, PackageInfoLite)",
                     it
                 )
@@ -142,7 +139,7 @@ object Patch : YukiBaseHooker() {
                     }
                 }
             }
-        }.onFailure { YLog.error("Patch: failed to hook Flyme checkDowngrade", it) }
+        }.onFailure { WaeLog.error("Patch: failed to hook Flyme checkDowngrade", it) }
     }
 
     /**
@@ -170,6 +167,6 @@ object Patch : YukiBaseHooker() {
                     }
                 }
             }
-        }.onFailure { YLog.error("Patch: failed to hook Q/P checkDowngrade", it) }
+        }.onFailure { WaeLog.error("Patch: failed to hook Q/P checkDowngrade", it) }
     }
 }

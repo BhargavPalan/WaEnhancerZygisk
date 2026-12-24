@@ -1,11 +1,10 @@
 package com.wmods.wppenhacer.xposed.core.components
 
 import com.highcapable.kavaref.KavaRef.Companion.resolve
-import com.highcapable.yukihookapi.extension.kavaref.hookAll
-import com.highcapable.yukihookapi.hook.param.PackageParam
+import com.wmods.wppenhacer.hook.PackageParam
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import org.luckypray.dexkit.query.enums.StringMatchType
 import java.io.InputStream
 import java.lang.reflect.Field
@@ -94,7 +93,7 @@ class WaContactWpp(instance: Any?) {
 
 
                 } catch (e: Exception) {
-                    YukiLog.log(e)
+                    WaeLog.log(e)
                 }
             }
         }
@@ -113,7 +112,7 @@ class WaContactWpp(instance: Any?) {
                     result?.let { WaContactWpp(it) }
                 } else null
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
                 null
             }
         }
@@ -137,7 +136,7 @@ class WaContactWpp(instance: Any?) {
             val userJidObj = fieldUserJid?.get(waContactData)
             userJidObj?.let { FMessageWpp.UserJid(it) } ?: FMessageWpp.UserJid()
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
             FMessageWpp.UserJid()
         }
     }
@@ -147,7 +146,7 @@ class WaContactWpp(instance: Any?) {
             return try {
                 fieldDataGetDisplayName?.get(waContactData) as? String
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
                 null
             }
         }
@@ -164,7 +163,7 @@ class WaContactWpp(instance: Any?) {
                     fieldGetWaName?.get(mInstance) as? String
                 }
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
                 null
             }
         }
@@ -173,7 +172,7 @@ class WaContactWpp(instance: Any?) {
         try {
             fieldContactData?.get(mInstance)
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
             null
         }
     }
@@ -194,7 +193,7 @@ class WaContactWpp(instance: Any?) {
                 method.invoke(instance, *args) as? InputStream
             } else null
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
             null
         }
     }
@@ -203,7 +202,7 @@ class WaContactWpp(instance: Any?) {
         return try {
             fieldNumber?.get(mInstance) != null
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
             false
         }
     }

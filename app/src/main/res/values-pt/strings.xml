@@ -2,7 +2,7 @@
 <resources>
     <string name="force_restore_backup">Forçar restauração de backup</string>
     <string name="force_restore_backup_summary">Inicia a tela de restauração de backup manualmente. Use esta opção caso tenha pulado a restauração durante a configuração inicial.</string>
-    <string name="app_desc">Um módulo Xposed para personalizar seu WhatsApp</string>
+    <string name="app_desc">Um módulo Zygisk para personalizar seu WhatsApp</string>
     <string name="antirevoke">Anti deletar mensagens</string>
     <string name="antirevoke_sum">Quando ativo, as mensagens não serão apagadas para você.</string>
     <string name="ghostmode">Ocultar digitando</string>
@@ -127,8 +127,8 @@
     <string name="version_s">Versão: %s</string>
     <string name="module_disabled">Módulo desativado</string>
     <string name="whatsapp_in_background">WhatsApp em segundo plano</string>
-    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_lsposed">O WhatsApp não está em execução ou não foi ativado no LSPosed</string>
-    <string name="business_is_not_running_or_has_not_been_activated_in_lsposed">O WhatsApp Business não está em execução ou não foi ativado no LSPosed</string>
+    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_zygisk">O WhatsApp não está em execução ou não foi ativado no Zygisk</string>
+    <string name="business_is_not_running_or_has_not_been_activated_in_zygisk">O WhatsApp Business não está em execução ou não foi ativado no Zygisk</string>
     <string name="restart_wpp">É necessário reiniciar o WhatsApp para que as alterações do Wa Enhancer tenham efeito.\n\nDeseja reiniciar?</string>
     <string name="version_s_not_listed">A versão %s não está listada nas versões suportadas.\nPor favor, use uma versão suportada do WhatsApp!</string>
     <string name="media">Mídia</string>
@@ -315,9 +315,9 @@
     <string name="select_status_type">Selecione o tipo de status</string>
     <string name="open_camera">Abrir câmera</string>
     <string name="edit_text">Editar texto</string>
-    <string name="about_info">Wa Enhancer é um módulo Xposed que melhora sua experiência com o WhatsApp, oferecendo recursos avançados de privacidade, personalização da tela inicial, ajustes gerais e opções de mídia.</string>
+    <string name="about_info">Wa Enhancer é um módulo Zygisk que melhora sua experiência com o WhatsApp, oferecendo recursos avançados de privacidade, personalização da tela inicial, ajustes gerais e opções de mídia.</string>
     <string name="installation">Instalação</string>
-    <string name="installation_desc">1. Certifique-se de que seu dispositivo esteja rooteado.\n2. Instale o Xposed Framework em seu dispositivo.\n3. Baixe o Wa Enhancer no repositório do Xposed.\n4. Instale o Wa Enhancer APK.\n5. Ative o módulo Wa Enhancer no app Xposed Installer.</string>
+    <string name="installation_desc">1. Certifique-se de que seu dispositivo esteja rooteado.\n2. Instale o Zygisk-compatible manager em seu dispositivo.\n3. Baixe o Wa Enhancer no repositório do Zygisk.\n4. Instale o Wa Enhancer APK.\n5. Ative o módulo Wa Enhancer no app Zygisk manager.</string>
     <string name="go_to_telegram">Ir para o Telegram</string>
     <string name="go_to_github">Ir para o GitHub</string>
     <string name="contributors">Contribuidores</string>
@@ -393,7 +393,7 @@
     <string name="show_menu_buttons_as_icons">Mostrar botões na tela inicial</string>
     <string name="show_menu_buttons_as_icons_sum">Mostre os botões ativados no Wa Enhancer na barra superior da tela inicial do WhatsApp</string>
     <string name="starting_cache">Iniciando hook cache no WhatsApp. Isso pode demorar um pouco.</string>
-    <string name="bridge_error">Bridge Failed: Ative o Framework do Sistema no LSPosed e reinicie o dispositivo</string>
+    <string name="bridge_error">Bridge Failed: Ative o Framework do Sistema no Zygisk e reinicie o dispositivo</string>
     <string name="disable_battery_optimization">Desativar otimização da bateria</string>
     <string name="bootloader_spoofer_sum">Use isto se você foi banido e está recebendo a mensagem para usar o app oficial do WhatsApp</string>
     <string name="not_available">não disponível</string>
@@ -457,7 +457,7 @@
     <string name="disable_status_in_the_profile_photo_sum">Quando ativo, o círculo que aparece na foto de perfil de cada contato quando há um novo status é desativado.</string>
     <string name="download_not_available">O download não está disponível ou a mídia não foi totalmente baixada</string>
     <string name="disable_whatsapp_expiration">Desativar expiração do WhatsApp</string>
-    <string name="disable_whatsapp_expiration_sum">Desativa a versão expirada do WhatsApp, (Nota: Desativar manualmente para atualizar o WhatsApp na Play Store ou marcar a Play Store no LSposed)</string>
+    <string name="disable_whatsapp_expiration_sum">Desativa a versão expirada do WhatsApp, (Nota: Desativar manualmente para atualizar o WhatsApp na Play Store ou marcar a Play Store no Zygisk)</string>
     <string name="disable_ads">Bloquear anúncios</string>
     <string name="disable_ads_sum">Bloqueia anúncios no WhatsApp</string>
     <string name="lockedchats_enhancer">Conversas bloqueadas aprimoradas</string>
@@ -589,7 +589,7 @@
     <string name="hide_launcher_icon">Ocultar ícone do WAE</string>
     <string name="hide_launcher_icon_sum">Oculta o ícone do WAE no launcher</string>
     <string name="hide_launcher_icon_dialog_title">Ocultar ícone</string>
-    <string name="hide_launcher_icon_dialog_msg">Se você ocultar o ícone, só poderá abrir o app pelo menu de configurações do WhatsApp ou pelo gerenciador LSPosed/Vector.\n\nO atalho no menu do WhatsApp foi ativado automaticamente.</string>
+    <string name="hide_launcher_icon_dialog_msg">Se você ocultar o ícone, só poderá abrir o app pelo menu de configurações do WhatsApp ou pelo gerenciador Zygisk/Vector.\n\nO atalho no menu do WhatsApp foi ativado automaticamente.</string>
     <string name="toastdeleted_sources">Mostrar o aviso para</string>
     <string name="toastdeleted_sources_sum">Escolha em quais conversas o aviso de mensagem apagada aparece</string>
     <string name="private_chats">Conversas privadas</string>
@@ -603,3 +603,4 @@
     <string name="download_cover_photo_question">Baixar a foto de capa?</string>
     <string name="cover_photo_original_unavailable">Original indisponível, salvando a imagem exibida</string>
 </resources>
+

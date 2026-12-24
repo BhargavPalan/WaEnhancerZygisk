@@ -23,9 +23,10 @@ import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.highcapable.yukihookapi.YukiHook
+import com.wmods.wppenhacer.hook.HookStatus
 import com.wmods.wppenhacer.App
 import com.wmods.wppenhacer.BuildConfig
+import com.wmods.wppenhacer.UpdateChecker
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.adapter.LogLineAdapter
 import com.wmods.wppenhacer.databinding.DialogDiagnosticsLogBinding
@@ -83,10 +84,6 @@ class HomeFragment : BaseFragment() {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
 
         checkStateWpp(requireActivity())
-        // libxposed binds the framework service asynchronously, refresh once it connects.
-        YukiHook.Status.observeFrameworkService(viewLifecycleOwner.lifecycle) {
-            if (_binding != null) updateModuleStatus()
-        }
 
         binding.rebootBtn.setOnClickListener { view ->
             animateClick(view)
@@ -369,7 +366,7 @@ class HomeFragment : BaseFragment() {
     }
 
     private fun updateModuleStatus() {
-        if (YukiHook.Status.isModuleActive) {
+        if (HookStatus.isModuleActive) {
             binding.statusIcon.setImageResource(R.drawable.ic_round_check_circle_24)
             binding.statusTitle.setText(R.string.module_enabled)
             binding.statusSummary.text =
@@ -486,7 +483,7 @@ class HomeFragment : BaseFragment() {
 
     private fun disableBusiness() {
         binding.statusIcon3.setImageResource(R.drawable.ic_round_error_outline_24)
-        binding.statusTitle3.setText(R.string.business_is_not_running_or_has_not_been_activated_in_lsposed)
+        binding.statusTitle3.setText(R.string.business_is_not_running_or_has_not_been_activated_in_zygisk)
         binding.status3.getChildAt(0).setBackgroundResource(R.drawable.gradient_error)
         binding.statusSummary3.visibility = View.GONE
         binding.rebootBtn2.visibility = View.GONE
@@ -494,7 +491,7 @@ class HomeFragment : BaseFragment() {
 
     private fun disableWpp() {
         binding.statusIcon2.setImageResource(R.drawable.ic_round_error_outline_24)
-        binding.statusTitle2.setText(R.string.whatsapp_is_not_running_or_has_not_been_activated_in_lsposed)
+        binding.statusTitle2.setText(R.string.whatsapp_is_not_running_or_has_not_been_activated_in_zygisk)
         binding.status2.getChildAt(0).setBackgroundResource(R.drawable.gradient_error)
         binding.statusSummary1.visibility = View.GONE
         binding.rebootBtn.visibility = View.GONE
@@ -536,10 +533,7 @@ class HomeFragment : BaseFragment() {
                         return@use
                     }
 
-                    val parts = tagName.split("-")
-                    val hash = if (parts.size > 1) parts[1].trim() else ""
-                    val isNewVersion = hash.isNotEmpty() && !BuildConfig.VERSION_NAME.lowercase()
-                        .contains(hash.lowercase().trim())
+                    val isNewVersion = UpdateChecker.isNewerVersion(tagName)
 
                     updateCardState(
                         success = true,

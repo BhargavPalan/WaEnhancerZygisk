@@ -6,9 +6,8 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteTransactionListener
 import android.os.Bundle
 import com.highcapable.kavaref.KavaRef.Companion.resolve
-import com.highcapable.yukihookapi.extension.kavaref.hook
-import com.highcapable.yukihookapi.hook.core.YukiHookCreator
-import com.highcapable.yukihookapi.hook.param.HookParam
+import com.wmods.wppenhacer.hook.HookCreator
+import com.wmods.wppenhacer.hook.HookParam
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.WppCore.homeActivityClass
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator.loadChatLimitDelete2Method
@@ -18,7 +17,7 @@ import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator.loadFmessageTimestam
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator.loadSeeMoreConstructor
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import java.lang.ref.WeakReference
 import java.util.concurrent.TimeUnit
 
@@ -103,7 +102,7 @@ class ChatLimit(loader: ClassLoader, preferences: SharedPreferences) :
     }
 
     private fun captureMsgStoreDatabase() {
-        var handle: YukiHookCreator.MemberHooker<HookParam>.Handle? = null
+        var handle: HookCreator.MemberHooker<HookParam>.Handle? = null
         handle = SQLiteDatabase::class.java.resolve().firstMethod {
             name = "beginTransactionWithListener"
             parameters(SQLiteTransactionListener::class.java)
@@ -129,7 +128,7 @@ class ChatLimit(loader: ClassLoader, preferences: SharedPreferences) :
                             "WHERE expire_timestamp IS NULL OR expire_timestamp != $KEEP_EXPIRE_TIMESTAMP"
                 )
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
             }
         }
     }

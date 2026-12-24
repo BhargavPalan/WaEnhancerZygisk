@@ -7,10 +7,9 @@ import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.widget.Toast
 import com.highcapable.kavaref.KavaRef.Companion.resolve
-import com.highcapable.yukihookapi.extension.kavaref.hook
-import com.highcapable.yukihookapi.hook.log.YLog
-import com.highcapable.yukihookapi.hook.param.HookParam
-import com.highcapable.yukihookapi.hook.param.PackageParam
+import com.wmods.wppenhacer.xposed.utils.WaeLog
+import com.wmods.wppenhacer.hook.HookParam
+import com.wmods.wppenhacer.hook.PackageParam
 import com.wmods.wppenhacer.xposed.core.FeatureLoader
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
@@ -168,7 +167,7 @@ object HookBL {
                 keyDescriptionOctetStr
             )
         } catch (t: Throwable) {
-            YLog.error("BLHook", t)
+            WaeLog.error("BLHook", t)
         }
         return extension
     }
@@ -258,7 +257,7 @@ object HookBL {
                 keyDescriptionOctetStr
             )
         } catch (t: Throwable) {
-            YLog.error("BLHook", t)
+            WaeLog.error("BLHook", t)
         }
         return null
     }
@@ -297,7 +296,7 @@ object HookBL {
 
             return JcaX509CertificateConverter().getCertificate(certHolder)
         } catch (t: Throwable) {
-            YLog.error("BLHook", t)
+            WaeLog.error("BLHook", t)
         }
         return null
     }
@@ -351,7 +350,7 @@ object HookBL {
             val certHolder = certBuilder.build(contentSigner)
             return JcaX509CertificateConverter().getCertificate(certHolder)
         } catch (t: Throwable) {
-            YLog.error("BLHook", t)
+            WaeLog.error("BLHook", t)
         }
         return certificate
     }
@@ -403,7 +402,7 @@ object HookBL {
         val xmlContent = prefs.getString("bootloader_spoofer_xml", "")?.trim()?.removePrefix("\uFEFF") ?: ""
         if (xmlContent.isEmpty()) return
         if (!xmlContent.startsWith("<")) {
-            YLog.warn("HookBL: bootloader_spoofer_xml does not hold keybox XML, select the keybox file again")
+            WaeLog.warn("HookBL: bootloader_spoofer_xml does not hold keybox XML, select the keybox file again")
             return
         }
         try {
@@ -413,7 +412,7 @@ object HookBL {
             keyPair_RSA = null
             certs_EC.clear()
             certs_RSA.clear()
-            YLog.error("HookBL", t)
+            WaeLog.error("HookBL", t)
             Utils.showToast(
                 "Error parsing custom keybox XML: ${t.message}",
                 Toast.LENGTH_LONG
@@ -421,7 +420,7 @@ object HookBL {
             return
         }
         if (keyPair_EC == null && keyPair_RSA == null) return
-        YLog.debug("Successfully loaded custom keybox keys")
+        WaeLog.debug("Successfully loaded custom keybox keys")
 
         try {
             val app = FeatureLoader.mApp
@@ -474,7 +473,7 @@ object HookBL {
             }
 
         } catch (t: Throwable) {
-            YLog.error("BLHook", t)
+            WaeLog.error("BLHook", t)
         }
 
         try {
@@ -485,7 +484,7 @@ object HookBL {
                 }.hook().before { attestationChallengeBytes = args[0] as ByteArray }
             }
         } catch (t: Throwable) {
-            YLog.error("BLHook", t)
+            WaeLog.error("BLHook", t)
         }
 
         try {
@@ -508,7 +507,7 @@ object HookBL {
 
             }
         } catch (t: Throwable) {
-            YLog.error("BLHook", t)
+            WaeLog.error("BLHook", t)
         }
 
         try {
@@ -527,7 +526,7 @@ object HookBL {
                         @Suppress("UNCHECKED_CAST")
                         certificates = result as? Array<Certificate>
                     } catch (t: Throwable) {
-                        YLog.error("BLHook", t)
+                        WaeLog.error("BLHook", t)
                     }
 
                     val certificateList = LinkedList<Certificate>()
@@ -559,7 +558,7 @@ object HookBL {
 
             }
         } catch (t: Throwable) {
-            YLog.error("BLHook", t)
+            WaeLog.error("BLHook", t)
         }
     }
 }

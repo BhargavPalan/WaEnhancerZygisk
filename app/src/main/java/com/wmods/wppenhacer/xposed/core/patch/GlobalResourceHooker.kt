@@ -6,84 +6,24 @@ import android.content.res.AssetManager
 import android.content.res.Resources
 import com.highcapable.kavaref.KavaRef.Companion.asResolver
 import com.highcapable.kavaref.KavaRef.Companion.resolve
-import com.highcapable.yukihookapi.YukiHook
-import com.highcapable.yukihookapi.extension.kavaref.hook
-import com.highcapable.yukihookapi.extension.kavaref.hookAll
-import com.highcapable.yukihookapi.extension.kavaref.resolver.AndroidHiddenApiBypassResolver
-import com.highcapable.yukihookapi.extension.kavaref.toClass
-import com.highcapable.yukihookapi.extension.kavaref.toClassOrNull
-import com.highcapable.yukihookapi.hook.entity.YukiBaseHooker
-import com.highcapable.yukihookapi.hook.factory.injectModuleResources
-import com.highcapable.yukihookapi.hook.log.YLog
-import com.wmods.wppenhacer.BuildConfig
-import java.io.File
-import java.nio.file.Files
-import java.nio.file.StandardCopyOption
+import com.wmods.wppenhacer.hook.HookEnv
+import com.wmods.wppenhacer.hook.HookStatus
+import com.wmods.wppenhacer.hook.AndroidHiddenApiBypassResolver
+import com.wmods.wppenhacer.hook.BaseHooker
+import com.wmods.wppenhacer.hook.injectModuleResources
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 
-class GlobalResourceHooker : YukiBaseHooker() {
-
-    companion object {
-        private const val COPIED_APK_NAME = "wae_module.apk"
-    }
-
-    private val injectedModulePath: String? by lazy { copyModuleApkToHostFilesDir() }
-
-    private fun copyModuleApkToHostFilesDir(): String? {
-        val sourcePath = currentModulePath() ?: return null
-        val hostDataDir = appInfo.dataDir.takeIf { it.isNotBlank() } ?: return null
-        val hostFilesDir = File(hostDataDir, "files")
-        val targetFile = File(hostFilesDir, COPIED_APK_NAME)
-        val hashFile = File(hostFilesDir, "$COPIED_APK_NAME.hash")
-
-        return runCatching {
-            hostFilesDir.mkdirs()
-
-            val currentFingerprint = getFileFingerprint(sourcePath)
-            val savedFingerprint = hashFile.takeIf { it.exists() }?.readText()
-
-            if (currentFingerprint != savedFingerprint || !targetFile.exists()) {
-                Files.copy(
-                    File(sourcePath).toPath(),
-                    targetFile.toPath(),
-                    StandardCopyOption.REPLACE_EXISTING
-                )
-                currentFingerprint?.let { hashFile.writeText(it) }
-            }
-
-            targetFile.absolutePath
-        }.onFailure {
-            YLog.error(
-                "Failed to copy module APK to host files dir, falling back to original path",
-                it
-            )
-        }.getOrNull() ?: sourcePath
-    }
-
-    private fun currentModulePath(): String? {
-        val knownPath = module.sourceDir
-        if (!knownPath.isNullOrBlank() && File(knownPath).isFile) return knownPath
-        val context = appContext ?: return knownPath
-        val currentPath = runCatching {
-            context.packageManager.getApplicationInfo(BuildConfig.APPLICATION_ID, 0).sourceDir
-        }.getOrNull()?.takeIf { File(it).isFile } ?: return knownPath
-        YLog.warn("Module APK $knownPath not found, using $currentPath")
-        return currentPath
-    }
-
-    private fun getFileFingerprint(path: String): String? {
-        val file = File(path)
-        if (!file.isFile) return null
-        return "${file.length()}:${file.lastModified()}"
-    }
+class GlobalResourceHooker : BaseHooker() {
 
     @SuppressLint("DiscouragedPrivateApi")
     private fun injectIntoAssetManager(assetManager: AssetManager) {
-        if (!YukiHook.Status.isHostEnvironment) {
-            YLog.error("You can only inject module resources in Xposed Environment")
+        if (!HookStatus.isHostEnvironment) {
+            WaeLog.error("You can only inject module resources in Zygisk environment")
             return
         }
 
-        val pathToInject = injectedModulePath ?: currentModulePath() ?: return
+        val pathToInject = HookEnv.resolveModuleApkPath() ?: return
+        if (!HookEnv.claimAssetManager(assetManager)) return
 
         runCatching {
             assetManager.asResolver()
@@ -94,7 +34,8 @@ class GlobalResourceHooker : YukiBaseHooker() {
                     parameters(String::class)
                 }?.invoke(pathToInject)
         }.onFailure {
-            YLog.error("Failed to inject module resources into [$assetManager]", it)
+            HookEnv.releaseAssetManager(assetManager)
+            WaeLog.error("Failed to inject module resources into [$assetManager]", it)
         }
     }
 
@@ -113,7 +54,7 @@ class GlobalResourceHooker : YukiBaseHooker() {
                 if (assetManager != null) {
                     injectIntoAssetManager(assetManager)
                 } else {
-                    YLog.error("AssetManager not found in ResourcesImpl arguments")
+                    WaeLog.error("AssetManager not found in ResourcesImpl arguments")
                 }
             }
         }

@@ -1,7 +1,7 @@
 package com.wmods.wppenhacer.xposed.features.privacy
 
 import android.content.SharedPreferences
-import com.highcapable.yukihookapi.hook.param.HookParam
+import com.wmods.wppenhacer.hook.HookParam
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.WppCore.getPrivBoolean
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator.getMethodDescriptor

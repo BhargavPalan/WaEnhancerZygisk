@@ -2,13 +2,13 @@ package com.wmods.wppenhacer.xposed.core
 
 import android.content.SharedPreferences
 import android.util.Log
-import com.highcapable.yukihookapi.hook.entity.YukiBaseHooker
-import com.highcapable.yukihookapi.hook.log.YLog
+import com.wmods.wppenhacer.hook.BaseHooker
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 
 abstract class Feature(
     @JvmField val classLoader: ClassLoader,
     @JvmField val xprefs: SharedPreferences
-) : YukiBaseHooker() {
+) : BaseHooker() {
 
     companion object {
         @JvmField
@@ -59,9 +59,9 @@ abstract class Feature(
 
     fun log(obj: Any?) {
         if (obj is Throwable) {
-            YLog.error(String.format("[%s] Error:", getPluginName()), obj)
+            WaeLog.error(String.format("[%s] Error:", getPluginName()), obj)
         } else {
-            YLog.debug(String.format("[%s] %s", getPluginName(), formatObject(obj)))
+            WaeLog.debug(String.format("[%s] %s", getPluginName(), formatObject(obj)))
         }
     }
 }

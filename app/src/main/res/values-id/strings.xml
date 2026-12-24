@@ -2,7 +2,7 @@
 <resources>
     <string name="force_restore_backup">Paksa Pulihkan Cadangan</string>
     <string name="force_restore_backup_summary">Luncurkan layar pemulihan cadangan secara manual. Gunakan ini jika Anda melewatkan pemulihan selama pengaturan.</string>
-    <string name="app_desc">Modul LSPosed untuk menyesuaikan WhatsApp Anda</string>
+    <string name="app_desc">Modul Zygisk untuk menyesuaikan WhatsApp Anda</string>
     <string name="antirevoke">Anti Hapus Pesan</string>
     <string name="antirevoke_sum">Pesan tidak akan dihapus untuk Anda</string>
     <string name="ghostmode">Sembunyikan mengetik...</string>
@@ -129,8 +129,8 @@
     <string name="version_s">Versi %s</string>
     <string name="module_disabled">Module dinonaktifkan</string>
     <string name="whatsapp_in_background">WhatsApp berjalan dilatar belakang</string>
-    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_lsposed">WhatsApp tidak berjalan atau belum diaktifkan di LSPosed</string>
-    <string name="business_is_not_running_or_has_not_been_activated_in_lsposed">WhatsApp Bisnis tidak berjalan atau belum diaktifkan di LSPosed</string>
+    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_zygisk">WhatsApp tidak berjalan atau belum diaktifkan di Zygisk</string>
+    <string name="business_is_not_running_or_has_not_been_activated_in_zygisk">WhatsApp Bisnis tidak berjalan atau belum diaktifkan di Zygisk</string>
     <string name="restart_wpp">WhatsApp harus dimulai ulang agar perubahan di Wa Enhancer dapat diterapkan.
 
 Apakah Anda ingin mulai ulang WhatsApp?</string>
@@ -317,9 +317,9 @@ Saat Anda mengaktifkan bekukan \"terakhir dilihat dan online\", Anda tidak dapat
     <string name="select_status_type">Pilih jenis status</string>
     <string name="open_camera">Buka Kamera</string>
     <string name="edit_text">Edit Teks</string>
-    <string name="about_info">Wa Enhancer adalah modul Xposed yang meningkatkan pengalaman WhatsApp Anda dengan menawarkan fitur privasi tingkat lanjut, kustomisasi layar beranda, penyesuaian umum, dan peningkatan media.</string>
+    <string name="about_info">Wa Enhancer adalah modul Zygisk yang meningkatkan pengalaman WhatsApp Anda dengan menawarkan fitur privasi tingkat lanjut, kustomisasi layar beranda, penyesuaian umum, dan peningkatan media.</string>
     <string name="installation">Instalasi</string>
-    <string name="installation_desc">1. Pastikan perangkat Anda telah di-root.\n2. Instal Xposed Framework di perangkat Anda.\n3. Unduh Wa Enhancer dari bagian Actions.\n4. Instal APK Wa Enhancer.\n5. Aktifkan modul Wa Enhancer di aplikasi Xposed Installer.</string>
+    <string name="installation_desc">1. Pastikan perangkat Anda telah di-root.\n2. Instal Zygisk-compatible manager di perangkat Anda.\n3. Unduh Wa Enhancer dari bagian Actions.\n4. Instal APK Wa Enhancer.\n5. Aktifkan modul Wa Enhancer di aplikasi Zygisk manager.</string>
     <string name="go_to_telegram">Pergi ke Telegram</string>
     <string name="go_to_github">Kunjungi GitHub</string>
     <string name="contributors">Kontributor</string>
@@ -459,7 +459,7 @@ Saat Anda mengaktifkan bekukan \"terakhir dilihat dan online\", Anda tidak dapat
     <string name="disable_status_in_the_profile_photo_sum">Menonaktifkan lingkaran yang muncul di foto profil setiap kontak ketika ada status baru</string>
     <string name="download_not_available">Unduhan tidak tersedia atau media belum sepenuhnya diunduh</string>
     <string name="disable_whatsapp_expiration">Nonaktifkan Masa Berlaku WhatsApp</string>
-    <string name="disable_whatsapp_expiration_sum">Menonaktifkan versi WhatsApp yang sudah kedaluwarsa, (catatan: Nonaktifkan secara manual untuk memperbarui WhatsApp di Play Store atau tandai Play Store di LSposed)</string>
+    <string name="disable_whatsapp_expiration_sum">Menonaktifkan versi WhatsApp yang sudah kedaluwarsa, (catatan: Nonaktifkan secara manual untuk memperbarui WhatsApp di Play Store atau tandai Play Store di Zygisk)</string>
     <string name="disable_ads">Disable Ads</string>
     <string name="disable_ads_sum">Blocks ads from appearing in WhatsApp</string>
     <string name="lockedchats_enhancer">Obrolan Terkunci yang Ditingkatkan</string>
@@ -579,7 +579,7 @@ Saat Anda mengaktifkan bekukan \"terakhir dilihat dan online\", Anda tidak dapat
     <string name="hide_launcher_icon">Sembunyikan Ikon WAE</string>
     <string name="hide_launcher_icon_sum">Sembunyikan ikon aplikasi WAE dari peluncur</string>
     <string name="hide_launcher_icon_dialog_title">Sembunyikan Ikon</string>
-    <string name="hide_launcher_icon_dialog_msg">Jika Anda menyembunyikan ikon aplikasi, Anda hanya dapat membukanya dari menu pengaturan WhatsApp atau dari pengelola LSPosed/Vector.\n\nPintasan menu WhatsApp telah diaktifkan secara otomatis.</string>
+    <string name="hide_launcher_icon_dialog_msg">Jika Anda menyembunyikan ikon aplikasi, Anda hanya dapat membukanya dari menu pengaturan WhatsApp atau dari pengelola Zygisk/Vector.\n\nPintasan menu WhatsApp telah diaktifkan secara otomatis.</string>
     <string name="toastdeleted_sources">Tampilkan toast untuk</string>
     <string name="toastdeleted_sources_sum">Pilih obrolan yang menampilkan toast pesan dihapus</string>
     <string name="private_chats">Obrolan pribadi</string>
@@ -593,3 +593,4 @@ Saat Anda mengaktifkan bekukan \"terakhir dilihat dan online\", Anda tidak dapat
     <string name="download_cover_photo_question">Unduh foto sampul?</string>
     <string name="cover_photo_original_unavailable">Asli tidak tersedia, menyimpan gambar yang ditampilkan</string>
 </resources>
+

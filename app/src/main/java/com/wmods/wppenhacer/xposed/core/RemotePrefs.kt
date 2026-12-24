@@ -6,13 +6,11 @@ import android.net.Uri
 import android.provider.Settings
 import com.wmods.wppenhacer.BuildConfig
 import com.wmods.wppenhacer.provider.PrefsProvider
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import androidx.core.net.toUri
-import com.highcapable.yukihookapi.hook.xposed.preference.YukiHookPreferences
 
 class RemotePrefs(
-    context: Context,
-    private val remote: YukiHookPreferences? = null
+    context: Context
 ) : SharedPreferences {
 
     private val resolver = context.contentResolver
@@ -33,20 +31,12 @@ class RemotePrefs(
     private fun data(): Map<String, Any?> {
         snapshot?.let { return it }
         val gen = synchronized(lock) { generation }
-        val loaded = load() ?: return emptyMap()
+        val loaded = loadProvider() ?: return emptyMap()
         synchronized(lock) {
             if (gen == generation) snapshot = loaded
         }
         return loaded
     }
-
-    private fun load(): Map<String, Any?>? = loadRemote() ?: loadProvider()
-
-    // libxposed remote store, filled by RemotePreferencesSync; empty until the module app syncs.
-    private fun loadRemote(): Map<String, Any?>? = runCatching { remote?.all() }
-        .getOrNull()
-        ?.takeIf { it.isNotEmpty() }
-        ?.let { HashMap<String, Any?>(it) }
 
     private fun loadProvider(): Map<String, Any?>? = try {
         val result = runCatching {
@@ -64,7 +54,7 @@ class RemotePrefs(
         }
         if (result == null) null else map
     } catch (e: Throwable) {
-        YukiLog.log(e)
+        WaeLog.log(e)
         null
     }
 

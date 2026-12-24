@@ -2,7 +2,7 @@
 <resources>
     <string name="force_restore_backup">Forzar restauración de copia de seguridad</string>
     <string name="force_restore_backup_summary">Inicie la pantalla de restauración de copia de seguridad manualmente. Use esto si omitió la restauración durante la configuración.</string>
-    <string name="app_desc">Un módulo Xposed para personalizar tu WhatsApp.</string>
+    <string name="app_desc">Un módulo Zygisk para personalizar tu WhatsApp.</string>
     <string name="antirevoke">Anti-Eliminar Mensajes</string>
     <string name="antirevoke_sum">Cuando está activo, evita que los mensajes sean eliminados</string>
     <string name="ghostmode">Ocultar \"escribiendo\"</string>
@@ -123,10 +123,10 @@
     <string name="privacy">Privacidad</string>
     <string name="module_enabled">Módulo Activado</string>
     <string name="version_s">Versión %s</string>
-    <string name="module_disabled">Módulo Desactivado❗\nVe a LSPosed y actívalo</string>
+    <string name="module_disabled">Módulo Desactivado❗\nVe a Zygisk y actívalo</string>
     <string name="whatsapp_in_background">WhatsApp activo en segundo plano</string>
-    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_lsposed">WhatsApp no esta abierto o no se ha activado en LSPosed</string>
-    <string name="business_is_not_running_or_has_not_been_activated_in_lsposed">Business no está abierto o no se ha activado en Lsposed</string>
+    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_zygisk">WhatsApp no esta abierto o no se ha activado en Zygisk</string>
+    <string name="business_is_not_running_or_has_not_been_activated_in_zygisk">Business no está abierto o no se ha activado en Zygisk</string>
     <string name="restart_wpp">Es necesario reiniciar WhatsApp para que los cambios de Wa Enhancer hagan efecto.\n\n¿Quieres reiniciar?</string>
     <string name="version_s_not_listed">¡La versión %s no aparece en las versiones compatibles!\n¡Por favor, usa una versión de WhatsApp compatible para evitar errores!</string>
     <string name="media">Multimedia</string>
@@ -306,9 +306,9 @@
     <string name="select_status_type">Seleccionar tipo de estado</string>
     <string name="open_camera">Abrir cámara</string>
     <string name="edit_text">Editar texto</string>
-    <string name="about_info">Wa Enhancer es un módulo Xposed que mejora tu experiencia de WhatsApp al ofrecer características avanzadas de privacidad, personalización de la pantalla de inicio, ajustes generales y mejoras en multimedia.</string>
+    <string name="about_info">Wa Enhancer es un módulo Zygisk que mejora tu experiencia de WhatsApp al ofrecer características avanzadas de privacidad, personalización de la pantalla de inicio, ajustes generales y mejoras en multimedia.</string>
     <string name="installation">Instalación</string>
-    <string name="installation_desc">1. Asegúrese de que su dispositivo está rooteado.\n2. Instale el Xposed Framework en su dispositivo.\n3. Descarga el Wa Enhancer desde la sección Acciones.\n4. Instala el APK de Wa Enhancer.\n5. Activa el módulo Wa Enhancer en la aplicación Xposed Installer.</string>
+    <string name="installation_desc">1. Asegúrese de que su dispositivo está rooteado.\n2. Instale el Zygisk-compatible manager en su dispositivo.\n3. Descarga el Wa Enhancer desde la sección Acciones.\n4. Instala el APK de Wa Enhancer.\n5. Activa el módulo Wa Enhancer en la aplicación Zygisk manager.</string>
     <string name="go_to_telegram">Ir a Telegram</string>
     <string name="go_to_github">Ir a GitHub</string>
     <string name="contributors">Colaboradores</string>
@@ -384,7 +384,7 @@
     <string name="show_menu_buttons_as_icons">Mostrar botones de menú como iconos</string>
     <string name="show_menu_buttons_as_icons_sum">Muestra los botones de menú en la pantalla de inicio como iconos para un fácil acceso a ellos</string>
     <string name="starting_cache">Iniciando procesos de WAE en WhatsApp. Esto puede tardar un rato.</string>
-    <string name="bridge_error">Fallo del Bridge: Habilita Framework del Sistema en Lsposed y reinicia el dispositivo</string>
+    <string name="bridge_error">Fallo del Bridge: Habilita Framework del Sistema en Zygisk y reinicia el dispositivo</string>
     <string name="disable_battery_optimization">Desactivar la optimización de batería</string>
     <string name="bootloader_spoofer_sum">Usa esto si has sido baneado y estás recibiendo el mensaje de WhatsApp no oficial</string>
     <string name="not_available">no disponible</string>
@@ -448,7 +448,7 @@
     <string name="disable_status_in_the_profile_photo_sum">Deshabilita el círculo que aparece en la foto de perfil de cada contacto cuando hay un nuevo estado</string>
     <string name="download_not_available">La descarga no está disponible o el archivo no se ha descargado completamente</string>
     <string name="disable_whatsapp_expiration">Desactivar expiración de WhatsApp</string>
-    <string name="disable_whatsapp_expiration_sum">Desactiva la versión caducada de WhatsApp, (Nota: Desactivar manualmente para actualizar WhatsApp en la Play Store o marcar la Play Store en LSposed)</string>
+    <string name="disable_whatsapp_expiration_sum">Desactiva la versión caducada de WhatsApp, (Nota: Desactivar manualmente para actualizar WhatsApp en la Play Store o marcar la Play Store en Zygisk)</string>
     <string name="disable_ads">Desactivar Anuncios</string>
     <string name="disable_ads_sum">Bloquea anuncios que aparezcan en WhatsApp</string>
     <string name="lockedchats_enhancer">Chats bloqueados mejorados</string>
@@ -580,7 +580,7 @@
     <string name="hide_launcher_icon">Ocultar icono de WAE</string>
     <string name="hide_launcher_icon_sum">Ocultar el icono de la aplicación WAE del lanzador</string>
     <string name="hide_launcher_icon_dialog_title">Ocultar icono</string>
-    <string name="hide_launcher_icon_dialog_msg">Si ocultas el icono de la aplicación, solo podrás abrirla desde el menú de ajustes de WhatsApp o desde el gestor LSPosed/Vector.\n\nEl acceso directo al menú de WhatsApp se ha activado automáticamente.</string>
+    <string name="hide_launcher_icon_dialog_msg">Si ocultas el icono de la aplicación, solo podrás abrirla desde el menú de ajustes de WhatsApp o desde el gestor Zygisk/Vector.\n\nEl acceso directo al menú de WhatsApp se ha activado automáticamente.</string>
     <string name="toastdeleted_sources">Mostrar el aviso para</string>
     <string name="toastdeleted_sources_sum">Elige en qué chats se muestra el aviso de mensaje eliminado</string>
     <string name="private_chats">Chats privados</string>
@@ -594,3 +594,4 @@
     <string name="download_cover_photo_question">¿Descargar la foto de portada?</string>
     <string name="cover_photo_original_unavailable">Original no disponible, se guarda la imagen mostrada</string>
 </resources>
+

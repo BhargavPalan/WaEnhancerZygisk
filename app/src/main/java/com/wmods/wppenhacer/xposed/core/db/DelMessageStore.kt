@@ -9,7 +9,7 @@ import androidx.sqlite.db.SimpleSQLiteQuery
 import com.wmods.wppenhacer.xposed.core.db.entity.DelMessage
 import com.wmods.wppenhacer.xposed.core.db.entity.DeletedMessageBackupEntity
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import org.json.JSONObject
 import java.util.Locale
 
@@ -56,7 +56,7 @@ class DelMessageStore private constructor(private val context: Context) {
         return try {
             block()
         } catch (exception: Exception) {
-            YukiLog.log(exception)
+            WaeLog.log(exception)
             fallback
         }
     }
@@ -66,7 +66,7 @@ class DelMessageStore private constructor(private val context: Context) {
             try {
                 block()
             } catch (t: Throwable) {
-                YukiLog.log(t)
+                WaeLog.log(t)
             }
         }
     }
@@ -468,7 +468,7 @@ class DelMessageStore private constructor(private val context: Context) {
                 restoredAt = 0L
             )
 
-            YukiLog.log(exception)
+            WaeLog.log(exception)
             return false
         }
     }
@@ -599,7 +599,7 @@ class DelMessageStore private constructor(private val context: Context) {
                 cursor.moveToFirst()
             }
         } catch (exception: Exception) {
-            YukiLog.log(exception)
+            WaeLog.log(exception)
             false
         }
     }
@@ -676,7 +676,7 @@ class DelMessageStore private constructor(private val context: Context) {
                 arrayOf(raw)
             ).useFirstLongOrNull()
         } catch (exception: Exception) {
-            YukiLog.log(exception)
+            WaeLog.log(exception)
             null
         }
     }
@@ -701,7 +701,7 @@ class DelMessageStore private constructor(private val context: Context) {
                 arrayOf(mappedJidId.toString())
             ).useFirstLongOrNull()
         } catch (exception: Exception) {
-            YukiLog.log(exception)
+            WaeLog.log(exception)
             null
         }
     }
@@ -727,7 +727,7 @@ class DelMessageStore private constructor(private val context: Context) {
                 arrayOf(jidRowId.toString())
             ).useFirstLongOrNull()
         } catch (exception: Exception) {
-            YukiLog.log(exception)
+            WaeLog.log(exception)
             null
         }
 
@@ -747,7 +747,7 @@ class DelMessageStore private constructor(private val context: Context) {
                 arrayOf(jidRowId.toString())
             ).useFirstLongOrNull()
         } catch (exception: Exception) {
-            YukiLog.log(exception)
+            WaeLog.log(exception)
             null
         }
     }
@@ -771,7 +771,7 @@ class DelMessageStore private constructor(private val context: Context) {
                 arrayOf(raw)
             ).useFirstLongOrNull()
         } catch (exception: Exception) {
-            YukiLog.log(exception)
+            WaeLog.log(exception)
             null
         }
     }
@@ -862,7 +862,7 @@ class DelMessageStore private constructor(private val context: Context) {
             try {
                 listener.onBackupInserted()
             } catch (t: Throwable) {
-                YukiLog.log(t)
+                WaeLog.log(t)
             }
         }
     }

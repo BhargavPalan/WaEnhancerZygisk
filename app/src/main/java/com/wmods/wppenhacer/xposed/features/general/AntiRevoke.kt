@@ -9,7 +9,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
-import com.highcapable.yukihookapi.hook.param.HookParam
+import com.wmods.wppenhacer.hook.HookParam
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.WppCore
@@ -24,7 +24,7 @@ import com.wmods.wppenhacer.xposed.core.devkit.UnobfuscatorCache
 import com.wmods.wppenhacer.xposed.features.listeners.ConversationItemListener
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import java.lang.reflect.Method
 import java.lang.reflect.Modifier
 import java.text.DateFormat
@@ -171,7 +171,7 @@ class AntiRevoke(loader: ClassLoader, preferences: SharedPreferences) :
                 try {
                     loadRevokedMessagesForJid(fMessage)
                 } catch (t: Throwable) {
-                    YukiLog.log(t)
+                    WaeLog.log(t)
                 } finally {
                     loadingRevokedJids.remove(chatKey)
                 }

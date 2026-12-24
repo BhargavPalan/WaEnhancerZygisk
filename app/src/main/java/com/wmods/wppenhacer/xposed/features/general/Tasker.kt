@@ -14,7 +14,7 @@ import com.wmods.wppenhacer.xposed.core.components.FMessageWpp
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import org.luckypray.dexkit.query.enums.StringMatchType
 
 class Tasker(loader: ClassLoader, preferences: SharedPreferences) : Feature(loader, preferences) {
@@ -117,7 +117,7 @@ class Tasker(loader: ClassLoader, preferences: SharedPreferences) : Feature(load
 
     class SenderMessageBroadcastReceiver : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            YukiLog.log("Message sent")
+            WaeLog.log("Message sent")
             var number = intent.getStringExtra("number")
             if (number == null) {
                 number = intent.getLongExtra("number", 0).toString()

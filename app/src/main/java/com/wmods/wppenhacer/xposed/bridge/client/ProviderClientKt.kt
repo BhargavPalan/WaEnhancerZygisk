@@ -10,7 +10,7 @@ import com.wmods.wppenhacer.xposed.bridge.WaeIIFace
 import com.wmods.wppenhacer.xposed.core.WppCore
 import com.wmods.wppenhacer.xposed.utils.Utils
 import com.wmods.wppenhacer.xposed.utils.WaeCoroutineExceptionHandler
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -57,17 +57,17 @@ class ProviderClientKt : BaseClient() {
                     val potentialService = WaeIIFace.Stub.asInterface(binder)
                     if (potentialService?.asBinder()?.pingBinder() == true) {
                         service = potentialService
-                        YukiLog.log("Bridge Connected: $service")
+                        WaeLog.log("Bridge Connected: $service")
                         return@withTimeout true
                     }
                 }
                 false
             }
         } catch (e: TimeoutCancellationException) {
-            YukiLog.log("Connection timed out: ${e.message}")
+            WaeLog.log("Connection timed out: ${e.message}")
             false
         } catch (e: Exception) {
-            YukiLog.log("Connection error: ${e.message}")
+            WaeLog.log("Connection error: ${e.message}")
             false
         }
     }
@@ -80,7 +80,7 @@ class ProviderClientKt : BaseClient() {
 
                 var success = false
                 repeat(3) { attempt ->
-                    YukiLog.log("Attempt ${attempt + 1} to reconnect...")
+                    WaeLog.log("Attempt ${attempt + 1} to reconnect...")
                     if (performConnection(forceStart = attempt > 0)) {
                         success = true
                         return@repeat

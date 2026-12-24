@@ -6,13 +6,12 @@ import android.content.SharedPreferences
 import android.view.Menu
 import android.widget.Toast
 import com.highcapable.kavaref.KavaRef.Companion.resolve
-import com.highcapable.yukihookapi.extension.kavaref.hookAll
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.components.AlertDialogWpp
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator.findFirstClassUsingName
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import org.luckypray.dexkit.query.enums.StringMatchType
 import java.util.Locale
 
@@ -55,7 +54,7 @@ class BackupRestore(loader: ClassLoader, preferences: SharedPreferences) :
                                 intent.action = "action_show_restore_one_time_setup"
                                 activity.startActivityForResult(intent, 10001)
                             } catch (e: Exception) {
-                                YukiLog.log(e)
+                                WaeLog.log(e)
                                 Utils.showToast(
                                     "Error launching restore activity: " + e.message,
                                     Toast.LENGTH_LONG

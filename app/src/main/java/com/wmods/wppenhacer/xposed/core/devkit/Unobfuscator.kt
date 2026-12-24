@@ -22,7 +22,7 @@ import com.wmods.wppenhacer.xposed.core.WppCore
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import org.luckypray.dexkit.query.FindClass
 import org.luckypray.dexkit.query.FindMethod
 import org.luckypray.dexkit.query.enums.StringMatchType
@@ -2056,7 +2056,7 @@ object Unobfuscator {
                 val invokeMethod = invoke.getMethodInstance(loader)
                 if (invokeMethod.parameterCount != 2 || invokeMethod.returnType != Boolean::class.javaPrimitiveType) continue
                 if (invokeMethod.parameterTypes[1].name.contains("jid.UserJid")) {
-                    YukiLog.log("FIND: $invokeMethod")
+                    WaeLog.log("FIND: $invokeMethod")
                     return@getMethod invokeMethod
                 }
             }

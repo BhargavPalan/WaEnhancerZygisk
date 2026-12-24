@@ -2,7 +2,7 @@ package com.wmods.wppenhacer.xposed.features.privacy
 
 import android.content.SharedPreferences
 import android.os.Message
-import com.highcapable.yukihookapi.hook.param.HookParam
+import com.wmods.wppenhacer.hook.HookParam
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.WppCore
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp

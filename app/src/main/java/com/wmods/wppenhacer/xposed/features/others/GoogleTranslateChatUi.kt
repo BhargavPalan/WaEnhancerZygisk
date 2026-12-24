@@ -34,7 +34,7 @@ import com.wmods.wppenhacer.xposed.utils.DesignUtils
 import com.wmods.wppenhacer.xposed.utils.ModuleContextWrapper
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import org.luckypray.dexkit.query.enums.StringMatchType
 import java.lang.ref.WeakReference
 import java.util.Locale
@@ -113,7 +113,7 @@ internal class GoogleTranslateChatUi(
     }
 
     private fun reportOnce(reason: String) {
-        if (reported.add(reason)) YukiLog.log("Google Translate: $reason")
+        if (reported.add(reason)) WaeLog.log("Google Translate: $reason")
     }
 
     fun install() {

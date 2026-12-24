@@ -34,7 +34,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.RoundedBitmapDrawableFactory
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.highcapable.kavaref.KavaRef.Companion.resolve
-import com.highcapable.yukihookapi.extension.kavaref.hook
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.model.ContactData
 import com.wmods.wppenhacer.model.ContactPickerResult
@@ -49,7 +48,7 @@ import com.wmods.wppenhacer.xposed.utils.DesignUtils
 import com.wmods.wppenhacer.xposed.utils.ModuleContextWrapper
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import java.util.Collections
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
@@ -437,8 +436,8 @@ class AboutContactPicker(loader: ClassLoader, preferences: SharedPreferences) :
                 rootView = root
                 true
             } catch (t: Throwable) {
-                YukiLog.log("AboutContactPicker: failed to build root view: $t")
-                YukiLog.log(t)
+                WaeLog.log("AboutContactPicker: failed to build root view: $t")
+                WaeLog.log(t)
                 rootView = null
                 false
             }
@@ -689,7 +688,7 @@ class AboutContactPicker(loader: ClassLoader, preferences: SharedPreferences) :
                         stopRefreshing()
                     }
                 } catch (throwable: Throwable) {
-                    YukiLog.log(throwable)
+                    WaeLog.log(throwable)
                     mainHandler.post {
                         emptyView?.text = getString(R.string.picker_no_results)
                         stopRefreshing()
@@ -809,7 +808,7 @@ class AboutContactPicker(loader: ClassLoader, preferences: SharedPreferences) :
                     }
                 }
             } catch (throwable: Throwable) {
-                YukiLog.log(throwable)
+                WaeLog.log(throwable)
                 null
             }
         }
@@ -1072,7 +1071,7 @@ class AboutContactPicker(loader: ClassLoader, preferences: SharedPreferences) :
             val messageDatabase = try {
                 MessageStore.getInstance().getDatabase()
             } catch (throwable: Throwable) {
-                YukiLog.log(throwable)
+                WaeLog.log(throwable)
                 null
             }
             val resolver = JidResolver(loadLidToPhoneMap(messageDatabase))
@@ -1118,7 +1117,7 @@ class AboutContactPicker(loader: ClassLoader, preferences: SharedPreferences) :
                     }
                 }
             } catch (throwable: Throwable) {
-                YukiLog.log(throwable)
+                WaeLog.log(throwable)
             }
             return map
         }
@@ -1144,7 +1143,7 @@ class AboutContactPicker(loader: ClassLoader, preferences: SharedPreferences) :
                     }
                 }
             } catch (throwable: Throwable) {
-                YukiLog.log(throwable)
+                WaeLog.log(throwable)
             }
         }
 
@@ -1169,7 +1168,7 @@ class AboutContactPicker(loader: ClassLoader, preferences: SharedPreferences) :
                     }
                 }
             } catch (throwable: Throwable) {
-                YukiLog.log(throwable)
+                WaeLog.log(throwable)
             }
         }
 
@@ -1190,7 +1189,7 @@ class AboutContactPicker(loader: ClassLoader, preferences: SharedPreferences) :
                     }
                 }
             } catch (throwable: Throwable) {
-                YukiLog.log(throwable)
+                WaeLog.log(throwable)
             }
         }
 
@@ -1221,7 +1220,7 @@ class AboutContactPicker(loader: ClassLoader, preferences: SharedPreferences) :
                     arrayOf(table)
                 ).use { it.moveToFirst() }
             } catch (throwable: Throwable) {
-                YukiLog.log(throwable)
+                WaeLog.log(throwable)
                 false
             }
         }
@@ -1242,7 +1241,7 @@ class AboutContactPicker(loader: ClassLoader, preferences: SharedPreferences) :
                     waName = sanitize(waContact.waName)
                 }
             } catch (throwable: Throwable) {
-                YukiLog.log(throwable)
+                WaeLog.log(throwable)
             }
 
             val resolvedName = displayName

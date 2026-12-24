@@ -17,7 +17,7 @@ import com.wmods.wppenhacer.xposed.bridge.service.BridgeService
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
 import com.wmods.wppenhacer.xposed.utils.WaeCoroutineExceptionHandler
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -60,7 +60,7 @@ class BridgeClientKt(private val context: Context) : BaseClient(), ServiceConnec
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_MULTIPLE_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
                 }
                 context.startActivity(intent)
-            }.onFailure { YukiLog.log("Failed to start ForceStartActivity: ${it.message}") }
+            }.onFailure { WaeLog.log("Failed to start ForceStartActivity: ${it.message}") }
 
             val connected = withTimeoutOrNull(3000L.milliseconds) {
                 suspendCancellableCoroutine<Boolean> { continuation ->
@@ -92,7 +92,7 @@ class BridgeClientKt(private val context: Context) : BaseClient(), ServiceConnec
                             )
                         }
                     } catch (e: Exception) {
-                        YukiLog.log("Bind failed: ${e.message}")
+                        WaeLog.log("Bind failed: ${e.message}")
                         continuation.resume(false)
                     }
                 }
@@ -104,21 +104,21 @@ class BridgeClientKt(private val context: Context) : BaseClient(), ServiceConnec
 
     override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
         service = WaeIIFace.Stub.asInterface(binder)
-        YukiLog.log("Service Connected: $service")
+        WaeLog.log("Service Connected: $service")
         connectionContinuation?.let {
             if (it.isActive) it.resume(true)
         }
     }
 
     override fun onNullBinding(name: ComponentName?) {
-        YukiLog.log("Service Binding returned null")
+        WaeLog.log("Service Binding returned null")
         connectionContinuation?.let {
             if (it.isActive) it.resume(false)
         }
     }
 
     override fun onServiceDisconnected(name: ComponentName?) {
-        YukiLog.log("Service Disconnected")
+        WaeLog.log("Service Disconnected")
         service = null
     }
 
@@ -128,7 +128,7 @@ class BridgeClientKt(private val context: Context) : BaseClient(), ServiceConnec
 
             var success = false
             repeat(3) { attempt ->
-                YukiLog.log("Attempting reconnect... ($attempt)")
+                WaeLog.log("Attempting reconnect... ($attempt)")
                 if (performConnection(forceStart = attempt > 0)) {
                     success = true
                     return@repeat

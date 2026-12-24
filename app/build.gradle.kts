@@ -1,18 +1,29 @@
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.io.FileOutputStream
 import java.util.Locale
+import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
+import java.util.zip.ZipOutputStream
 import kotlin.time.Duration.Companion.milliseconds
 
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.kspPlugin)
+    alias(libs.plugins.zygoteloader)
 }
 
-val gitHash: String = providers.exec {
-    commandLine("git", "rev-parse", "HEAD")
-    isIgnoreExitValue = true
-}.standardOutput.asText.map { it.trim().uppercase(Locale.getDefault()).substring(0,8) }.getOrElse("UNKNOWN")
+val moduleVersion = "1.7.1"
+val gitCommit = runCatching {
+    val process = ProcessBuilder("git", "rev-parse", "--short=8", "HEAD")
+        .directory(rootProject.projectDir)
+        .redirectErrorStream(true)
+        .start()
+    val output = process.inputStream.bufferedReader().use { it.readText() }.trim()
+    process.waitFor()
+    if (process.exitValue() == 0) output else ""
+}.getOrDefault("")
 
 android {
     namespace = "com.wmods.wppenhacer"
@@ -41,7 +52,8 @@ android {
         //noinspection OldTargetApi
         targetSdk = 34
         versionCode = 171
-        versionName = "1.7.1 ($gitHash)"
+        versionName = moduleVersion
+        buildConfigField("String", "GIT_COMMIT", "\"$gitCommit\"")
         multiDexEnabled = true
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -95,7 +107,7 @@ android {
     buildTypes {
 
         debug {
-            isMinifyEnabled = project.hasProperty("minify") && project.findProperty("minify").toString().toBoolean()
+            isMinifyEnabled = false
             //noinspection NotShrinkingResources
             isShrinkResources = false
             signingConfig =
@@ -107,6 +119,8 @@ android {
         }
 
         release {
+            // R8 shrinks unused library code and strips debug logging. App classes and
+            // reflection/hook runtimes are kept explicitly in proguard-rules.pro.
             isMinifyEnabled = true
             isShrinkResources = true
             signingConfig =
@@ -142,6 +156,129 @@ android {
 
 }
 
+/**
+ * Zygisk module packaging.
+ *
+ * ZygoteLoader loads the module dex (all classes*.dex from the APK) into the
+ * target process through Zygisk and calls [ZygiskEntry] after specialization.
+ * The generated ZIP already contains module.prop, zygisk/<abi>.so, the
+ * classes*.dex files, native libs and customize scripts.
+ *
+ * This task repackages that ZIP and adds the installable APKs under apk/.
+ */
+val zygiskModuleZip = layout.buildDirectory.file("outputs/zygisk/WaEnhancer-$moduleVersion-zygisk.zip")
+val zygiskWhatsAppZip = layout.buildDirectory.file("outputs/zygisk/WaEnhancer-WhatsApp-$moduleVersion-zygisk.zip")
+val zygiskBusinessZip = layout.buildDirectory.file("outputs/zygisk/WaEnhancer-Business-$moduleVersion-zygisk.zip")
+val zygoteLoaderZip = layout.buildDirectory.file(
+    "outputs/magisk/whatsapp/release/WaEnhancer-$moduleVersion-zygisk.zip"
+)
+val zygoteLoaderBusinessZip = layout.buildDirectory.file(
+    "outputs/magisk/business/release/WaEnhancer-$moduleVersion-zygisk.zip"
+)
+val whatsappApk = layout.buildDirectory.file(
+    "outputs/apk/whatsapp/release/WaEnhancer-$moduleVersion.apk"
+)
+val businessApk = layout.buildDirectory.file(
+    "outputs/apk/business/release/WaEnhancer-Business-$moduleVersion.apk"
+)
+
+data class ZygiskModuleVariant(
+    val output: org.gradle.api.provider.Provider<org.gradle.api.file.RegularFile>,
+    val source: org.gradle.api.provider.Provider<org.gradle.api.file.RegularFile>,
+    val targetPackages: Set<String>,
+    val apkEntry: String,
+    val apk: org.gradle.api.provider.Provider<org.gradle.api.file.RegularFile>,
+)
+
+val zygiskVariants = listOf(
+    // Default ZIP hooks both WhatsApp and WhatsApp Business using the regular module flavor.
+    ZygiskModuleVariant(
+        zygiskModuleZip, zygoteLoaderZip,
+        setOf("com.whatsapp", "com.whatsapp.w4b"),
+        "apk/WaEnhancer-$moduleVersion.apk", whatsappApk
+    ),
+    ZygiskModuleVariant(
+        zygiskWhatsAppZip, zygoteLoaderZip,
+        setOf("com.whatsapp"),
+        "apk/WaEnhancer-$moduleVersion.apk", whatsappApk
+    ),
+    ZygiskModuleVariant(
+        zygiskBusinessZip, zygoteLoaderBusinessZip,
+        setOf("com.whatsapp.w4b"),
+        "apk/WaEnhancer-Business-$moduleVersion.apk", businessApk
+    )
+)
+
+tasks.register("packageZygiskModule") {
+    group = "build"
+    description = "Packages the flashable Zygisk module ZIPs with matching APKs"
+    dependsOn(
+        "zipMagiskWhatsappRelease", "zipMagiskBusinessRelease",
+        "assembleWhatsappRelease", "assembleBusinessRelease"
+    )
+    inputs.file(zygoteLoaderZip)
+    inputs.file(zygoteLoaderBusinessZip)
+    inputs.file(whatsappApk)
+    inputs.file(businessApk)
+    outputs.files(zygiskVariants.map { it.output })
+    doLast {
+        for (variant in zygiskVariants) {
+            val pluginZip = variant.source.get().asFile
+            if (!pluginZip.isFile) {
+                throw GradleException("ZygoteLoader output ZIP not found: $pluginZip")
+            }
+            val apkFile = variant.apk.get().asFile
+            if (!apkFile.isFile) {
+                throw GradleException("APK for module ZIP is missing: ${apkFile} (${variant.apkEntry})")
+            }
+            val out = variant.output.get().asFile
+            out.parentFile.mkdirs()
+            out.delete()
+
+            val allowedPackages = variant.targetPackages + "android"
+            val verifyScriptEntry = "customize.d/00-verify-resources.sh"
+            val excludedPackageVerifyLines = (setOf("com.whatsapp", "com.whatsapp.w4b") - allowedPackages)
+                .map { "do_verify packages/$it " }
+            ZipFile(pluginZip).use { zin ->
+                ZipOutputStream(FileOutputStream(out)).use { zout ->
+                    for (entry in zin.entries()) {
+                        if (entry.isDirectory) continue
+                        val name = entry.name
+                        if (name.startsWith("apk/")) continue
+                        if (name.startsWith("packages/") && name.removePrefix("packages/") !in allowedPackages) continue
+                        zout.putNextEntry(ZipEntry(name))
+                        if (name == verifyScriptEntry) {
+                            val text = zin.getInputStream(entry).use { it.readBytes().toString(Charsets.UTF_8) }
+                            val filtered = text.lineSequence()
+                                .filterNot { line -> excludedPackageVerifyLines.any { line.startsWith(it) } }
+                                .joinToString("\n")
+                            zout.write(filtered.toByteArray(Charsets.UTF_8))
+                        } else {
+                            zin.getInputStream(entry).use { it.copyTo(zout) }
+                        }
+                        zout.closeEntry()
+                    }
+                    zout.putNextEntry(ZipEntry(variant.apkEntry))
+                    apkFile.inputStream().use { it.copyTo(zout) }
+                    zout.closeEntry()
+                }
+            }
+            logger.lifecycle("Zygisk module: ${out.name} (${out.length()} bytes)")
+        }
+    }
+}
+
+// Allow `./gradlew zygisk` and make assembleRelease produce the module ZIP too.
+tasks.register("zygisk") {
+    group = "build"
+    description = "Builds the WaEnhancer Zygisk module ZIP"
+    dependsOn("packageZygiskModule")
+}
+
+afterEvaluate {
+    tasks.matching { it.name == "assembleRelease" }.configureEach { dependsOn("packageZygiskModule") }
+}
+
 androidComponents {
     onVariants { variant ->
         val appName = when (variant.flavorName) {
@@ -149,19 +286,28 @@ androidComponents {
             else -> "WaEnhancer"
         }
         variant.outputs.forEach { output ->
-            output.outputFileName.set(output.versionName.map { "$appName-$it.apk" })
-        }
-
-        // Hotfix: YukiHookAPI's KSP generates META-INF/xposed/*, so the java resource
-        // merge task must run after it or the entrypoint is missing.
-        val cap = variant.name.replaceFirstChar { c ->
-            if (c.isLowerCase()) c.titlecase(Locale.getDefault()) else c.toString()
-        }
-        val kspTask = "ksp${cap}Kotlin"
-        tasks.matching { it.name == "merge${cap}JavaResource" }.configureEach {
-            dependsOn(kspTask)
+            output.outputFileName.set(output.versionName.map { v -> "$appName-${v.substringBefore(' ')}.apk" })
         }
     }
+}
+
+zygisk {
+    packages("com.whatsapp", "com.whatsapp.w4b", "android")
+    id = "com.wmods.wppenhacer"
+    name = "WaEnhancer"
+    author = "wmods"
+    description = "WaEnhancer is a Zygisk module that enhances your WhatsApp experience. Supports Magisk Zygisk, ZygiskNext, ReZygisk, KernelSU Zygisk, FinaSU FolkZygisk, and all Zygisk-compatible managers."
+    entrypoint = "com.wmods.wppenhacer.zygisk.ZygiskEntry"
+    archiveName = "WaEnhancer-$moduleVersion-zygisk"
+    dir = "adb/modules/com.wmods.wppenhacer"
+    attachNativeLibs = true
+    includeModuleApk = false
+    moduleFiles("customize.d", "src/magisk/customize.d")
+    setGenerateChecksums(true)
+    hotInstall = false
+    property("version", moduleVersion)
+    property("versionCode", "171")
+    property("url", "https://github.com/Waenhancer-Dev/WaEnhancer")
 }
 
 kotlin {
@@ -175,14 +321,21 @@ dependencies {
     implementation(libs.colorpicker)
     implementation(libs.dexkit)
     implementation(libs.flatbuffers)
-    compileOnly(libs.libxposed.api)
-    implementation(platform(libs.yukihook.bom))
-    implementation(libs.yukihook.core)
-    implementation(libs.yukihook.runtime.libxposed)
-    implementation(libs.yukihook.extension.kavaref)
+    // Zygisk ART hooking (pure Java, no Xposed/LSPosed).
+    // AndroidVMTools + PanamaPort are built from the dev snapshot with matching DexFile 1.7.1
+    // APIs (A17 QPR2 / updated ART field layout + reflection fixes).
+    implementation(files("libs/panama/AndroidVMTools-dev.aar"))
+    implementation(files("libs/panama/Core-dev.aar"))
+    implementation(files("libs/panama/Unsafe-dev.aar"))
+    implementation(files("libs/panama/LLVM-dev.aar"))
+    implementation(files("libs/panama/VarHandles-dev.aar"))
+    implementation("io.github.vova7878:DexFile:v1.7.1")
+    implementation("io.github.vova7878:R8Annotations:v1.0.1")
+    implementation("io.github.vova7878:SunCleanerStub:v1.0.1")
+    implementation("io.github.vova7878:SunUnsafeWrapper:v1.0.2")
     implementation(libs.kavaref.core)
-    implementation(libs.kavaref.extension)
-    ksp(libs.yukihook.compiler)
+    implementation(libs.kavaref.android)
+    implementation(libs.hiddenapibypass)
     ksp(libs.androidx.room.compiler)
 
     implementation(libs.core)

@@ -19,7 +19,7 @@ import com.wmods.wppenhacer.utils.StateListDrawableCompact
 import com.wmods.wppenhacer.xposed.core.WppCore
 import com.wmods.wppenhacer.xposed.utils.DesignUtils
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import java.util.concurrent.atomic.AtomicBoolean
 
 internal object ChatInfoTheme {
@@ -43,7 +43,7 @@ internal object ChatInfoTheme {
 
     private fun reportFailure(error: Throwable) {
         if (reportedFailure.compareAndSet(false, true)) {
-            YukiLog.log("Chat info Monet styling failed: $error")
+            WaeLog.log("Chat info Monet styling failed: $error")
         }
     }
 

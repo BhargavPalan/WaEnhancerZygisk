@@ -125,8 +125,8 @@
     <string name="version_s">Sürüm %s</string>
     <string name="module_disabled">Modül devre dışı</string>
     <string name="whatsapp_in_background">Arka planda WhatsApp</string>
-    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_lsposed">WhatsApp çalışmıyor veya LSPosed\'te etkinleştirilmemiş</string>
-    <string name="business_is_not_running_or_has_not_been_activated_in_lsposed">Business çalışmıyor veya LSPosed\'te etkinleştirilmemiş</string>
+    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_zygisk">WhatsApp çalışmıyor veya Zygisk\'te etkinleştirilmemiş</string>
+    <string name="business_is_not_running_or_has_not_been_activated_in_zygisk">Business çalışmıyor veya Zygisk\'te etkinleştirilmemiş</string>
     <string name="restart_wpp">Wa Enhancer\'daki değişikliklerin geçerli olması için WhatsApp\'ın yeniden başlatılması gerekiyor.\n\nYeniden başlatmak istiyor musunuz?</string>
     <string name="version_s_not_listed">%s sürümü desteklenen sürümler listesinde yer almıyor!\nLütfen desteklenen bir WhatsApp sürümü kullanın!</string>
     <string name="media">Medya</string>
@@ -306,9 +306,9 @@
     <string name="select_status_type">Durum türünü seçin</string>
     <string name="open_camera">Kamerayı Aç</string>
     <string name="edit_text">Metni Düzenle</string>
-    <string name="about_info">Wa Enhancer, gelişmiş gizlilik özellikleri, ana ekran özelleştirmesi, genel iyileştirmeler ve medya geliştirmeleri sunarak WhatsApp deneyiminizi geliştiren bir Xposed modülüdür.</string>
+    <string name="about_info">Wa Enhancer, gelişmiş gizlilik özellikleri, ana ekran özelleştirmesi, genel iyileştirmeler ve medya geliştirmeleri sunarak WhatsApp deneyiminizi geliştiren bir Zygisk modülüdür.</string>
     <string name="installation">Kurulum</string>
-    <string name="installation_desc">1. Cihazınızın rootlu olduğundan emin olun.\n2. Cihazınıza Xposed Framework\'ü yükleyin.\n3. Wa Enhancer\'ı Actions bölümünden indirin.\n4. Wa Enhancer APK\'sını yükleyin.\n5. Xposed Installer uygulamasında Wa Enhancer modülünü etkinleştirin.</string>
+    <string name="installation_desc">1. Cihazınızın rootlu olduğundan emin olun.\n2. Cihazınıza Zygisk-compatible manager\'ü yükleyin.\n3. Wa Enhancer\'ı Actions bölümünden indirin.\n4. Wa Enhancer APK\'sını yükleyin.\n5. Zygisk manager uygulamasında Wa Enhancer modülünü etkinleştirin.</string>
     <string name="go_to_telegram">Telegram\'a Git</string>
     <string name="go_to_github">GitHub\'a Git</string>
     <string name="contributors">Katkıda Bulunanlar</string>
@@ -384,7 +384,7 @@
     <string name="show_menu_buttons_as_icons">Menü düğmelerini simge olarak göster</string>
     <string name="show_menu_buttons_as_icons_sum">Kolay erişim için ana ekrandaki menü düğmelerini simge olarak gösterir</string>
     <string name="starting_cache">WhatsApp\'ta kanca önbelleği başlatılıyor. Bu biraz zaman alabilir.</string>
-    <string name="bridge_error">Köprü hatası: LSPosed\'te Sistem Çerçevesini etkinleştirin ve cihazı yeniden başlatın</string>
+    <string name="bridge_error">Köprü hatası: Zygisk\'te Sistem Çerçevesini etkinleştirin ve cihazı yeniden başlatın</string>
     <string name="disable_battery_optimization">Pil Optimizasyonunu Devre Dışı Bırak</string>
     <string name="bootloader_spoofer_sum">Yasaklandıysanız ve resmi olmayan WhatsApp mesajı alıyorsanız bunu kullanın</string>
     <string name="not_available">mevcut değil</string>
@@ -448,7 +448,7 @@
     <string name="disable_status_in_the_profile_photo_sum">Yeni durum olduğunda her kişinin profil fotoğrafında görünen daireyi devre dışı bırakır</string>
     <string name="download_not_available">İndirme yapılamıyor veya medya tam olarak indirilmedi</string>
     <string name="disable_whatsapp_expiration">WhatsApp Sürüm Süresini Devre Dışı Bırak</string>
-    <string name="disable_whatsapp_expiration_sum">Süresi dolmuş WhatsApp sürüm uyarısını devre dışı bırakır. (Not: Play Store\'dan güncelleme yapmak için bu ayarı elle kapatın veya LSposed üzerinden Play Store\'u işaretleyin)</string>
+    <string name="disable_whatsapp_expiration_sum">Süresi dolmuş WhatsApp sürüm uyarısını devre dışı bırakır. (Not: Play Store\'dan güncelleme yapmak için bu ayarı elle kapatın veya Zygisk üzerinden Play Store\'u işaretleyin)</string>
     <string name="disable_ads">Disable Ads</string>
     <string name="disable_ads_sum">Blocks ads from appearing in WhatsApp</string>
     <string name="lockedchats_enhancer">Gelişmiş Kilitli Sohbetler</string>
@@ -580,7 +580,7 @@
     <string name="hide_launcher_icon">WAE Simgesini Gizle</string>
     <string name="hide_launcher_icon_sum">WAE uygulama simgesini başlatıcıdan gizle</string>
     <string name="hide_launcher_icon_dialog_title">Simgeyi Gizle</string>
-    <string name="hide_launcher_icon_dialog_msg">Uygulama simgesini gizlerseniz, uygulamayı yalnızca WhatsApp ayarlar menüsünden veya LSPosed/Vector yöneticisinden açabilirsiniz.\n\nWhatsApp menü kısayolu otomatik olarak etkinleştirildi.</string>
+    <string name="hide_launcher_icon_dialog_msg">Uygulama simgesini gizlerseniz, uygulamayı yalnızca WhatsApp ayarlar menüsünden veya Zygisk/Vector yöneticisinden açabilirsiniz.\n\nWhatsApp menü kısayolu otomatik olarak etkinleştirildi.</string>
     <string name="toastdeleted_sources">Bildirimi şunlar için göster</string>
     <string name="toastdeleted_sources_sum">Silinen mesaj bildiriminin hangi sohbetlerde gösterileceğini seçin</string>
     <string name="private_chats">Özel sohbetler</string>
@@ -594,3 +594,4 @@
     <string name="download_cover_photo_question">Kapak fotoğrafı indirilsin mi?</string>
     <string name="cover_photo_original_unavailable">Orijinal mevcut değil, gösterilen görüntü kaydediliyor</string>
 </resources>
+

@@ -9,7 +9,7 @@ import android.util.Log
 import com.wmods.wppenhacer.BuildConfig
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.activities.CrashReportActivity
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 
 internal object CrashHandler {
     private var installed = false
@@ -21,13 +21,13 @@ internal object CrashHandler {
         val previousHandler = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
             try {
-                YukiLog.log(throwable)
+                WaeLog.log(throwable)
                 val isMainThread = Looper.getMainLooper().thread == thread
                 if (isMainThread || throwable is Error) {
                     application.startActivity(buildReportIntent(application, whatsAppVersion, throwable))
                 }
             } catch (e: Throwable) {
-                YukiLog.log(e)
+                WaeLog.log(e)
             } finally {
                 previousHandler?.uncaughtException(thread, throwable) ?: Runtime.getRuntime().exit(2)
             }

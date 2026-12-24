@@ -11,7 +11,7 @@ import android.widget.Toast
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator.loadMaterialAlertDialog
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import java.lang.reflect.Method
 
 open class AlertDialogWpp(val context: Context?) {
@@ -73,7 +73,7 @@ open class AlertDialogWpp(val context: Context?) {
         try {
             setItemsMethod!!.invoke(mAlertDialogWpp, listener, items)
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
         }
         return this
     }
@@ -193,7 +193,7 @@ open class AlertDialogWpp(val context: Context?) {
                 isAvailable = true
             } catch (e: Throwable) {
                 isAvailable = false
-                YukiLog.log(e)
+                WaeLog.log(e)
                 Utils.showToast("Failed to load MaterialAlertDialog", Toast.LENGTH_SHORT)
             }
         }

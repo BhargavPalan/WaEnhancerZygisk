@@ -4,7 +4,7 @@ import android.app.Activity
 import com.wmods.wppenhacer.xposed.core.WppCore
 import com.wmods.wppenhacer.xposed.core.components.AlertDialogWpp
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import io.noties.markwon.Markwon
 import okhttp3.OkHttpClient
 import org.json.JSONObject
@@ -18,6 +18,21 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
         private const val LATEST_RELEASE_API =
             "https://api.github.com/repos/Waenhancer-Dev/WaEnhancer/releases/latest"
         private const val TELEGRAM_UPDATE_URL = "https://t.me/waenhancher"
+
+        fun isNewerVersion(tagName: String): Boolean {
+            val parts = tagName.split("-", limit = 2)
+            val tagVersion = parts[0].trim()
+            val hash = parts.getOrNull(1)?.trim().orEmpty()
+            if (hash.isEmpty()) return false
+            val installedHash = BuildConfig.GIT_COMMIT
+            if (installedHash.isNotEmpty()) {
+                val sameVersion = BuildConfig.VERSION_NAME.equals(tagVersion, ignoreCase = true)
+                val sameCommit = hash.startsWith(installedHash, ignoreCase = true) ||
+                        installedHash.startsWith(hash, ignoreCase = true)
+                return !(sameVersion && sameCommit)
+            }
+            return !BuildConfig.VERSION_NAME.lowercase().contains(hash.lowercase())
+        }
 
         private val httpClient: OkHttpClient by lazy {
             OkHttpClient.Builder()
@@ -34,6 +49,7 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
                 .url(LATEST_RELEASE_API)
                 .build()
 
+            val tagName: String
             val hash: String
             val changelog: String
             val publishedAt: String
@@ -43,26 +59,19 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
 
                 val content = response.body.string()
                 val release = JSONObject(content)
-                val tagName = release.optString("tag_name", "")
+                tagName = release.optString("tag_name", "")
 
                 if (tagName.isBlank()) return
 
-                hash = tagName.split("-")[1].trim()
+                val tagParts = tagName.split("-", limit = 2)
+                hash = tagParts.getOrNull(1)?.trim()?.takeIf { it.isNotEmpty() } ?: tagParts[0].trim()
                 changelog = release.optString("body", "No changelog available.").trim()
                 publishedAt = release.optString("published_at", "")
             }
 
             if (hash.isBlank()) return
 
-            val packageInfo = try {
-                mActivity.packageManager.getPackageInfo(BuildConfig.APPLICATION_ID, 0)
-            } catch (e: Exception) {
-                YukiLog.log(e)
-                return
-            }
-
-            val isNewVersion =
-                !packageInfo.versionName!!.lowercase().contains(hash.lowercase().trim())
+            val isNewVersion = isNewerVersion(tagName)
             val isIgnored = WppCore.getPrivString("ignored_version", "") == hash
 
             if (isNewVersion && !isIgnored) {
@@ -71,7 +80,7 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
                 }
             }
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
         }
     }
 
@@ -117,7 +126,7 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
                 displayFormat.format(date)
             } else ""
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
             ""
         }
     }

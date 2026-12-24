@@ -254,7 +254,7 @@ object DesignUtils {
                 }
             }
         } catch (e: Exception) {
-            YukiLog.log("Error: $e")
+            WaeLog.log("Error: $e")
         }
         return "0"
     }

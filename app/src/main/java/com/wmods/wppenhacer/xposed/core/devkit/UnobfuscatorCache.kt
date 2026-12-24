@@ -11,7 +11,7 @@ import com.wmods.wppenhacer.xposed.core.PluginLoadingNotifier
 import com.wmods.wppenhacer.xposed.core.datastore.UnobfuscatorCacheDataStore
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -113,7 +113,7 @@ class UnobfuscatorCache private constructor(private val mApplication: Applicatio
                 try {
                     items.put(k, fieldToJson(f))
                 } catch (e: JSONException) {
-                    YukiLog.log(e)
+                    WaeLog.log(e)
                 }
             }
             json.put("items", items)
@@ -130,11 +130,11 @@ class UnobfuscatorCache private constructor(private val mApplication: Applicatio
                     try {
                         map[mapKey] = fieldFromJson(loader, json.getJSONObject(mapKey))
                     } catch (e: Exception) {
-                        YukiLog.log(e)
+                        WaeLog.log(e)
                     }
                 }
             } catch (e: JSONException) {
-                YukiLog.log(e)
+                WaeLog.log(e)
             }
             return map
         }
@@ -318,8 +318,8 @@ class UnobfuscatorCache private constructor(private val mApplication: Applicatio
         return try {
             codec.deserialize(cached, loader)
         } catch (e: Throwable) {
-            YukiLog.log("Invalid cache for $key, resolving again")
-            YukiLog.log(e)
+            WaeLog.log("Invalid cache for $key, resolving again")
+            WaeLog.log(e)
             cacheStore.remove(NAMESPACE_HOOKS, key)
             null
         }
@@ -449,7 +449,7 @@ class UnobfuscatorCache private constructor(private val mApplication: Applicatio
             tmp.writeText(json.toString())
             if (!tmp.renameTo(reverseResourceMapFile)) tmp.delete()
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
         }
     }
 
@@ -478,7 +478,7 @@ class UnobfuscatorCache private constructor(private val mApplication: Applicatio
                 }
             }
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
             reverseResourceMap.clear()
         }
         if (reverseResourceMap.isEmpty()) {
@@ -522,11 +522,11 @@ class UnobfuscatorCache private constructor(private val mApplication: Applicatio
                 }
             }
             latch.await()
-            YukiLog.log(
+            WaeLog.log(
                 "String cache saved in ${System.currentTimeMillis() - currentTime}ms"
             )
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
         } finally {
             executor.shutdown()
         }

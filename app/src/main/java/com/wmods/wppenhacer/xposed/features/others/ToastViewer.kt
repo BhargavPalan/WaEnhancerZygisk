@@ -4,7 +4,7 @@ import android.content.SharedPreferences
 import android.database.sqlite.SQLiteDatabase
 import android.text.TextUtils
 import android.widget.Toast
-import com.highcapable.yukihookapi.hook.param.HookParam
+import com.wmods.wppenhacer.hook.HookParam
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.WppCore.getContactName
@@ -21,7 +21,7 @@ import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator.loadSeenReceiptForSt
 import com.wmods.wppenhacer.xposed.features.general.Tasker
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import org.luckypray.dexkit.query.enums.StringMatchType
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
@@ -217,7 +217,7 @@ class ToastViewer(classLoader: ClassLoader, preferences: SharedPreferences) :
                         }
                     }
                 } catch (e: Exception) {
-                    YukiLog.log(e)
+                    WaeLog.log(e)
                 }
             }
     }

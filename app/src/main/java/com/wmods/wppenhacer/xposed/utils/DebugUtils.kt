@@ -1,9 +1,8 @@
 package com.wmods.wppenhacer.xposed.utils
 
 import com.highcapable.kavaref.KavaRef.Companion.resolve
-import com.highcapable.yukihookapi.extension.kavaref.hookAll
-import com.highcapable.yukihookapi.hook.param.HookParam
-import com.highcapable.yukihookapi.hook.param.PackageParam
+import com.wmods.wppenhacer.hook.HookParam
+import com.wmods.wppenhacer.hook.PackageParam
 import java.nio.charset.StandardCharsets
 
 object DebugUtils {
@@ -11,8 +10,8 @@ object DebugUtils {
     @JvmStatic
     fun debugFields(cls: Class<*>?, thisObject: Any?) {
         if (cls == null) return
-        YukiLog.log("------------------------------------")
-        YukiLog.log("DEBUG FIELDS: Class " + cls.name + " -> Object " + thisObject)
+        WaeLog.log("------------------------------------")
+        WaeLog.log("DEBUG FIELDS: Class " + cls.name + " -> Object " + thisObject)
         for (field in cls.declaredFields) {
             try {
                 field.isAccessible = true
@@ -21,7 +20,7 @@ object DebugUtils {
                 if (value != null && value.javaClass.isArray) {
                     value = (value as Array<*>).contentToString()
                 }
-                YukiLog.log("FIELD: $name -> TYPE: ${field.type.name} -> VALUE: $value")
+                WaeLog.log("FIELD: $name -> TYPE: ${field.type.name} -> VALUE: $value")
             } catch (_: Exception) {
             }
         }
@@ -57,13 +56,13 @@ object DebugUtils {
         printTrace: Boolean
     ) {
         val thisObject = param.instanceOrNull
-        YukiLog.log("-----------------HOOKED DEBUG START-----------------------------")
-        YukiLog.log("DEBUG CLASS: " + param.method.declaringClass.name + "->" + param.method.name + ": " + thisObject)
+        WaeLog.log("-----------------HOOKED DEBUG START-----------------------------")
+        WaeLog.log("DEBUG CLASS: " + param.method.declaringClass.name + "->" + param.method.name + ": " + thisObject)
 
         if (printArgs) {
             @Suppress("UNCHECKED_CAST")
             debugArgs(param.args as Array<Any>)
-            YukiLog.log(
+            WaeLog.log(
                 "Return value: " + (param.result?.javaClass?.name
                     ?: null) + " -> VALUE: " + param.result
             )
@@ -79,17 +78,17 @@ object DebugUtils {
 
         if (printTrace) {
             for (trace in Thread.currentThread().stackTrace) {
-                YukiLog.log("TRACE: " + trace.toString())
+                WaeLog.log("TRACE: " + trace.toString())
             }
         }
 
-        YukiLog.log("-----------------HOOKED DEBUG END-----------------------------\n\n")
+        WaeLog.log("-----------------HOOKED DEBUG END-----------------------------\n\n")
     }
 
     @JvmStatic
     fun debugArgs(args: Array<Any>) {
         for (i in args.indices) {
-            YukiLog.log(
+            WaeLog.log(
                 "ARG[$i]: " + (args[i]?.javaClass?.name
                     ?: null) + " -> VALUE: " + parseValue(args[i])
             )
@@ -136,12 +135,12 @@ object DebugUtils {
     @JvmStatic
     fun debugMethods(cls: Class<*>?, thisObject: Any?) {
         if (cls == null) return
-        YukiLog.log("DEBUG METHODS: Class " + cls.name)
+        WaeLog.log("DEBUG METHODS: Class " + cls.name)
         for (method in cls.declaredMethods) {
             if (method.parameterCount > 0 || method.returnType == Void.TYPE) continue
             try {
                 method.isAccessible = true
-                YukiLog.log("METHOD: " + method.name + " -> VALUE: " + method.invoke(thisObject))
+                WaeLog.log("METHOD: " + method.name + " -> VALUE: " + method.invoke(thisObject))
             } catch (_: Exception) {
             }
         }
@@ -150,7 +149,7 @@ object DebugUtils {
     @JvmStatic
     fun debugObject(srj: Any?) {
         if (srj == null) return
-        YukiLog.log("DEBUG OBJECT: " + srj.javaClass.name)
+        WaeLog.log("DEBUG OBJECT: " + srj.javaClass.name)
         debugFields(srj.javaClass, srj)
         debugMethods(srj.javaClass, srj)
     }

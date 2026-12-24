@@ -12,7 +12,7 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import com.wmods.wppenhacer.preference.ThemePreference
 import com.wmods.wppenhacer.xposed.core.WppCore
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
@@ -82,7 +82,7 @@ class WallpaperView(
                 val bitmap = decodeBitmap(context, file, cacheKey) ?: return null
                 LoadedWallpaper(cacheKey, bitmap).also { loaded = it }
             } catch (e: Exception) {
-                YukiLog.log("Error loading wallpaper drawable: " + e.message)
+                WaeLog.log("Error loading wallpaper drawable: " + e.message)
                 null
             }
         }

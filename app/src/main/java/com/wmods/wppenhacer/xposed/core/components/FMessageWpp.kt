@@ -4,7 +4,7 @@ import com.wmods.wppenhacer.xposed.core.WppCore
 import com.wmods.wppenhacer.xposed.core.db.MessageStore
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import org.luckypray.dexkit.query.enums.StringMatchType
 import java.io.File
 import java.lang.reflect.Field
@@ -59,7 +59,7 @@ class FMessageWpp(fMessage: Any?) {
                 broadcastField = Unobfuscator.loadBroadcastTagField(classLoader)
                 timestampField = Unobfuscator.loadFmessageTimestampField(classLoader)
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
             }
         }
 
@@ -90,7 +90,7 @@ class FMessageWpp(fMessage: Any?) {
             return try {
                 UserJid(userJidMethod?.invoke(fmessage))
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
                 UserJid()
             }
         }
@@ -100,7 +100,7 @@ class FMessageWpp(fMessage: Any?) {
             return try {
                 deviceJidField?.get(fmessage)
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
                 null
             }
         }
@@ -110,7 +110,7 @@ class FMessageWpp(fMessage: Any?) {
             return try {
                 getFieldIdMessage?.getLong(fmessage) ?: 0L
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
                 0L
             }
         }
@@ -135,7 +135,7 @@ class FMessageWpp(fMessage: Any?) {
             return try {
                 broadcastField?.getBoolean(fmessage) ?: false
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
                 false
             }
         }
@@ -149,7 +149,7 @@ class FMessageWpp(fMessage: Any?) {
             return try {
                 messageMethod?.invoke(fmessage) as? String
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
                 null
             }
         }
@@ -159,7 +159,7 @@ class FMessageWpp(fMessage: Any?) {
             return try {
                 timestampField?.getLong(fmessage) ?: -1L
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
                 -1
             }
         }
@@ -173,7 +173,7 @@ class FMessageWpp(fMessage: Any?) {
                 }
                 null
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
                 null
             }
         }
@@ -210,7 +210,7 @@ class FMessageWpp(fMessage: Any?) {
                 }
                 return File(filePath)
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
             }
             return null
         }
@@ -229,7 +229,7 @@ class FMessageWpp(fMessage: Any?) {
         try {
             mediaTypeField?.getInt(fmessage) ?: -1
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
             -1
         }
     }
@@ -478,7 +478,7 @@ class FMessageWpp(fMessage: Any?) {
                     }
                     return str
                 } catch (e: Exception) {
-                    YukiLog.log(e)
+                    WaeLog.log(e)
                     return str
                 }
             }

@@ -33,7 +33,6 @@ import androidx.core.graphics.createBitmap
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.graphics.scale
 import com.highcapable.kavaref.KavaRef.Companion.resolve
-import com.highcapable.yukihookapi.extension.kavaref.hook
 import com.wmods.wppenhacer.BuildConfig
 import com.wmods.wppenhacer.preference.ThemePreference
 import com.wmods.wppenhacer.utils.ColorReplacement.replaceColors
@@ -43,7 +42,7 @@ import com.wmods.wppenhacer.xposed.core.ViewHookDispatcher
 import com.wmods.wppenhacer.xposed.core.WppCore
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import cz.vutbr.web.css.CSSFactory
 import cz.vutbr.web.css.RuleSet
 import cz.vutbr.web.css.StyleSheet
@@ -1059,7 +1058,7 @@ class CustomView(loader: ClassLoader, preferences: SharedPreferences) :
                         }
                     }
                 } catch (throwable: Throwable) {
-                    YukiLog.log(throwable)
+                    WaeLog.log(throwable)
                 } finally {
                     loadingDrawables.remove(key)
                     val callbacksToRun = pendingCallbacks.remove(key).orEmpty()
@@ -1094,7 +1093,7 @@ class CustomView(loader: ClassLoader, preferences: SharedPreferences) :
                     bitmap.scale(newWidth, newHeight)
                 resized.toDrawable(context.resources)
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
                 null
             }
         }

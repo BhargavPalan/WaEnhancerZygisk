@@ -46,7 +46,7 @@ import com.wmods.wppenhacer.xposed.utils.ReflectionUtils.getObjectField
 import com.wmods.wppenhacer.xposed.utils.Utils.application
 import com.wmods.wppenhacer.xposed.utils.Utils.dipToPixels
 import com.wmods.wppenhacer.xposed.utils.Utils.showToast
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import org.luckypray.dexkit.query.enums.StringMatchType
 import java.lang.reflect.Method
 import androidx.core.graphics.drawable.toDrawable
@@ -251,7 +251,7 @@ class IGStatusAdapter(val context: Context, private val statusInfoClazz: Class<*
                 val total = ReflectionUtils.getIntField(statusInfo, "A00")
                 setCountStatus(countUnseen, total)
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
             }
         }
 
@@ -267,7 +267,7 @@ class IGStatusAdapter(val context: Context, private val statusInfoClazz: Class<*
                 try {
                     setCountStatus.invoke(igStatusContactPhoto, total, countUnseen, total)
                 } catch (e: Exception) {
-                    YukiLog.log(e)
+                    WaeLog.log(e)
                 }
             }
         }

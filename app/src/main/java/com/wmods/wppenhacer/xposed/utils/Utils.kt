@@ -121,7 +121,7 @@ object Utils {
 
             return id
         } catch (e: Exception) {
-            YukiLog.log("Error getting resource ID: type=" + type + ", name=" + name + ", error: " + e.message)
+            WaeLog.log("Error getting resource ID: type=" + type + ", name=" + name + ", error: " + e.message)
             return -1
         }
     }
@@ -170,7 +170,7 @@ object Utils {
         try {
             return copyFile(FileInputStream(srcFile), destFolder, name, onSaved)
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
             return e.toString()
         }
     }
@@ -186,7 +186,7 @@ object Utils {
         val pfd = try {
             getClientBridge()!!.openFile(destFile.absolutePath, true)
         } catch (e: Exception) {
-            YukiLog.log("Bridge unavailable, saving to public storage: ${e.message}")
+            WaeLog.log("Bridge unavailable, saving to public storage: ${e.message}")
             return copyFileToPublicStorage(inputStream, File(destFolder).name, name, onSaved)
         }
         try {
@@ -208,7 +208,7 @@ object Utils {
                 }
             }
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
             return e.toString()
         }
     }
@@ -273,7 +273,7 @@ object Utils {
             onSaved?.invoke("$relativePath/")
             ""
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
             e.message ?: "Failed to save file"
         }
     }

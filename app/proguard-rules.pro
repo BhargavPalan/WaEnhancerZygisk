@@ -1,12 +1,11 @@
 -dontwarn *
 
-# Keep every class and member name as-is; shrinking and optimizations (inlining, class merging,
-# dead code removal, etc.) still apply
+# Keep every class and member name as-is; shrinking still removes unused libraries and code.
 -dontobfuscate
 
 -allowaccessmodification
 
-# Keep line numbers for crash reports; the mapping file is uploaded by CI to retrace them
+# Keep line numbers for crash reports
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
 
@@ -31,8 +30,15 @@
         *;
 }
 
-# Xposed Init entrypoints
--keep class com.wmods.wppenhacer.WppXposed* { *; }
+# Keep the app and hook runtime intact: features are loaded reflectively and hooks target
+# framework/WhatsApp APIs, so shrinking our own classes risks silently dropping functionality.
+-keep class com.wmods.wppenhacer.** { *; }
+-keep class com.v7878.vmtools.** { *; }
+-keep class com.v7878.unsafe.** { *; }
+-keep class com.v7878.zygisk.** { *; }
+-keep class com.highcapable.kavaref.** { *; }
+-keep class org.luckypray.dexkit.** { *; }
+-keep class org.lsposed.hiddenapibypass.** { *; }
 
 # jStyleParser (CustomView CSS): CSSFactory loads its default implementations with
 # Class.forName and calls getInstance() / the no-arg constructor reflectively

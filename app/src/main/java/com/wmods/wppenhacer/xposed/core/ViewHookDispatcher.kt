@@ -3,9 +3,8 @@ package com.wmods.wppenhacer.xposed.core
 import android.view.View
 import android.widget.FrameLayout
 import com.highcapable.kavaref.KavaRef.Companion.resolve
-import com.highcapable.yukihookapi.extension.kavaref.hook
-import com.highcapable.yukihookapi.hook.param.PackageParam
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.hook.PackageParam
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import java.util.concurrent.CopyOnWriteArrayList
 
 object ViewHookDispatcher {
@@ -95,7 +94,7 @@ object ViewHookDispatcher {
                             try {
                                 flags = f.filter(view, flags, mask)
                             } catch (t: Throwable) {
-                                YukiLog.log(t)
+                                WaeLog.log(t)
                             }
                         }
                         if (flags != original) args[0] = flags
@@ -125,7 +124,7 @@ object ViewHookDispatcher {
                             try {
                                 l.onMeasured(view)
                             } catch (t: Throwable) {
-                                YukiLog.log(t)
+                                WaeLog.log(t)
                             }
                         }
                     }
@@ -151,7 +150,7 @@ object ViewHookDispatcher {
                         try {
                             l.onView(view)
                         } catch (t: Throwable) {
-                            YukiLog.log(t)
+                            WaeLog.log(t)
                         }
                     }
                 }

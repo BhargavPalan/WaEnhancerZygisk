@@ -125,8 +125,8 @@
     <string name="version_s">Versione %s</string>
     <string name="module_disabled">Modulo disabilitato</string>
     <string name="whatsapp_in_background">WhatsApp in background</string>
-    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_lsposed">Whatsapp non è in esecuzione o non è stato attivato in LSPosed</string>
-    <string name="business_is_not_running_or_has_not_been_activated_in_lsposed">WhatsApp Business non è in esecuzione o non è stato attivato in LSPosed</string>
+    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_zygisk">Whatsapp non è in esecuzione o non è stato attivato in Zygisk</string>
+    <string name="business_is_not_running_or_has_not_been_activated_in_zygisk">WhatsApp Business non è in esecuzione o non è stato attivato in Zygisk</string>
     <string name="restart_wpp">È necessario riavviare WhatsApp affinché le modifiche in Wa Enhancer abbiano effetto.\n\nVuoi riavviare?</string>
     <string name="version_s_not_listed">La versione %s non è elencata nelle versioni supportate!\nUtilizza una versione di WhatsApp supportata!</string>
     <string name="media">Media</string>
@@ -306,9 +306,9 @@
     <string name="select_status_type">Seleziona tipo di stato</string>
     <string name="open_camera">Apri Fotocamera</string>
     <string name="edit_text">Modifica Testo</string>
-    <string name="about_info">Wa Enhancer è un modulo Xposed che migliora la tua esperienza WhatsApp offrendo funzionalità avanzate di privacy, personalizzazione della schermata iniziale, modifiche generali e miglioramenti multimediali.</string>
+    <string name="about_info">Wa Enhancer è un módulo Zygisk che migliora la tua esperienza WhatsApp offrendo funzionalità avanzate di privacy, personalizzazione della schermata iniziale, modifiche generali e miglioramenti multimediali.</string>
     <string name="installation">Installazione</string>
-    <string name="installation_desc">1. Assicurati che il tuo dispositivo sia rootato.\n2. Installa Xposed Framework sul tuo dispositivo.\n3. Scarica Wa Enhancer dalla sezione Actions.\n4. Installa l\'APK di Wa Enhancer.\n5. Abilita il modulo Wa Enhancer nell\'app Xposed Installer.</string>
+    <string name="installation_desc">1. Assicurati che il tuo dispositivo sia rootato.\n2. Installa Zygisk-compatible manager sul tuo dispositivo.\n3. Scarica Wa Enhancer dalla sezione Actions.\n4. Installa l\'APK di Wa Enhancer.\n5. Abilita il modulo Wa Enhancer nell\'app Zygisk manager.</string>
     <string name="go_to_telegram">Vai su Telegram</string>
     <string name="go_to_github">Vai su GitHub</string>
     <string name="contributors">Collaboratori</string>
@@ -384,7 +384,7 @@
     <string name="show_menu_buttons_as_icons">Mostra pulsanti menù come icone</string>
     <string name="show_menu_buttons_as_icons_sum">Mostra i pulsanti del menù come icone nella parte superiore della Home, per un facile accesso</string>
     <string name="starting_cache">Avvio hook cache in WhatsApp. Potrebbe volerci un po\' di tempo.</string>
-    <string name="bridge_error">Bridge non riuscito: Abilita il framework di sistema in LSPosed e riavvia il dispositivo</string>
+    <string name="bridge_error">Bridge non riuscito: Abilita il framework di sistema in Zygisk e riavvia il dispositivo</string>
     <string name="disable_battery_optimization">Disabilita Ottimizzazione Batteria</string>
     <string name="bootloader_spoofer_sum">Usa questo se sei stato bannato e stai ricevendo il messaggio WhatsApp non ufficiale</string>
     <string name="not_available">non disponibile</string>
@@ -448,7 +448,7 @@
     <string name="disable_status_in_the_profile_photo_sum">Disabilita il cerchio che appare nella foto del profilo di ogni contatto quando c\'è un nuovo stato</string>
     <string name="download_not_available">Download non disponibile o il contenuto multimediale non è stato scaricato completamente</string>
     <string name="disable_whatsapp_expiration">Disabilita Scadenza WhatsApp</string>
-    <string name="disable_whatsapp_expiration_sum">Disattiva la versione scaduta di WhatsApp, (Nota: Disabilita manualmente per aggiornare WhatsApp sul Play Store o contrassegnare il Play Store su LSposed)</string>
+    <string name="disable_whatsapp_expiration_sum">Disattiva la versione scaduta di WhatsApp, (Nota: Disabilita manualmente per aggiornare WhatsApp sul Play Store o contrassegnare il Play Store su Zygisk)</string>
     <string name="disable_ads">Disabilita Ads</string>
     <string name="disable_ads_sum">Blocca ads che appare in WhatsApp</string>
     <string name="lockedchats_enhancer">Chat Bloccate Migliorate</string>
@@ -591,15 +591,9 @@
     <string name="diag_root_granted">Accesso root concesso.</string>
     <string name="diag_root_denied">Accesso root negato. La diagnostica richiede i permessi root.</string>
     <string name="diag_close">Chiudi</string>
-    <string name="diag_sepolicy_checking">Verifica del registro sepolicy...</string>
-    <string name="diag_sepolicy_not_found">Registro dettagliato di LSPosed non trovato o vuoto.</string>
-    <string name="diag_sepolicy_no_issues">Nessun problema sepolicy trovato nel registro.</string>
-    <string name="diag_sepolicy_found">Problema sepolicy trovato:</string>
-    <string name="diag_sepolicy_broken">Rilevata una sepolicy danneggiata. La soluzione root e la patch del kernel devono avere la stessa versione. Se il problema persiste, passa a un’altra soluzione root compatibile con il dispositivo.</string>
     <string name="diag_hma_checking">Verifica dello stato di Hide My App List...</string>
     <string name="diag_hma_not_active">Hide My App List non è attivo.</string>
     <string name="diag_hma_zygisk_active">Hide My App List (Zygisk) è attivo.</string>
-    <string name="diag_hma_lsposed_active">Hide My App List (LSPosed) è attivo.</string>
     <string name="diag_hma_not_found">Configurazione di Hide My App List non trovata.</string>
     <string name="diag_hma_invalid">Configurazione di Hide My App List non valida.</string>
     <string name="diag_hma_no_blocks">Nessun blocco di Hide My App List rilevato per WhatsApp.</string>
@@ -617,7 +611,7 @@
     <string name="diag_hma_fix_nothing">Nessuna correzione necessaria nella configurazione di Hide My App List.</string>
     <string name="diag_denylist_checking">Verifica di Magisk DenyList...</string>
     <string name="diag_denylist_no_blocks">Nessun blocco di Magisk DenyList rilevato per WhatsApp.</string>
-    <string name="diag_denylist_blocked">Magisk DenyList sta disattivando i moduli Zygisk (LSPosed) per:</string>
+    <string name="diag_denylist_blocked">Magisk DenyList sta disattivando i moduli Zygisk (Zygisk) per:</string>
     <string name="diag_denylist_disable">Rimuovi WhatsApp/Business da Magisk DenyList affinché WaEnhancer possa essere caricato.</string>
     <string name="diag_denylist_fix">Correggi Magisk DenyList</string>
     <string name="diag_denylist_fix_confirm_title">Correggere Magisk DenyList?</string>
@@ -649,7 +643,7 @@
     <string name="hide_launcher_icon">Nascondi icona WAE</string>
     <string name="hide_launcher_icon_sum">Nascondi l\'icona dell\'app WAE dal launcher</string>
     <string name="hide_launcher_icon_dialog_title">Nascondi icona</string>
-    <string name="hide_launcher_icon_dialog_msg">Se nascondi l\'icona dell\'app, potrai aprirla solo dal menu delle impostazioni di WhatsApp o dal gestore LSPosed/Vector.\n\nLa scorciatoia del menu di WhatsApp è stata abilitata automaticamente.</string>
+    <string name="hide_launcher_icon_dialog_msg">Se nascondi l\'icona dell\'app, potrai aprirla solo dal menu delle impostazioni di WhatsApp o dal gestore Zygisk/Vector.\n\nLa scorciatoia del menu di WhatsApp è stata abilitata automaticamente.</string>
     <string name="toastdeleted_sources">Mostra il toast per</string>
     <string name="toastdeleted_sources_sum">Scegli in quali chat mostrare il toast del messaggio eliminato</string>
     <string name="private_chats">Chat private</string>
@@ -663,3 +657,4 @@
     <string name="download_cover_photo_question">Scaricare la foto di copertina?</string>
     <string name="cover_photo_original_unavailable">Originale non disponibile, viene salvata l\'immagine mostrata</string>
 </resources>
+

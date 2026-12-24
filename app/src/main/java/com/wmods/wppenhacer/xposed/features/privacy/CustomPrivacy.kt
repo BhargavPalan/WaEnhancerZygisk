@@ -24,8 +24,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.edit
 import com.highcapable.kavaref.KavaRef.Companion.resolve
-import com.highcapable.yukihookapi.extension.kavaref.hook
-import com.highcapable.yukihookapi.hook.param.HookParam
+import com.wmods.wppenhacer.hook.HookParam
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.adapter.CustomPrivacyAdapter
 import com.wmods.wppenhacer.xposed.core.Feature

@@ -126,8 +126,8 @@
     <string name="version_s">גרסת %s</string>
     <string name="module_disabled">המודול מושבת</string>
     <string name="whatsapp_in_background"> הWhatsApp שלך מופעל ברקע</string>
-    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_lsposed">הווצאפ לא פועל או לא הופעל ב-Lsposed</string>
-    <string name="business_is_not_running_or_has_not_been_activated_in_lsposed">ווצאפ ביזנס אינו פועל או לא הופעל ב-Lsposed</string>
+    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_zygisk">הווצאפ לא פועל או לא הופעל ב-Zygisk</string>
+    <string name="business_is_not_running_or_has_not_been_activated_in_zygisk">ווצאפ ביזנס אינו פועל או לא הופעל ב-Zygisk</string>
     <string name="restart_wpp">יש צורך להפעיל מחדש את הווצאפ כדי שהשינויים ב-Wa Enhancer ייכנסו לתוקף.\n\nהאם ברצונך להפעיל מחדש?</string>
     <string name="version_s_not_listed">גרסת %s לא מופיעה בגרסאות הנתמכות!\nאנא השתמש בגרסת ווצאפ נתמכת!</string>
     <string name="media">מדיה</string>
@@ -307,9 +307,9 @@
     <string name="select_status_type">בחר סוג סטטוס</string>
     <string name="open_camera">פתח מצלמה</string>
     <string name="edit_text">ערוך טקסט</string>
-    <string name="about_info">הWa Enhancer הוא מודול Xposed שמשפר את חווית הווצאפ שלך על ידי מתן תכונות פרטיות מתקדמות, התאמה אישית של מסך הבית, שינויים כלליים ושיפורי מדיה.</string>
+    <string name="about_info">הWa Enhancer הוא מודול Zygisk שמשפר את חווית הווצאפ שלך על ידי מתן תכונות פרטיות מתקדמות, התאמה אישית של מסך הבית, שינויים כלליים ושיפורי מדיה.</string>
     <string name="installation">התקנה</string>
-    <string name="installation_desc">1. ודא שהמכשיר שלך מושרש.\n2.  התקן את Xposed Framework במכשיר שלך.\n3.  הורד את Wa Enhancer מקטע הפעולות.\n4.  התקן את ה-APK של Wa Enhancer.\n5.  הפעל את מודול Wa Enhancer באפליקציית Xposed Installer.</string>
+    <string name="installation_desc">1. ודא שהמכשיר שלך מושרש.\n2.  התקן את Zygisk-compatible manager במכשיר שלך.\n3.  הורד את Wa Enhancer מקטע הפעולות.\n4.  התקן את ה-APK של Wa Enhancer.\n5.  הפעל את מודול Wa Enhancer באפליקציית Zygisk manager.</string>
     <string name="go_to_telegram">לך לטלגרם</string>
     <string name="go_to_github">לך לאתר GitHub</string>
     <string name="contributors">תורמים</string>
@@ -386,7 +386,7 @@
     <string name="show_menu_buttons_as_icons">הצג כפתורי תפריט כסמלים</string>
     <string name="show_menu_buttons_as_icons_sum">מציג לחצני תפריט במסך הבית כסמלים</string>
     <string name="starting_cache">הפעלת מטמון בוואטסאפ. זה עשוי לקחת זמן.</string>
-    <string name="bridge_error">הפעולה נכשלה: הפעל את מסגרת המערכת ב-Lsposed ואתחל את הטלפון מחדש</string>
+    <string name="bridge_error">הפעולה נכשלה: הפעל את מסגרת המערכת ב-Zygisk ואתחל את הטלפון מחדש</string>
     <string name="disable_battery_optimization">השבת את אופטימיזציית הסוללה</string>
     <string name="bootloader_spoofer_sum">הפעל את תכונה זו אם נחסמת מווצאפ ואתה מקבל הודעה שאתה משתמש בגרסה לא רשמית</string>
     <string name="not_available">לא זמין</string>
@@ -450,7 +450,7 @@
     <string name="disable_status_in_the_profile_photo_sum">מבטל את העיגול שמופיע בתמונת הפרופיל של כל איש קשר כאשר יש סטטוס חדש</string>
     <string name="download_not_available">ההורדה אינה זמינה או שהמדיה לא הורדה במלואה</string>
     <string name="disable_whatsapp_expiration">השבת תוקף WhatsApp</string>
-    <string name="disable_whatsapp_expiration_sum">מבטל את גרסת WhatsApp שפג תוקפה, (הערה: השבתה ידנית לעדכון WhatsApp בחנות Play או סימון חנות Play ב-LSposed)</string>
+    <string name="disable_whatsapp_expiration_sum">מבטל את גרסת WhatsApp שפג תוקפה, (הערה: השבתה ידנית לעדכון WhatsApp בחנות Play או סימון חנות Play ב-Zygisk)</string>
     <string name="disable_ads">השבתת מודעות</string>
     <string name="disable_ads_sum">חוסם הופעת פרסומות בווצאפ</string>
     <string name="lockedchats_enhancer">צ\'אטים נעולים משופרים</string>
@@ -582,7 +582,7 @@
     <string name="hide_launcher_icon">הסתרת סמל WAE</string>
     <string name="hide_launcher_icon_sum">הסתרת סמל אפליקציית WAE ממסך הבית</string>
     <string name="hide_launcher_icon_dialog_title">הסתרת סמל</string>
-    <string name="hide_launcher_icon_dialog_msg">אם תסתיר את סמל האפליקציה, תוכל לפתוח אותה רק מתפריט ההגדרות של WhatsApp או ממנהל LSPosed/Vector.\n\nקיצור הדרך לתפריט WhatsApp הופעל באופן אוטומטי.</string>
+    <string name="hide_launcher_icon_dialog_msg">אם תסתיר את סמל האפליקציה, תוכל לפתוח אותה רק מתפריט ההגדרות של WhatsApp או ממנהל Zygisk/Vector.\n\nקיצור הדרך לתפריט WhatsApp הופעל באופן אוטומטי.</string>
     <string name="toastdeleted_sources">הצג את ההודעה עבור</string>
     <string name="toastdeleted_sources_sum">בחר באילו צ\'אטים תוצג ההודעה על מחיקת הודעה</string>
     <string name="private_chats">צ\'אטים פרטיים</string>
@@ -596,3 +596,4 @@
     <string name="download_cover_photo_question">להוריד את תמונת השער?</string>
     <string name="cover_photo_original_unavailable">המקור אינו זמין, שומר את התמונה המוצגת</string>
 </resources>
+

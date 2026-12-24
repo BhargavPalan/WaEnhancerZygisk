@@ -125,8 +125,8 @@
     <string name="version_s">版本 %s</string>
     <string name="module_disabled">模块已禁用</string>
     <string name="whatsapp_in_background">WhatsApp 后台运行中</string>
-    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_lsposed">Whatsapp 未运行或未在 Lsposed 中激活</string>
-    <string name="business_is_not_running_or_has_not_been_activated_in_lsposed">WhatsApp Business（企业版）未运行或尚未在 Lsposed 中激活</string>
+    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_zygisk">Whatsapp 未运行或未在 Zygisk 中激活</string>
+    <string name="business_is_not_running_or_has_not_been_activated_in_zygisk">WhatsApp Business（企业版）未运行或尚未在 Zygisk 中激活</string>
     <string name="restart_wpp">需要重启 WhatsApp 才能使 Wa Enhancer 中的更改生效。\n\n您要重启吗？</string>
     <string name="version_s_not_listed">版本 %s 不在支持的版本列表中！\n请使用支持的 WhatsApp 版本！</string>
     <string name="media">媒体</string>
@@ -303,9 +303,9 @@
     <string name="select_status_type">选择动态类型</string>
     <string name="open_camera">打开相机</string>
     <string name="edit_text">编辑文本</string>
-    <string name="about_info">Wa Enhancer 是一个 Xposed 模块，可以让你的 WhatsApp 使用体验更好，提供更强的隐私功能、主页自定义、一些通用调整和媒体改进。</string>
+    <string name="about_info">Wa Enhancer 是一个 Zygisk 模块，可以让你的 WhatsApp 使用体验更好，提供更强的隐私功能、主页自定义、一些通用调整和媒体改进。</string>
     <string name="installation">安装步骤</string>
-    <string name="installation_desc">1. 确保您的设备已获取 root 权限。\n2. 在您的设备上安装 Xposed 框架。\n3. 从Github的“Actions”部分下载 Wa Enhancer。\n4. 安装 Wa Enhancer APK。\n5. 在 Xposed 框架中启用 Wa Enhancer 模块。</string>
+    <string name="installation_desc">1. 确保您的设备已获取 root 权限。\n2. 在您的设备上安装 Zygisk 框架。\n3. 从Github的“Actions”部分下载 Wa Enhancer。\n4. 安装 Wa Enhancer APK。\n5. 在 Zygisk 框架中启用 Wa Enhancer 模块。</string>
     <string name="go_to_telegram">前往Telegram</string>
     <string name="go_to_github">前往Github</string>
     <string name="contributors">Contributors</string>
@@ -381,7 +381,7 @@
     <string name="show_menu_buttons_as_icons">以图标形式显示菜单按钮</string>
     <string name="show_menu_buttons_as_icons_sum">在主页工具栏上以图标形式显示菜单按钮，以方便访问</string>
     <string name="starting_cache">在 WhatsApp 中启动 Hook 缓存。这可能需要一段时间。</string>
-    <string name="bridge_error">Bridge Failed: Enable System Framework in Lsposed and reboot device</string>
+    <string name="bridge_error">Bridge Failed: Enable System Framework in Zygisk and reboot device</string>
     <string name="disable_battery_optimization">禁用电池优化</string>
     <string name="bootloader_spoofer_sum">如果您被封禁并收到非官方 Whatsapp 消息，请使用此功能</string>
     <string name="not_available">无法使用</string>
@@ -445,7 +445,7 @@
     <string name="disable_status_in_the_profile_photo_sum">Disables the circle that appears in the profile photo of each contact when there is new status</string>
     <string name="download_not_available">Download not available or media has not been fully downloaded</string>
     <string name="disable_whatsapp_expiration">Disable WhatsApp Expiration</string>
-    <string name="disable_whatsapp_expiration_sum">Deactivates the expired version of WhatsApp, (Note: Manual Disable to update WhatsApp on the Play Store or mark the Play Store on LSposed)</string>
+    <string name="disable_whatsapp_expiration_sum">Deactivates the expired version of WhatsApp, (Note: Manual Disable to update WhatsApp on the Play Store or mark the Play Store on Zygisk)</string>
     <string name="disable_ads">Disable Ads</string>
     <string name="disable_ads_sum">Blocks ads from appearing in WhatsApp</string>
     <string name="lockedchats_enhancer">Enhanced Locked Chats</string>
@@ -577,7 +577,7 @@
     <string name="hide_launcher_icon">隐藏 WAE 图标</string>
     <string name="hide_launcher_icon_sum">从启动器中隐藏 WAE 应用图标</string>
     <string name="hide_launcher_icon_dialog_title">隐藏图标</string>
-    <string name="hide_launcher_icon_dialog_msg">如果您隐藏应用图标，您只能从 WhatsApp 设置菜单或 LSPosed/Vector 管理器中打开它。\n\nWhatsApp 菜单快捷方式已自动启用。</string>
+    <string name="hide_launcher_icon_dialog_msg">如果您隐藏应用图标，您只能从 WhatsApp 设置菜单或 Zygisk/Vector 管理器中打开它。\n\nWhatsApp 菜单快捷方式已自动启用。</string>
     <string name="toastdeleted_sources">显示提示的范围</string>
     <string name="toastdeleted_sources_sum">选择在哪些聊天中显示消息删除提示</string>
     <string name="private_chats">私聊</string>
@@ -591,3 +591,4 @@
     <string name="download_cover_photo_question">下载封面照片？</string>
     <string name="cover_photo_original_unavailable">原图不可用，正在保存显示的图片</string>
 </resources>
+

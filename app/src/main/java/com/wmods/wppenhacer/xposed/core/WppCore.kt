@@ -13,9 +13,7 @@ import android.util.LruCache
 import android.widget.Toast
 import androidx.core.content.edit
 import com.highcapable.kavaref.KavaRef.Companion.resolve
-import com.highcapable.yukihookapi.extension.kavaref.hook
-import com.highcapable.yukihookapi.extension.kavaref.hookAll
-import com.highcapable.yukihookapi.hook.param.PackageParam
+import com.wmods.wppenhacer.hook.PackageParam
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.views.dialog.BottomDialogWpp
 import com.wmods.wppenhacer.xposed.bridge.WaeIIFace
@@ -28,7 +26,7 @@ import com.wmods.wppenhacer.xposed.core.devkit.UnobfuscatorCache
 import com.wmods.wppenhacer.xposed.utils.CDSharedPreferences
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import org.luckypray.dexkit.query.enums.StringMatchType
@@ -119,7 +117,7 @@ object WppCore {
 
             // ActionUser
             actionUser = Unobfuscator.loadActionUser(loader)
-            YukiLog.log("ActionUser: ${actionUser?.name}")
+            WaeLog.log("ActionUser: ${actionUser?.name}")
             actionUser!!.resolve().constructor { }.hookAll {
                 after {
                     mActionUser = instance
@@ -235,7 +233,7 @@ object WppCore {
             val result = ReflectionUtils.callMethod(convertLidToJid, mWaJidMapRepository, newUser)
             return result ?: lid
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
         }
         return lid
     }
@@ -251,7 +249,7 @@ object WppCore {
             val result = ReflectionUtils.callMethod(convertJidToLid, mWaJidMapRepository, newUser)
             return result ?: userJid
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
         }
         return userJid
     }
@@ -272,14 +270,14 @@ object WppCore {
             cache.putHookInt("preferredOrder", newPreferredOrder)
             return
         }
-        YukiLog.log("Bridge not connected, continuing without it")
+        WaeLog.log("Bridge not connected, continuing without it")
     }
 
     @JvmStatic
     @Throws(Exception::class)
     private fun tryConnectBridge(baseClient: BaseClient): Boolean {
         return try {
-            YukiLog.log("Trying to connect to ${baseClient.javaClass.simpleName}")
+            WaeLog.log("Trying to connect to ${baseClient.javaClass.simpleName}")
             client = baseClient
             runBlocking {
                 val canLoad = baseClient.connect()
@@ -323,7 +321,7 @@ object WppCore {
             }
         } catch (e: Exception) {
             Utils.showToast("Error in sending message:${e.message}", Toast.LENGTH_SHORT)
-            YukiLog.log(e)
+            WaeLog.log(e)
         }
     }
 
@@ -342,7 +340,7 @@ object WppCore {
             senderMethod.invoke(getActionUser(), objMessage, s, !TextUtils.isEmpty(s))
         } catch (e: Exception) {
             Utils.showToast("Error in sending reaction:${e.message}", Toast.LENGTH_SHORT)
-            YukiLog.log(e)
+            WaeLog.log(e)
         }
     }
 
@@ -353,7 +351,7 @@ object WppCore {
                 mActionUser = actionUser?.constructors?.get(0)?.newInstance()
             }
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
         }
         return mActionUser
     }
@@ -504,12 +502,12 @@ object WppCore {
         if (messageKey == null) return null
         return try {
             if (mCachedMessageStore == null) {
-                YukiLog.log("CachedMessageStore is null")
+                WaeLog.log("CachedMessageStore is null")
                 return null
             }
             cachedMessageStoreKey?.invoke(mCachedMessageStore, messageKey)
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
             null
         }
     }
@@ -522,7 +520,7 @@ object WppCore {
         return try {
             method.invoke(messageStore, rowId)
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
             null
         }
     }
@@ -533,7 +531,7 @@ object WppCore {
         return try {
             mGenJidMethod?.invoke(null, rawjid)
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
             null
         }
     }
@@ -577,7 +575,7 @@ object WppCore {
             }
             return str
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
             return str
         }
     }
@@ -770,7 +768,7 @@ object WppCore {
             } ?: meManagerPhoneJidField?.get(meManager)
             FMessageWpp.UserJid(phoneJid)
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
             null
         }
     }
@@ -796,12 +794,12 @@ object WppCore {
             val mapper = statusToMessageMapper
             val mapperMethod = statusToMessageMethod
             if (mapper == null || mapperMethod == null) {
-                YukiLog.log("mMapFStatusToFMessage is null")
+                WaeLog.log("mMapFStatusToFMessage is null")
                 return null
             }
             mapperMethod.invoke(mapper, status)
         } catch (exception: Exception) {
-            YukiLog.log(exception)
+            WaeLog.log(exception)
             null
         }
     }

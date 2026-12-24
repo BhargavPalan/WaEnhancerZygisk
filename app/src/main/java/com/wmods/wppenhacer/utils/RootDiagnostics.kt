@@ -2,25 +2,16 @@ package com.wmods.wppenhacer.utils
 
 import android.content.Context
 import android.content.pm.PackageManager
-import android.database.sqlite.SQLiteDatabase
 import com.topjohnwu.superuser.Shell
 import com.wmods.wppenhacer.R
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
-import java.util.regex.Pattern
 
 object RootDiagnostics {
 
-    private const val SEPOLICY_LOG_PATH = "/data/adb/lspd/log/verbose*.log"
     private const val HMA_CONFIG_GLOB = "/data/misc/hide_my_applist*/config.json"
     private const val HMA_ZYGISK_PATH = "/data/adb/modules/hma_oss_zygisk"
-    private const val LSP_CONFIG_DB = "/data/adb/lspd/config/modules_config.db"
-    private const val LSP_LOG_GLOB = "/data/adb/lspd/log/*.log"
-
-    private const val SEPOLICY_REGEX = "sepolicy"
-    private const val ISSUE_REGEX = "error|invalid|failed|not loaded properly"
-    private val DENYLIST_LOG_PATTERN = Pattern.compile("\\[([^\\]]+)] is on the denylist")
 
     private val WHATSAPP_PACKAGES = listOf(
         "com.whatsapp",
@@ -56,7 +47,6 @@ object RootDiagnostics {
                 }
                 callback.onLog(LogEntry(context.getString(R.string.diag_root_granted), LogType.SUCCESS))
 
-                checkSepolicy(context, callback)
                 checkMagiskDenylist(context, callback)
                 checkHideMyAppList(context, callback)
             } finally {
@@ -218,7 +208,7 @@ object RootDiagnostics {
 
     /**
      * Removes WhatsApp/Business from the Magisk DenyList and force-stops them, so the next launch
-     * is no longer unmounted by Magisk and the Zygisk modules (LSPosed) can load again.
+     * is no longer unmounted by Magisk and the Zygisk modules can load again.
      */
     fun fixMagiskDenylist(context: Context, callback: Callback): FixResult {
         val listed = if (isMagiskInstalled()) getDenylistedWhatsappPackages(context) else null
@@ -238,45 +228,6 @@ object RootDiagnostics {
             }
         }
         return if (failed) FixResult.FAILED else FixResult.FIXED
-    }
-
-    private fun checkSepolicy(context: Context, callback: Callback) {
-        callback.onLog(LogEntry(""))
-        callback.onLog(LogEntry(context.getString(R.string.diag_sepolicy_checking)))
-
-        val logs = Shell.cmd("ls $SEPOLICY_LOG_PATH 2>/dev/null").exec()
-        if (!logs.isSuccess || logs.out.isEmpty()) {
-            callback.onLog(
-                LogEntry(
-                    context.getString(R.string.diag_sepolicy_not_found),
-                    LogType.WARNING
-                )
-            )
-            return
-        }
-
-        val foundLine = Shell.cmd(
-            "grep -ihE '$SEPOLICY_REGEX' $SEPOLICY_LOG_PATH 2>/dev/null | grep -iE '$ISSUE_REGEX' | head -n 1"
-        ).exec().out.firstOrNull { it.isNotBlank() }
-
-        if (foundLine == null) {
-            callback.onLog(
-                LogEntry(
-                    context.getString(R.string.diag_sepolicy_no_issues),
-                    LogType.SUCCESS
-                )
-            )
-        } else {
-            callback.onLog(LogEntry(context.getString(R.string.diag_sepolicy_found), LogType.ERROR))
-            callback.onLog(LogEntry(foundLine.trim(), LogType.WARNING))
-            callback.onLog(LogEntry(""))
-            callback.onLog(
-                LogEntry(
-                    context.getString(R.string.diag_sepolicy_broken),
-                    LogType.ERROR
-                )
-            )
-        }
     }
 
     private fun isMagiskInstalled(): Boolean =
@@ -301,24 +252,16 @@ object RootDiagnostics {
         callback.onLog(LogEntry(""))
         callback.onLog(LogEntry(context.getString(R.string.diag_denylist_checking)))
 
-        // Magisk only logs "[process] is on the denylist" when the DenyList is enforced
-        val logLines = Shell.cmd(
-            "grep -hF 'is on the denylist' $LSP_LOG_GLOB 2>/dev/null | grep -F 'com.whatsapp' | tail -n 200"
-        ).exec().out.filter { line ->
-            val matcher = DENYLIST_LOG_PATTERN.matcher(line)
-            matcher.find() && matcher.group(1)!!.substringBefore(':') in installedTargets
-        }
-
         val enforced = Shell.cmd("magisk --denylist status").exec().isSuccess
         val listed = getDenylistedWhatsappPackages(context)
-        val blocked = if (listed != null) {
-            if (enforced) listed else emptyList()
-        } else {
-            // Fall back to the log when the list cannot be read
-            installedTargets.filter { pkg ->
-                logLines.any { it.contains("[$pkg]") || it.contains("[$pkg:") }
-            }
+        if (listed == null) {
+            // This Magisk build does not expose the denylist CLI; skip rather than guess.
+            callback.onLog(
+                LogEntry(context.getString(R.string.diag_denylist_no_blocks), LogType.SUCCESS)
+            )
+            return
         }
+        val blocked = if (enforced) listed else emptyList()
 
         if (blocked.isEmpty()) {
             callback.onLog(
@@ -329,7 +272,6 @@ object RootDiagnostics {
 
         callback.onLog(LogEntry(context.getString(R.string.diag_denylist_blocked), LogType.ERROR))
         blocked.forEach { callback.onLog(LogEntry("- $it", LogType.WARNING)) }
-        logLines.lastOrNull()?.let { callback.onLog(LogEntry(it.trim(), LogType.WARNING)) }
         callback.onLog(LogEntry(""))
         callback.onLog(LogEntry(context.getString(R.string.diag_denylist_disable), LogType.ERROR))
     }
@@ -411,55 +353,7 @@ object RootDiagnostics {
             return true
         }
 
-        // LSPosed variant
-        val lspResult = Shell.cmd("[ -f $LSP_CONFIG_DB ] && echo exists").exec()
-        if (lspResult.out.any { it == "exists" }) {
-            val cacheFile = File(context.cacheDir, "hma_lsposed_config.db")
-            val walFile = File(context.cacheDir, "hma_lsposed_config.db-wal")
-            val shmFile = File(context.cacheDir, "hma_lsposed_config.db-shm")
-            val journalFile = File(context.cacheDir, "hma_lsposed_config.db-journal")
-
-            listOf(cacheFile, walFile, shmFile, journalFile).forEach { it.delete() }
-
-            Shell.cmd(
-                "cp $LSP_CONFIG_DB ${cacheFile.absolutePath} && " +
-                        "cp $LSP_CONFIG_DB-wal ${walFile.absolutePath} 2>/dev/null; " +
-                        "cp $LSP_CONFIG_DB-shm ${shmFile.absolutePath} 2>/dev/null; " +
-                        "cp $LSP_CONFIG_DB-journal ${journalFile.absolutePath} 2>/dev/null; " +
-                        "chmod 777 ${cacheFile.absolutePath} ${walFile.absolutePath} ${shmFile.absolutePath} ${journalFile.absolutePath} 2>/dev/null"
-            ).exec()
-
-            if (cacheFile.exists() && isHmaInLsposedDb(cacheFile)) {
-                callback.onLog(
-                    LogEntry(
-                        context.getString(R.string.diag_hma_lsposed_active),
-                        LogType.SUCCESS
-                    )
-                )
-                return true
-            }
-        }
-
         return false
-    }
-
-    private fun isHmaInLsposedDb(dbFile: File): Boolean {
-        var db: SQLiteDatabase? = null
-        return try {
-            db =
-                SQLiteDatabase.openDatabase(dbFile.absolutePath, null, SQLiteDatabase.OPEN_READONLY)
-            val cursor = db.rawQuery(
-                "SELECT 1 FROM modules WHERE module_pkg_name LIKE ? AND enabled = 1 LIMIT 1",
-                arrayOf("%hidemyapplist%")
-            )
-            val found = cursor.moveToFirst()
-            cursor.close()
-            found
-        } catch (e: Exception) {
-            false
-        } finally {
-            db?.close()
-        }
     }
 
     private fun presetIgnoredPackages(config: JSONObject): List<String> =

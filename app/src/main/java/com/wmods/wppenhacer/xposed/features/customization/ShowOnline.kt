@@ -18,7 +18,6 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.core.text.TextUtilsCompat
 import com.highcapable.kavaref.KavaRef.Companion.resolve
-import com.highcapable.yukihookapi.extension.kavaref.hookAll
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.components.WaContactWpp
@@ -27,7 +26,7 @@ import com.wmods.wppenhacer.xposed.core.devkit.UnobfuscatorCache
 import com.wmods.wppenhacer.xposed.features.listeners.ContactItemListener
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import java.lang.reflect.Field
 import java.lang.reflect.Method
 import java.util.Locale
@@ -270,11 +269,11 @@ class ShowOnline(loader: ClassLoader, preferences: SharedPreferences) :
                                 }
                             }
                         } catch (e: Exception) {
-                            YukiLog.log(e)
+                            WaeLog.log(e)
                         }
                     }
                 } catch (e: Exception) {
-                    YukiLog.log(e)
+                    WaeLog.log(e)
                 }
             }
         })

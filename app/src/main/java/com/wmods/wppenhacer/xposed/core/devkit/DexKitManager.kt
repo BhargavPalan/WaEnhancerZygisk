@@ -1,6 +1,7 @@
 package com.wmods.wppenhacer.xposed.core.devkit
 
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.hook.NativeLibraries
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import org.luckypray.dexkit.DexKitBridge
 import java.io.File
 import java.util.concurrent.Executors
@@ -84,9 +85,9 @@ class DexKitManager(
 
     private fun createBridge(): DexKitBridge {
         return try {
-            System.loadLibrary("dexkit")
+            NativeLibraries.load("dexkit")
             if (classLoader != null && !File(apkPath).exists()) {
-                YukiLog.log("APK $apkPath no longer exists, creating DexKit bridge from memory")
+                WaeLog.log("APK $apkPath no longer exists, creating DexKit bridge from memory")
                 DexKitBridge.create(classLoader, true)
             } else {
                 DexKitBridge.create(apkPath)

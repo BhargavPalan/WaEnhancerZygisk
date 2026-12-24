@@ -125,8 +125,8 @@
     <string name="version_s">Версия: %s</string>
     <string name="module_disabled">Модуль отключен</string>
     <string name="whatsapp_in_background">WhatsApp запущен и работает</string>
-    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_lsposed">WhatsApp не запущен или не был активирован в Lsposed</string>
-    <string name="business_is_not_running_or_has_not_been_activated_in_lsposed">WhatsApp Business не запущен или не был активирован в Lsposed</string>
+    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_zygisk">WhatsApp не запущен или не был активирован в Zygisk</string>
+    <string name="business_is_not_running_or_has_not_been_activated_in_zygisk">WhatsApp Business не запущен или не был активирован в Zygisk</string>
     <string name="restart_wpp">Необходимо перезапустить WhatsApp, чтобы изменения в Wa Enhancer вступили в силу.\n\nХотите перезапустить?</string>
     <string name="version_s_not_listed">Версия %s не указана в поддерживаемых версиях!\nПожалуйста, используйте поддерживаемую версию WhatsApp!</string>
     <string name="media">Медиа</string>
@@ -306,9 +306,9 @@
     <string name="select_status_type">Выберите тип статуса</string>
     <string name="open_camera">Открыть камеру</string>
     <string name="edit_text">Редактировать текст</string>
-    <string name="about_info">Wa Enhancer - это модуль Xposed, который улучшает работу с WhatsApp, предлагая расширенные функции конфиденциальности, настройки домашнего экрана, общие настройки и медиа улучшения.</string>
+    <string name="about_info">Wa Enhancer - это модуль Zygisk, который улучшает работу с WhatsApp, предлагая расширенные функции конфиденциальности, настройки домашнего экрана, общие настройки и медиа улучшения.</string>
     <string name="installation">Установка</string>
-    <string name="installation_desc">1. Убедитесь, что ваше устройство имеет root.\n2. Установите Xposed Framework на ваше устройство.\n3. Загрузите плагин Wa Enhancer в разделе Действия.\n4. Установите Wa Enhancer APK.\n5. Включите модуль Wa Enhancer в приложении Xposed Installer.</string>
+    <string name="installation_desc">1. Убедитесь, что ваше устройство имеет root.\n2. Установите Zygisk-compatible manager на ваше устройство.\n3. Загрузите плагин Wa Enhancer в разделе Действия.\n4. Установите Wa Enhancer APK.\n5. Включите модуль Wa Enhancer в приложении Zygisk manager.</string>
     <string name="go_to_telegram">Перейти в Telegram</string>
     <string name="go_to_github">Перейти на GitHub</string>
     <string name="contributors">Участники</string>
@@ -384,7 +384,7 @@
     <string name="show_menu_buttons_as_icons">Отображать кнопки меню в виде значков</string>
     <string name="show_menu_buttons_as_icons_sum">Отображает кнопки меню на главном экране в виде значков для быстрого доступа к ним</string>
     <string name="starting_cache">Запуск кэша хуков в WhatsApp. Это может занять некоторое время.</string>
-    <string name="bridge_error">Сбой моста: включите системную структуру в Lsposed и перезагрузите устройство</string>
+    <string name="bridge_error">Сбой моста: включите системную структуру в Zygisk и перезагрузите устройство</string>
     <string name="disable_battery_optimization">Отключить оптимизацию батареи</string>
     <string name="bootloader_spoofer_sum">Используйте это, если вы были заблокированы и получаете неофициальное сообщение Whatsapp</string>
     <string name="not_available">недоступен</string>
@@ -448,7 +448,7 @@
     <string name="disable_status_in_the_profile_photo_sum">Отключает круг, который появляется в фото профиля каждого контакта, когда есть новый статус</string>
     <string name="download_not_available">Загрузка недоступна или медиа-файл не был полностью загружен</string>
     <string name="disable_whatsapp_expiration">Отключить срок действия WhatsApp</string>
-    <string name="disable_whatsapp_expiration_sum">Деактивирует просроченную версию WhatsApp, (Примечание: отключить вручную для обновления WhatsApp в Play Store или пометить Play Store на LSposed)</string>
+    <string name="disable_whatsapp_expiration_sum">Деактивирует просроченную версию WhatsApp, (Примечание: отключить вручную для обновления WhatsApp в Play Store или пометить Play Store на Zygisk)</string>
     <string name="disable_ads">Disable Ads</string>
     <string name="disable_ads_sum">Blocks ads from appearing in WhatsApp</string>
     <string name="lockedchats_enhancer">Улучшенные Заблокированные Чаты</string>
@@ -580,7 +580,7 @@
     <string name="hide_launcher_icon">Скрыть иконку WAE</string>
     <string name="hide_launcher_icon_sum">Скрыть иконку приложения WAE из лаунчера</string>
     <string name="hide_launcher_icon_dialog_title">Скрыть иконку</string>
-    <string name="hide_launcher_icon_dialog_msg">Если вы скроете иконку приложения, вы сможете открыть его только из меню настроек WhatsApp или через менеджер LSPosed/Vector.\n\nЯрлык меню WhatsApp был автоматически включен.</string>
+    <string name="hide_launcher_icon_dialog_msg">Если вы скроете иконку приложения, вы сможете открыть его только из меню настроек WhatsApp или через менеджер Zygisk/Vector.\n\nЯрлык меню WhatsApp был автоматически включен.</string>
     <string name="toastdeleted_sources">Показывать уведомление для</string>
     <string name="toastdeleted_sources_sum">Выберите, в каких чатах показывать уведомление об удалённом сообщении</string>
     <string name="private_chats">Личные чаты</string>
@@ -594,3 +594,4 @@
     <string name="download_cover_photo_question">Скачать обложку?</string>
     <string name="cover_photo_original_unavailable">Оригинал недоступен, сохраняется показанное изображение</string>
 </resources>
+

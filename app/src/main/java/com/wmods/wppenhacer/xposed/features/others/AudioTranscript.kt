@@ -3,7 +3,7 @@ package com.wmods.wppenhacer.xposed.features.others
 import android.content.SharedPreferences
 import android.text.TextUtils
 import android.widget.Toast
-import com.highcapable.yukihookapi.hook.param.HookParam
+import com.wmods.wppenhacer.hook.HookParam
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp

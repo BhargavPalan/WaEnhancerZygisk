@@ -20,7 +20,7 @@ import android.graphics.drawable.TransitionDrawable
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 
 object DrawableColors {
     private val ninePatchColors = HashMap<Bitmap, Int>()
@@ -218,7 +218,7 @@ object DrawableColors {
             val color = ReflectionUtils.getObjectField(state, "mColor") as ColorStateList
             color.defaultColor
         } catch (exception: IllegalArgumentException) {
-            YukiLog.log(exception)
+            WaeLog.log(exception)
             0
         }
     }

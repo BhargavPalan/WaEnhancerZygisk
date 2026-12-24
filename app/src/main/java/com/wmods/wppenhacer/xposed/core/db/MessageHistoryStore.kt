@@ -11,7 +11,7 @@ import com.wmods.wppenhacer.xposed.core.db.entity.DeviceEntity
 import com.wmods.wppenhacer.xposed.core.db.entity.HideSeenEntity
 import com.wmods.wppenhacer.xposed.core.db.entity.MessageEntity
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import java.util.concurrent.ConcurrentHashMap
 
 class MessageHistoryStore private constructor(context: Context) {
@@ -138,7 +138,7 @@ class MessageHistoryStore private constructor(context: Context) {
             )
             messagesCache.remove(id)
         } catch (t: Throwable) {
-            YukiLog.log(t)
+            WaeLog.log(t)
         }
     }
 
@@ -157,7 +157,7 @@ class MessageHistoryStore private constructor(context: Context) {
                 }
                 insertMessage(id, message, timestamp)
             } catch (t: Throwable) {
-                YukiLog.log(t)
+                WaeLog.log(t)
             }
         }
     }
@@ -191,7 +191,7 @@ class MessageHistoryStore private constructor(context: Context) {
                 messagesCache.put(v, EMPTY_MESSAGE_LIST)
             }
         } catch (t: Throwable) {
-            YukiLog.log(t)
+            WaeLog.log(t)
         }
         return null
     }
@@ -259,7 +259,7 @@ class MessageHistoryStore private constructor(context: Context) {
             invalidateSeenMessagesListCache(primaryJid, type)
             hideSeenChangeListener?.onHideSeenChanged(primaryJid, messageId, type, viewed)
         } catch (t: Throwable) {
-            YukiLog.log(t)
+            WaeLog.log(t)
         }
     }
 
@@ -331,7 +331,7 @@ class MessageHistoryStore private constructor(context: Context) {
             hideSeenChangeListener?.onHideSeenChanged(primaryJid, messageId, type, viewed)
             return true
         } catch (t: Throwable) {
-            YukiLog.log(t)
+            WaeLog.log(t)
             return false
         }
     }
@@ -373,7 +373,7 @@ class MessageHistoryStore private constructor(context: Context) {
             invalidateSeenMessagesListCache(primaryJid, type)
             return true
         } catch (t: Throwable) {
-            YukiLog.log(t)
+            WaeLog.log(t)
             return false
         }
     }
@@ -428,7 +428,7 @@ class MessageHistoryStore private constructor(context: Context) {
                 seenMessageCache.put(cacheKey, EMPTY_SEEN_ITEM)
             }
         } catch (t: Throwable) {
-            YukiLog.log(t)
+            WaeLog.log(t)
         }
         return null
     }
@@ -479,7 +479,7 @@ class MessageHistoryStore private constructor(context: Context) {
                 seenMessagesListCache.put(cacheKey, emptyList())
             }
         } catch (t: Throwable) {
-            YukiLog.log(t)
+            WaeLog.log(t)
         }
         return null
     }
@@ -504,7 +504,7 @@ class MessageHistoryStore private constructor(context: Context) {
                 deviceCache.put(messageId, deviceType)
             }
         } catch (t: Throwable) {
-            YukiLog.log(t)
+            WaeLog.log(t)
         }
     }
 
@@ -557,7 +557,7 @@ class MessageHistoryStore private constructor(context: Context) {
             }
             return type
         } catch (t: Throwable) {
-            YukiLog.log(t)
+            WaeLog.log(t)
         }
         return null
     }

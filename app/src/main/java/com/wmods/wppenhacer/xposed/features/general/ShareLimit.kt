@@ -1,7 +1,6 @@
 package com.wmods.wppenhacer.xposed.features.general
 
 import android.content.SharedPreferences
-import com.highcapable.yukihookapi.extension.kavaref.hook
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator
 

@@ -473,7 +473,7 @@ object ReflectionUtils {
         }
     }
 
-    // ---- Reflection helpers used by hooks (YukiHookAPI migration) ----
+    // ---- Reflection helpers used by hooks ----
     private val additionalFields =
         Collections.synchronizedMap(WeakHashMap<Any, MutableMap<String, Any?>>())
 

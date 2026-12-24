@@ -20,7 +20,7 @@ object AudioOpusConverter {
 
     init {
         try {
-            System.loadLibrary("audio_opus_converter")
+            com.wmods.wppenhacer.hook.NativeLibraries.load("audio_opus_converter")
         } catch (e: Throwable) {
             Log.e(TAG, "Failed to load audio_opus_converter", e)
         }
@@ -72,7 +72,7 @@ object AudioOpusConverter {
             return outFile
 
         } catch (e: Throwable) {
-            YukiLog.log(e)
+            WaeLog.log(e)
             Log.e(TAG, "Conversion failed", e)
             if (outFile.exists()) outFile.delete()
             return null

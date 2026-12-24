@@ -11,8 +11,7 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.widget.Toast
 import com.highcapable.kavaref.KavaRef.Companion.resolve
-import com.highcapable.yukihookapi.extension.kavaref.hook
-import com.highcapable.yukihookapi.hook.entity.YukiBaseHooker
+import com.wmods.wppenhacer.hook.BaseHooker
 import com.wmods.wppenhacer.App
 import com.wmods.wppenhacer.BuildConfig
 import com.wmods.wppenhacer.R
@@ -29,7 +28,7 @@ import com.wmods.wppenhacer.xposed.spoofer.HookBL
 import com.wmods.wppenhacer.xposed.utils.DesignUtils
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import java.util.Calendar
 import java.util.Collections
 import java.util.Date
@@ -38,7 +37,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
 @SuppressLint("StaticFieldLeak")
-object FeatureLoader : YukiBaseHooker() {
+object FeatureLoader : BaseHooker() {
 
     const val PACKAGE_WPP = "com.whatsapp"
     const val PACKAGE_BUSINESS = "com.whatsapp.w4b"
@@ -60,7 +59,7 @@ object FeatureLoader : YukiBaseHooker() {
     override fun onHook() {}
 
     /**
-     * Called from [com.wmods.wppenhacer.WppXposed] right before the host Application's onCreate.
+     * Called from [com.wmods.wppenhacer.zygisk.ZygiskEntry] right before the host Application's onCreate.
      */
     @JvmStatic
     fun start(loader: ClassLoader, application: Application, sourceDir: String) {
@@ -69,7 +68,7 @@ object FeatureLoader : YukiBaseHooker() {
         try {
             load(loader, application, sourceDir, versionName.orEmpty())
         } catch (e: Throwable) {
-            YukiLog.log(e)
+            WaeLog.log(e)
             errors.add(LoadError.from("MainFeatures[Critical]", versionName, e))
         } finally {
             PluginLoadingNotifier.finish()
@@ -90,15 +89,15 @@ object FeatureLoader : YukiBaseHooker() {
         initializeModuleContext(application)
 
         val pref = createPreferences(application)
-        Feature.DEBUG = pref.getBoolean("enablelogs", true)
+        Feature.DEBUG = pref.getBoolean("enablelogs", false)
         Utils.xprefs = pref
 
         if (pref.getBoolean("bootloader_spoofer_custom", false)) {
             HookBL.hook(this, loader, pref)
-            YukiLog.log("Custom KeyBox is Injected")
+            WaeLog.log("Custom KeyBox is Injected")
         }
 
-        YukiLog.log(versionName)
+        WaeLog.log(versionName)
         currentVersion = versionName
         CrashHandler.install(application, versionName)
         supportedVersions = application.resources.getStringArray(supportedVersionsRes(application)).toList()
@@ -116,12 +115,11 @@ object FeatureLoader : YukiBaseHooker() {
         loadFeatures(loader, pref, versionName)
         ModuleReceivers.sendEnabledBroadcast(application)
 
-        YukiLog.log("Loaded Hooks in ${System.currentTimeMillis() - startTime}ms")
+        WaeLog.log("Loaded Hooks in ${System.currentTimeMillis() - startTime}ms")
     }
 
     private fun createPreferences(application: Application): SharedPreferences =
-        RemotePrefs(application, preferences("${BuildConfig.APPLICATION_ID}_preferences"))
-            .also { RemotePrefs.instance = it }
+        RemotePrefs(application).also { RemotePrefs.instance = it }
 
     private fun supportedVersionsRes(application: Application) =
         if (application.packageName == PACKAGE_WPP) {
@@ -237,40 +235,43 @@ object FeatureLoader : YukiBaseHooker() {
 
     @Throws(Exception::class)
     private fun loadFeatures(loader: ClassLoader, pref: SharedPreferences, versionWpp: String) {
-        YukiLog.log("Loading Plugins")
-        val executor = Executors.newSingleThreadExecutor { runnable ->
+        WaeLog.log("Loading Plugins")
+        val parallelism = Runtime.getRuntime().availableProcessors().coerceIn(2, 4)
+        val executor = Executors.newFixedThreadPool(parallelism) { runnable ->
             Thread(runnable, "WAE-HookInstaller").apply { isDaemon = true }
         }
-        val timings = Collections.synchronizedList(ArrayList<String>())
+        val debugLogs = Feature.DEBUG
+        val timings = if (debugLogs) Collections.synchronizedList(ArrayList<String>()) else null
         PluginLoadingNotifier.setTotal(FeatureRegistry.features.size)
 
         for (clazz in FeatureRegistry.features) {
-            CompletableFuture.runAsync({
-                val startTime = System.currentTimeMillis()
+            executor.execute {
+                val startTime = if (debugLogs) System.currentTimeMillis() else 0L
                 var pluginName = clazz.simpleName
                 try {
                     val plugin = clazz
                         .getConstructor(ClassLoader::class.java, SharedPreferences::class.java)
                         .newInstance(loader, pref)
                     pluginName = plugin.getPluginName()
-                    loadHooker(plugin)
                     plugin.doHook()
                 } catch (e: Throwable) {
-                    YukiLog.log(e)
+                    WaeLog.log(e)
                     errors.add(LoadError.from(clazz.simpleName, versionWpp, e))
                 } finally {
                     PluginLoadingNotifier.onPluginLoaded(pluginName)
                 }
-                val duration = System.currentTimeMillis() - startTime
-                timings.add("* Loaded Plugin ${clazz.simpleName} in ${duration}ms")
-            }, executor)
+                if (debugLogs) {
+                    val duration = System.currentTimeMillis() - startTime
+                    timings?.add("* Loaded Plugin ${clazz.simpleName} in ${duration}ms")
+                }
+            }
         }
 
         executor.shutdown()
         executor.awaitTermination(PLUGIN_LOAD_TIMEOUT_SECONDS, TimeUnit.SECONDS)
 
-        if (Feature.DEBUG) {
-            YukiLog.log(synchronized(timings) { timings.joinToString("\n") })
+        if (debugLogs) {
+            WaeLog.log(timings?.let { synchronized(it) { it.joinToString("\n") } }.orEmpty())
         }
     }
 

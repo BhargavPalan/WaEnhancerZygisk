@@ -125,8 +125,8 @@
     <string name="version_s">Version %s</string>
     <string name="module_disabled">Modul deaktiviert</string>
     <string name="whatsapp_in_background">WhatsApp ist aktiv</string>
-    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_lsposed">Whatsapp läuft nicht oder wurde nicht in Lsposed aktiviert</string>
-    <string name="business_is_not_running_or_has_not_been_activated_in_lsposed">Whatsapp Business läuft nicht oder wurde in Lsposed nicht aktiviert</string>
+    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_zygisk">Whatsapp läuft nicht oder wurde nicht in Zygisk aktiviert</string>
+    <string name="business_is_not_running_or_has_not_been_activated_in_zygisk">Whatsapp Business läuft nicht oder wurde in Zygisk nicht aktiviert</string>
     <string name="restart_wpp">Es ist notwendig, WhatsApp neu zu starten, damit die Änderungen in Wa Enhancer wirksam werden. Möchten Sie neu starten?</string>
     <string name="version_s_not_listed">Version %s nicht in unterstützten Versionen aufgelistet!\nBitte verwenden Sie die unterstützte WhatsApp Version!</string>
     <string name="media">Medien</string>
@@ -306,9 +306,9 @@
     <string name="select_status_type">Status Typ auswählen</string>
     <string name="open_camera">Kamera öffnen</string>
     <string name="edit_text">Text bearbeiten</string>
-    <string name="about_info">Wa Enhancer ist ein Xposed-Modul, welches Ihre WhatsApp-Erfahrung verbessert, indem es erweiterte Privatsphäre-Funktionen, allgemeine Optimierungen, Medienverbesserungen und eine Anpassung des Startbildschirm bietet.</string>
+    <string name="about_info">Wa Enhancer ist ein Zygisk-Modul, welches Ihre WhatsApp-Erfahrung verbessert, indem es erweiterte Privatsphäre-Funktionen, allgemeine Optimierungen, Medienverbesserungen und eine Anpassung des Startbildschirm bietet.</string>
     <string name="installation">Installation</string>
-    <string name="installation_desc">1. Stellen Sie sicher, dass Ihr Gerät gerootet ist.\n2. Installieren Sie das Xposed-Framework auf Ihrem Gerät.\n3. Laden Sie den Wa Enhancer aus dem Bereich Aktionen herunter.\n4. Installieren Sie die Wa Enhancer APK.\n5. Aktivieren Sie das Wa Enhancer Modul in der Xposed Installer App.</string>
+    <string name="installation_desc">1. Stellen Sie sicher, dass Ihr Gerät gerootet ist.\n2. Installieren Sie einen Zygisk-kompatiblen Manager (Magisk, ZygiskNext, ReZygisk, KernelSU).\n3. Laden Sie den Wa Enhancer aus dem Bereich Aktionen herunter.\n4. Installieren Sie die Wa Enhancer APK.\n5. Aktivieren Sie das Wa Enhancer Modul in Ihrem Zygisk Manager und starten Sie neu.</string>
     <string name="go_to_telegram">Telegramm</string>
     <string name="go_to_github">GitHub</string>
     <string name="contributors">Mitwirkende</string>
@@ -384,7 +384,7 @@
     <string name="show_menu_buttons_as_icons">Menü-Buttons als Symbole anzeigen</string>
     <string name="show_menu_buttons_as_icons_sum">Zeigt auf dem Startbildschirm Symbole zum Zugriff auf Menüs an</string>
     <string name="starting_cache">Starte Hook-Cache-Erstellung in WhatsApp. Dies kann eine Weile dauern.</string>
-    <string name="bridge_error">Bridge fehlgeschlagen: Aktivieren Sie das System-Framework in LSPosed und starten Sie das Gerät neu</string>
+    <string name="bridge_error">Bridge fehlgeschlagen: Aktivieren Sie das System-Framework in Zygisk und starten Sie das Gerät neu</string>
     <string name="disable_battery_optimization">Batterieoptimierung deaktivieren</string>
     <string name="bootloader_spoofer_sum">Aktivieren, wenn sie gebannt worden und die inoffizielle WhatsApp-Nachricht über inoffizielle Version erhalten haben</string>
     <string name="not_available">Nicht verfügbar</string>
@@ -448,7 +448,7 @@
     <string name="disable_status_in_the_profile_photo_sum">Deaktiviert den Kreis, der im Profilfoto jedes Kontakts erscheint, wenn ein neuer Status vorhanden ist</string>
     <string name="download_not_available">Download nicht verfügbar oder Medien wurden nicht vollständig heruntergeladen</string>
     <string name="disable_whatsapp_expiration">WhatsApp Ablaufdatum deaktivieren</string>
-    <string name="disable_whatsapp_expiration_sum">Deaktiviert die abgelaufene Version von WhatsApp. (Hinweis: Manuell deaktivieren, um WhatsApp im Play Store zu aktualisieren oder den Play Store auf LSposed)</string>
+    <string name="disable_whatsapp_expiration_sum">Deaktiviert die abgelaufene Version von WhatsApp. (Hinweis: Manuell deaktivieren, um WhatsApp im Play Store zu aktualisieren oder den Play Store auf Zygisk)</string>
     <string name="disable_ads">Disable Ads</string>
     <string name="disable_ads_sum">Blocks ads from appearing in WhatsApp</string>
     <string name="lockedchats_enhancer">Verbesserte gesperrte Chats</string>
@@ -580,7 +580,7 @@
     <string name="hide_launcher_icon">WAE-Symbol ausblenden</string>
     <string name="hide_launcher_icon_sum">WAE-App-Symbol aus dem Launcher ausblenden</string>
     <string name="hide_launcher_icon_dialog_title">Symbol ausblenden</string>
-    <string name="hide_launcher_icon_dialog_msg">Wenn Sie das App-Symbol ausblenden, können Sie es nur über das WhatsApp-Einstellungsmenü oder den LSPosed/Vector-Manager öffnen.\n\nDie WhatsApp-Menüverknüpfung wurde automatisch aktiviert.</string>
+    <string name="hide_launcher_icon_dialog_msg">Wenn Sie das App-Symbol ausblenden, können Sie es nur über das WhatsApp-Einstellungsmenü oder den Zygisk/Vector-Manager öffnen.\n\nDie WhatsApp-Menüverknüpfung wurde automatisch aktiviert.</string>
     <string name="toastdeleted_sources">Hinweis anzeigen für</string>
     <string name="toastdeleted_sources_sum">Wähle, für welche Chats der Hinweis zu gelöschten Nachrichten angezeigt wird</string>
     <string name="private_chats">Einzelchats</string>
@@ -594,3 +594,4 @@
     <string name="download_cover_photo_question">Titelbild herunterladen?</string>
     <string name="cover_photo_original_unavailable">Original nicht verfügbar, das angezeigte Bild wird gespeichert</string>
 </resources>
+

@@ -9,11 +9,8 @@ import android.os.Bundle
 import android.os.Process
 import androidx.core.net.toUri
 import com.highcapable.kavaref.KavaRef.Companion.resolve
-import com.highcapable.yukihookapi.extension.kavaref.hook
-import com.highcapable.yukihookapi.extension.kavaref.hookAll
-import com.highcapable.yukihookapi.extension.kavaref.toClass
-import com.highcapable.yukihookapi.hook.entity.YukiBaseHooker
-import com.highcapable.yukihookapi.hook.log.YLog
+import com.wmods.wppenhacer.hook.BaseHooker
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import com.wmods.wppenhacer.BuildConfig
 import com.wmods.wppenhacer.provider.PrefsProvider
 import com.wmods.wppenhacer.xposed.core.FeatureLoader
@@ -25,7 +22,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 
-object ScopeHook : YukiBaseHooker() {
+object ScopeHook : BaseHooker() {
 
     private const val SETTINGS_PROVIDER_CLASS = "com.android.providers.settings.SettingsProvider"
 
@@ -41,7 +38,7 @@ object ScopeHook : YukiBaseHooker() {
 
     override fun onHook() {
         when (packageName) {
-            // libxposed reports system_server as "system"
+            // Zygisk reports system_server as "system"
             "android", "system" -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 hookService()
                 hookScope()
@@ -64,7 +61,7 @@ object ScopeHook : YukiBaseHooker() {
                         hookSettingsProvider(providerClass)
                     }
                 }
-        }.onFailure { YLog.error(e = it) }
+        }.onFailure { WaeLog.error(e = it) }
     }
 
     private fun hookSettingsProvider(providerClass: Class<*>) {
@@ -86,7 +83,7 @@ object ScopeHook : YukiBaseHooker() {
                             }
 
                             val ctx = instance<ContentProvider>().context ?: return@before
-                            YLog.debug(msg = "Wa Enhancer: Trying to allow blocking")
+                            WaeLog.debug(msg = "Wa Enhancer: Trying to allow blocking")
                             runCatching {
                                 Binder::class.java.getMethod("allowBlockingForCurrentThread")
                                     .invoke(null)
@@ -100,16 +97,16 @@ object ScopeHook : YukiBaseHooker() {
                                 Binder::class.java.getMethod("defaultBlockingForCurrentThread")
                                     .invoke(null)
                             }
-                            YLog.debug(msg = "Wa Enhancer: Bypass Scope using Provider Settings")
+                            WaeLog.debug(msg = "Wa Enhancer: Bypass Scope using Provider Settings")
                         } catch (ex: Throwable) {
-                            YLog.error(e = ex)
+                            WaeLog.error(e = ex)
                         }
                     }
                 }
-            YLog.debug(msg = "Hooked SettingsProvider call in Android System")
+            WaeLog.debug(msg = "Hooked SettingsProvider call in Android System")
         }.onFailure {
             settingsHooked.set(false)
-            YLog.error(e = it)
+            WaeLog.error(e = it)
         }
     }
 
@@ -125,7 +122,7 @@ object ScopeHook : YukiBaseHooker() {
                         }
                     }
                 }
-        }.onFailure { YLog.error(e = it) }
+        }.onFailure { WaeLog.error(e = it) }
     }
 
     private fun hookScope() {
@@ -149,18 +146,18 @@ object ScopeHook : YukiBaseHooker() {
                         } catch (e: Throwable) {
                             if (!scopeErrorLogged) {
                                 scopeErrorLogged = true
-                                YLog.error(msg = "Error while hooking Android System", e = e)
+                                WaeLog.error(msg = "Error while hooking Android System", e = e)
                             }
                         }
                     }
                 }
                 hooked += methods.size
-            }.onFailure { YLog.debug(msg = "Scope hook not applied on $className: ${it.message}") }
+            }.onFailure { WaeLog.debug(msg = "Scope hook not applied on $className: ${it.message}") }
         }
         if (hooked > 0) {
-            YLog.debug(msg = "Hooked visibility Scope in Android System ($hooked methods)")
+            WaeLog.debug(msg = "Hooked visibility Scope in Android System ($hooked methods)")
         } else {
-            YLog.error(msg = "Unable to hook visibility Scope in Android System")
+            WaeLog.error(msg = "Unable to hook visibility Scope in Android System")
         }
     }
 

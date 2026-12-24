@@ -1,7 +1,7 @@
 package com.wmods.wppenhacer.xposed.features.media
 
 import android.webkit.MimeTypeMap
-import com.highcapable.yukihookapi.hook.log.YLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import com.wmods.wppenhacer.xposed.core.components.StatusItemWpp
 import com.wmods.wppenhacer.xposed.utils.HKDF
 import com.wmods.wppenhacer.xposed.utils.Utils
@@ -158,7 +158,7 @@ object StatusMediaDownloader {
             fetchUrl(url, target, transfer, listener)
         } catch (e: IOException) {
             transfer.throwIfCancelled()
-            YLog.error("Status media download failed", e)
+            WaeLog.error("Status media download failed", e)
             false
         }
     }

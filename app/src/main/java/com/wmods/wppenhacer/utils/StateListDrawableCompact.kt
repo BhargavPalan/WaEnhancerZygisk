@@ -4,7 +4,7 @@ import android.graphics.drawable.Drawable
 import android.graphics.drawable.StateListDrawable
 import android.os.Build
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 
 object StateListDrawableCompact {
     private val drawableClass = StateListDrawable::class.java
@@ -21,7 +21,7 @@ object StateListDrawableCompact {
             val result = method?.invoke(stateListDrawable)
             result as? Int ?: 0
         } catch (exception: Exception) {
-            YukiLog.log(exception)
+            WaeLog.log(exception)
             0
         }
     }
@@ -39,7 +39,7 @@ object StateListDrawableCompact {
             )
             method?.invoke(stateListDrawable, index) as? Drawable
         } catch (exception: Exception) {
-            YukiLog.log(exception)
+            WaeLog.log(exception)
             null
         }
     }

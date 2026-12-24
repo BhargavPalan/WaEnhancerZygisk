@@ -2,7 +2,7 @@
 <resources>
     <string name="force_restore_backup">Paksa Pulihkan Cadangan</string>
     <string name="force_restore_backup_summary">Luncurkan layar pemulihan cadangan secara manual. Gunakan ini jika Anda melewatkan pemulihan selama pencadangan</string>
-    <string name="app_desc">Modul LSPosed untuk menyesuaikan WhatsApp Anda</string>
+    <string name="app_desc">Modul Zygisk untuk menyesuaikan WhatsApp Anda</string>
     <string name="antirevoke">Anti Hapus Pesan</string>
     <string name="antirevoke_sum">Pesan tidak akan dihapus untuk Anda</string>
     <string name="ghostmode">Sembunyikan mengetik...</string>
@@ -128,8 +128,8 @@
     <string name="version_s">Versi %s</string>
     <string name="module_disabled">Module dinonaktifkan</string>
     <string name="whatsapp_in_background">WhatsApp berjalan dilatar belakang</string>
-    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_lsposed">WhatsApp tidak berjalan atau belum diaktifkan di LSPosed</string>
-    <string name="business_is_not_running_or_has_not_been_activated_in_lsposed">WhatsApp Bisnis tidak berjalan atau belum diaktifkan di LSPosed</string>
+    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_zygisk">WhatsApp tidak berjalan atau belum diaktifkan di Zygisk</string>
+    <string name="business_is_not_running_or_has_not_been_activated_in_zygisk">WhatsApp Bisnis tidak berjalan atau belum diaktifkan di Zygisk</string>
     <string name="restart_wpp">WhatsApp harus dimulai ulang agar perubahan di Wa Enhancer dapat diterapkan.
 
 Apakah Anda ingin mulai ulang WhatsApp?</string>
@@ -314,9 +314,9 @@ Harap gunakan versi WhatsApp yang didukung!</string>
     <string name="select_status_type">Pilih jenis status</string>
     <string name="open_camera">Buka Kamera</string>
     <string name="edit_text">Edit Teks</string>
-    <string name="about_info">Wa Enhancer adalah modul Xposed yang meningkatkan pengalaman WhatsApp Anda dengan menawarkan fitur privasi tingkat lanjut, penyesuaian layar beranda, penyesuaian umum, dan peningkatan media.</string>
+    <string name="about_info">Wa Enhancer adalah modul Zygisk yang meningkatkan pengalaman WhatsApp Anda dengan menawarkan fitur privasi tingkat lanjut, penyesuaian layar beranda, penyesuaian umum, dan peningkatan media.</string>
     <string name="installation">Panduan Instal</string>
-    <string name="installation_desc">1. Pastikan perangkat Anda telah di-root.\n2. Instal Xposed Framework di perangkat Anda.\n3. Unduh Wa Enhancer dari bagian Tindakan.\n4. Instal APK Wa Enhancer.\n5. Aktifkan modul Wa Enhancer di aplikasi Xpose Installer.</string>
+    <string name="installation_desc">1. Pastikan perangkat Anda telah di-root.\n2. Instal Zygisk-compatible manager di perangkat Anda.\n3. Unduh Wa Enhancer dari bagian Tindakan.\n4. Instal APK Wa Enhancer.\n5. Aktifkan modul Wa Enhancer di aplikasi Xpose Installer.</string>
     <string name="go_to_telegram">Buka Telegram</string>
     <string name="go_to_github">Buka GitHub</string>
     <string name="contributors">Kontribusi</string>
@@ -392,7 +392,7 @@ Harap gunakan versi WhatsApp yang didukung!</string>
     <string name="show_menu_buttons_as_icons">Tombol Menu Ikon</string>
     <string name="show_menu_buttons_as_icons_sum">Tampilkan tombol menu di layar beranda sebagai ikon untuk memudahkan akses ke tombol tersebut</string>
     <string name="starting_cache">Muat ulang cache di WhatsApp. Ini mungkin memerlukan waktu cukup lama.</string>
-    <string name="bridge_error">Bridge Gagal: Aktifkan Kerangka Sistem di LSPosed dan reboot perangkat</string>
+    <string name="bridge_error">Bridge Gagal: Aktifkan Kerangka Sistem di Zygisk dan reboot perangkat</string>
     <string name="disable_battery_optimization">Nonaktifkan Pengoptimalan Baterai</string>
     <string name="bootloader_spoofer_sum">Gunakan ini jika Anda telah diblokir dan menerima pesan WhatsApp tidak resmi</string>
     <string name="not_available">tidak tersedia</string>
@@ -457,7 +457,7 @@ Harap gunakan versi WhatsApp yang didukung!</string>
     <string name="download_not_available">Unduhan tidak tersedia atau media belum sepenuhnya diunduh</string>
     <string name="disable_whatsapp_expiration">Nonaktifkan Kadaluarsa WhatsApp</string>
     <string name="disable_whatsapp_expiration_sum">Nonaktifkan kadaluarsa versi WhatsApp
-(CATATAN: Nonaktifkan pembaruan otomatis untuk WhatsApp di Play Store atau tandai Play Store di LSposed)</string>
+(CATATAN: Nonaktifkan pembaruan otomatis untuk WhatsApp di Play Store atau tandai Play Store di Zygisk)</string>
     <string name="disable_ads">Nonaktifkan Iklan</string>
     <string name="disable_ads_sum">Blokir iklan agar tidak muncul di WhatsApp</string>
     <string name="lockedchats_enhancer">Obrolan Terkunci yang Ditingkatkan</string>
@@ -589,7 +589,7 @@ Harap gunakan versi WhatsApp yang didukung!</string>
     <string name="hide_launcher_icon">Sembunyikan Ikon WAE</string>
     <string name="hide_launcher_icon_sum">Sembunyikan ikon aplikasi WAE dari peluncur</string>
     <string name="hide_launcher_icon_dialog_title">Sembunyikan Ikon</string>
-    <string name="hide_launcher_icon_dialog_msg">Jika Anda menyembunyikan ikon aplikasi, Anda hanya dapat membukanya dari menu pengaturan WhatsApp atau dari pengelola LSPosed/Vector.\n\nPintasan menu WhatsApp telah diaktifkan secara otomatis.</string>
+    <string name="hide_launcher_icon_dialog_msg">Jika Anda menyembunyikan ikon aplikasi, Anda hanya dapat membukanya dari menu pengaturan WhatsApp atau dari pengelola Zygisk/Vector.\n\nPintasan menu WhatsApp telah diaktifkan secara otomatis.</string>
     <string name="toastdeleted_sources">Tampilkan toast untuk</string>
     <string name="toastdeleted_sources_sum">Pilih obrolan yang menampilkan toast pesan dihapus</string>
     <string name="private_chats">Obrolan pribadi</string>
@@ -603,3 +603,4 @@ Harap gunakan versi WhatsApp yang didukung!</string>
     <string name="download_cover_photo_question">Unduh foto sampul?</string>
     <string name="cover_photo_original_unavailable">Asli tidak tersedia, menyimpan gambar yang ditampilkan</string>
 </resources>
+

@@ -14,7 +14,7 @@ import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator
 import com.wmods.wppenhacer.xposed.features.listeners.ConversationItemListener
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import java.lang.reflect.Field
 import java.lang.reflect.Method
 import java.util.concurrent.ConcurrentHashMap
@@ -153,7 +153,7 @@ class GroupAdmin(classLoader: ClassLoader, preferences: SharedPreferences) :
                     iconAdmin.visibility =
                         if (result != null && result as Boolean) View.VISIBLE else View.GONE
                 } catch (t: Throwable) {
-                    YukiLog.log(t)
+                    WaeLog.log(t)
                 }
             }
         })

@@ -6,11 +6,10 @@ import android.database.sqlite.SQLiteDatabase
 import android.text.TextUtils
 import android.util.Base64
 import com.highcapable.kavaref.KavaRef.Companion.resolve
-import com.highcapable.yukihookapi.extension.kavaref.hook
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.db.DelMessageStore
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import org.json.JSONObject
 
 /**
@@ -106,7 +105,7 @@ class DeletedMessageCapture(classLoader: ClassLoader, preferences: SharedPrefere
             try {
                 captureDeleteCandidates(database, whereClause, whereArgs)
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
             }
         }
 
@@ -198,7 +197,7 @@ class DeletedMessageCapture(classLoader: ClassLoader, preferences: SharedPrefere
                                     deletedAt
                                 )
                         } catch (throwable: Throwable) {
-                            YukiLog.log(throwable)
+                            WaeLog.log(throwable)
                         }
                     }
                 } while (cursor.moveToNext())
@@ -241,7 +240,7 @@ class DeletedMessageCapture(classLoader: ClassLoader, preferences: SharedPrefere
                     return values
                 }
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
                 return null
             }
         }
@@ -272,7 +271,7 @@ class DeletedMessageCapture(classLoader: ClassLoader, preferences: SharedPrefere
                 }
                 return json.toString()
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
                 return ""
             }
         }

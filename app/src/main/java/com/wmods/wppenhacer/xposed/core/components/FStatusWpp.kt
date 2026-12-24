@@ -1,12 +1,11 @@
 package com.wmods.wppenhacer.xposed.core.components
 
 import com.highcapable.kavaref.KavaRef.Companion.resolve
-import com.highcapable.yukihookapi.extension.kavaref.hookAll
-import com.highcapable.yukihookapi.hook.param.PackageParam
+import com.wmods.wppenhacer.hook.PackageParam
 import com.wmods.wppenhacer.xposed.core.WppCore
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import java.io.File
 import java.lang.reflect.Field
 import java.lang.reflect.Method
@@ -52,7 +51,7 @@ class FStatusWpp(val fstatus: Any?) {
                     ?: return null
                 return FStatusWpp(fStatus)
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
             }
             return null
         }
@@ -80,7 +79,7 @@ class FStatusWpp(val fstatus: Any?) {
         try {
             FMessageWpp(WppCore.getFMessageFromFStatus(fstatus))
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
             null
         }
     }
@@ -114,7 +113,7 @@ class FStatusWpp(val fstatus: Any?) {
     fun getMediaData(): Any? {
         if (!isMediaFile) return null
         val (mediaData, _) = mediaFileAccessor ?: run {
-            YukiLog.log("Media file accessor not found for FStatus class: ${classFMediaStatus.name}")
+            WaeLog.log("Media file accessor not found for FStatus class: ${classFMediaStatus.name}")
             return null
         }
         return runCatching { mediaData(fstatus!!) }.getOrNull()
@@ -185,7 +184,7 @@ class FStatusWpp(val fstatus: Any?) {
                     FMessageWpp.Key(it.get(thisObject))
                 }
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
                 FMessageWpp.Key(null)
             }
         }

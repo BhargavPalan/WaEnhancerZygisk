@@ -5,7 +5,7 @@ import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.text.TextUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import java.io.File
 import java.util.stream.Collectors
 
@@ -54,7 +54,7 @@ class MessageStore private constructor() {
                     }
                 }
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
         }
         return message
     }
@@ -71,7 +71,7 @@ class MessageStore private constructor() {
                 }
             }
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
         }
         return ""
     }
@@ -88,7 +88,7 @@ class MessageStore private constructor() {
                 }
             }
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
         }
         return -1
     }
@@ -106,7 +106,7 @@ class MessageStore private constructor() {
                     }
                 }
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
         }
         return null
     }
@@ -123,7 +123,7 @@ class MessageStore private constructor() {
                 }
             }
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
         }
         return ""
     }
@@ -140,7 +140,7 @@ class MessageStore private constructor() {
                 }
             }
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
         }
         return message
     }
@@ -165,7 +165,7 @@ class MessageStore private constructor() {
                 }
             }
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
         }
 
         return list
@@ -199,7 +199,7 @@ class MessageStore private constructor() {
                 ) {
                     retries++
                     if (retries >= maxRetries) {
-                        YukiLog.log(e)
+                        WaeLog.log(e)
                     } else {
                         try {
                             Thread.sleep(retryDelayMs * retries)
@@ -207,7 +207,7 @@ class MessageStore private constructor() {
                         }
                     }
                 } else {
-                    YukiLog.log(e)
+                    WaeLog.log(e)
                     return
                 }
             } finally {
@@ -220,7 +220,7 @@ class MessageStore private constructor() {
     }
 
     fun storeMessageRead(messageId: String) {
-        YukiLog.log("storeMessageRead: $messageId")
+        WaeLog.log("storeMessageRead: $messageId")
         executeWritableSQL("UPDATE message SET status = 1 WHERE key_id = \"$messageId\"")
     }
 
@@ -238,7 +238,7 @@ class MessageStore private constructor() {
                 result = cursor.getInt(cursor.getColumnIndexOrThrow("status")) == 1
             }
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
         } finally {
             cursor?.close()
         }
@@ -260,7 +260,7 @@ class MessageStore private constructor() {
             SQLiteDatabase.openDatabase(dbFile.absolutePath, null, SQLiteDatabase.OPEN_READWRITE)
                 .also { writableDatabase = it }
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
             null
         }
     }
@@ -306,7 +306,7 @@ class MessageStore private constructor() {
                 }
             }
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
         }
         return result
     }
@@ -332,7 +332,7 @@ class MessageStore private constructor() {
                     SQLiteDatabase.OPEN_READWRITE
                 )
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
                 null
             }
         } else {
@@ -359,7 +359,7 @@ class MessageStore private constructor() {
                         }
                     }
                 } catch (e: Exception) {
-                    YukiLog.log(e)
+                    WaeLog.log(e)
                 }
 
                 if (statusRowId != null) {
@@ -382,7 +382,7 @@ class MessageStore private constructor() {
                             }
                         }
                     } catch (e: Exception) {
-                        YukiLog.log(e)
+                        WaeLog.log(e)
                     }
 
                     if (mediaFilePath.isNullOrEmpty()) {
@@ -400,7 +400,7 @@ class MessageStore private constructor() {
                                 }
                             }
                         } catch (e: Exception) {
-                            YukiLog.log(e)
+                            WaeLog.log(e)
                         }
                     }
 
@@ -412,7 +412,7 @@ class MessageStore private constructor() {
                             arrayOf(statusRowId.toString())
                         ) > 0
                     } catch (e: Exception) {
-                        YukiLog.log(e)
+                        WaeLog.log(e)
                     }
 
                     if (deleted) {
@@ -424,7 +424,7 @@ class MessageStore private constructor() {
                 try {
                     statusDbInstance.close()
                 } catch (e: Exception) {
-                    YukiLog.log(e)
+                    WaeLog.log(e)
                 }
             }
         }
@@ -438,7 +438,7 @@ class MessageStore private constructor() {
                     SQLiteDatabase.OPEN_READWRITE
                 )
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
                 null
             }
         } else {
@@ -467,7 +467,7 @@ class MessageStore private constructor() {
                     }
                 }
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
             }
 
             if (messageRowId == null || senderJidRowId == null || chatRowId == null) {
@@ -484,13 +484,13 @@ class MessageStore private constructor() {
                     }
                 }
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
             }
 
             try {
                 deleted = writeDb.delete("message", "_id=?", arrayOf(messageRowId.toString())) > 0
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
                 deleted = false
             }
 
@@ -501,7 +501,7 @@ class MessageStore private constructor() {
             try {
                 writeDb.close()
             } catch (e: Exception) {
-                YukiLog.log(e)
+                WaeLog.log(e)
             }
         }
 
@@ -547,7 +547,7 @@ class MessageStore private constructor() {
                 }
             }
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
         }
 
         if (totalCount == 0) {
@@ -649,7 +649,7 @@ class MessageStore private constructor() {
                 }
             }
         } catch (e: Exception) {
-            YukiLog.log(e)
+            WaeLog.log(e)
         }
         return receipts
     }

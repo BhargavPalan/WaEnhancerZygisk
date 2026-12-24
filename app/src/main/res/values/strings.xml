@@ -129,8 +129,8 @@
     <string name="version_s">Version %s</string>
     <string name="module_disabled">Module disabled</string>
     <string name="whatsapp_in_background">WhatsApp in background</string>
-    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_lsposed">Whatsapp is not running or has not been activated in Lsposed</string>
-    <string name="business_is_not_running_or_has_not_been_activated_in_lsposed">Business is not running or has not been activated in Lsposed</string>
+    <string name="whatsapp_is_not_running_or_has_not_been_activated_in_zygisk">WhatsApp is not running or has not been activated in Zygisk</string>
+    <string name="business_is_not_running_or_has_not_been_activated_in_zygisk">Business is not running or has not been activated in Zygisk</string>
     <string name="restart_wpp">It is necessary to restart WhatsApp for the changes in Wa Enhancer to take effect.\n\nDo you want to restart?</string>
     <string name="version_s_not_listed">Version %s not listed in supported versions!\nPlease use supported WhatsApp version!</string>
     <string name="media">Media</string>
@@ -335,9 +335,9 @@
     <string name="open_camera">Open Camera</string>
     <string name="edit_text">Edit Text</string>
     <string name="developer" translatable="false">Developer: Dev4Mod</string>
-    <string name="about_info">Wa Enhancer is an Xposed module that enhances your WhatsApp experience by offering advanced privacy features, home screen customization, general tweaks, and media improvements.</string>
+    <string name="about_info">Wa Enhancer is a Zygisk module that enhances your WhatsApp experience by offering advanced privacy features, home screen customization, general tweaks, and media improvements.</string>
     <string name="installation">Installation</string>
-    <string name="installation_desc">1. Ensure that your device is rooted.\n2. Install the Xposed Framework on your device.\n3. Download the Wa Enhancer from the Actions section.\n4. Install the Wa Enhancer APK.\n5. Enable the Wa Enhancer module in the Xposed Installer app.</string>
+    <string name="installation_desc">1. Ensure that your device is rooted.\n2. Install a Zygisk-compatible manager (Magisk, ZygiskNext, ReZygisk, or KernelSU).\n3. Download the WaEnhancer Zygisk ZIP for WhatsApp, Business, or Both from the Actions section or a release.\n4. Flash the ZIP in your Zygisk module manager; the installer automatically installs the matching WaEnhancer APK.\n5. Reboot and enable the module in your Zygisk manager.</string>
     <string name="go_to_telegram">Go to Telegram</string>
     <string name="go_to_github">Go to GitHub</string>
     <string name="contributors">Contributors</string>
@@ -413,7 +413,7 @@
     <string name="show_menu_buttons_as_icons">Show menu buttons as icons</string>
     <string name="show_menu_buttons_as_icons_sum">Shows menu buttons on the home screen as icons for easy access to them</string>
     <string name="starting_cache">Starting hook cache in WhatsApp. This may take a while.</string>
-    <string name="bridge_error">Bridge Failed: Enable System Framework in Lsposed and reboot device</string>
+    <string name="bridge_error">Bridge Failed: Enable System Framework in Zygisk and reboot device</string>
     <string name="disable_battery_optimization">Disable Battery Optimization</string>
     <string name="bootloader_spoofer_sum">Use this if you have been banned and are receiving the unofficial Whatsapp message</string>
     <string name="not_available">not available</string>
@@ -481,7 +481,7 @@
     <string name="show_contact_added_status_sum">This option verifies whether the contact added you or has a public profile photo.</string>
     <string name="contact_added">The contact added you or has a public profile photo.</string>
     <string name="disable_whatsapp_expiration">Disable WhatsApp Expiration</string>
-    <string name="disable_whatsapp_expiration_sum">Deactivates the expired version of WhatsApp, (Note: Manual Disable to update WhatsApp on the Play Store or mark the Play Store on LSposed)</string>
+    <string name="disable_whatsapp_expiration_sum">Deactivates the expired version of WhatsApp, (Note: Manual Disable to update WhatsApp on the Play Store or mark the Play Store on Zygisk)</string>
     <string name="disable_ads">Disable Ads</string>
     <string name="disable_ads_sum">Blocks ads from appearing in WhatsApp</string>
     <string name="lockedchats_enhancer">Enhanced Locked Chats</string>
@@ -551,17 +551,11 @@
     <string name="diag_close">Close</string>
 
     <!-- Sepolicy -->
-    <string name="diag_sepolicy_checking">Checking sepolicy log...</string>
-    <string name="diag_sepolicy_not_found">LSPosed verbose log not found or empty.</string>
-    <string name="diag_sepolicy_no_issues">No sepolicy issues found in the log.</string>
-    <string name="diag_sepolicy_found">Sepolicy issue found:</string>
-    <string name="diag_sepolicy_broken">Broken sepolicy detected. The root solution and the kernel patch must be the same version. If the error persists, switch to another root provider compatible with your device.</string>
 
     <!-- Hide My App List -->
     <string name="diag_hma_checking">Checking Hide My App List status...</string>
     <string name="diag_hma_not_active">Hide My App List is not active.</string>
     <string name="diag_hma_zygisk_active">Hide My App List (Zygisk) is active.</string>
-    <string name="diag_hma_lsposed_active">Hide My App List (LSPosed) is active.</string>
     <string name="diag_hma_not_found">Hide My App List configuration not found.</string>
     <string name="diag_hma_invalid">Hide My App List configuration is invalid.</string>
     <string name="diag_hma_no_blocks">No Hide My App List blocks detected for WhatsApp.</string>
@@ -579,7 +573,7 @@
     <string name="diag_hma_fix_nothing">Nothing to fix in the Hide My App List configuration.</string>
     <string name="diag_denylist_checking">Checking Magisk DenyList...</string>
     <string name="diag_denylist_no_blocks">No Magisk DenyList blocks detected for WhatsApp.</string>
-    <string name="diag_denylist_blocked">Magisk DenyList is unloading the Zygisk modules (LSPosed) from:</string>
+    <string name="diag_denylist_blocked">Magisk DenyList is unloading Zygisk modules from:</string>
     <string name="diag_denylist_disable">Remove WhatsApp/Business from the Magisk DenyList so WaEnhancer can be loaded.</string>
     <string name="diag_denylist_fix">Fix Magisk DenyList</string>
     <string name="diag_denylist_fix_confirm_title">Fix Magisk DenyList?</string>
@@ -658,7 +652,7 @@
     <string name="hide_launcher_icon">Hide WAE Icon</string>
     <string name="hide_launcher_icon_sum">Hide WAE app icon from the launcher</string>
     <string name="hide_launcher_icon_dialog_title">Hide Launcher Icon</string>
-    <string name="hide_launcher_icon_dialog_msg">If you hide the app icon, you can only open it from the WhatsApp settings menu or from the LSPosed/Vector manager.\n\nThe WhatsApp menu shortcut has been automatically enabled.</string>
+    <string name="hide_launcher_icon_dialog_msg">If you hide the app icon, you can only open it from the WhatsApp settings menu or from your Zygisk manager.\n\nThe WhatsApp menu shortcut has been automatically enabled.</string>
     <string name="toastdeleted_sources">Show the toast for</string>
     <string name="toastdeleted_sources_sum">Choose which chats show the deleted message toast</string>
     <string name="private_chats">Private chats</string>

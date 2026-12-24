@@ -45,7 +45,6 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.highcapable.kavaref.KavaRef.Companion.resolve
-import com.highcapable.yukihookapi.extension.kavaref.hook
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.WppCore
@@ -59,7 +58,7 @@ import com.wmods.wppenhacer.xposed.utils.DesignUtils
 import com.wmods.wppenhacer.xposed.utils.HKDF
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
-import com.wmods.wppenhacer.xposed.utils.YukiLog
+import com.wmods.wppenhacer.xposed.utils.WaeLog
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
@@ -298,7 +297,7 @@ class DeletedBackupViewer(
                 openViewer(activity)
             }
         } catch (e: Exception) {
-            YukiLog.log("DeletedBackupViewer: auth failed, falling back to direct access")
+            WaeLog.log("DeletedBackupViewer: auth failed, falling back to direct access")
             OPEN_VIEWER_ON_NEXT_ABOUT.set(true)
             openViewer(activity)
         }

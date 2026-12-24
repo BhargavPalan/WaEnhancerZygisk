@@ -12,7 +12,7 @@ jobs:
         with:
           submodules: recursive
 
-      - name: set up JDK 17
+      - name: set up JDK 21
         uses: actions/setup-java@v5.6.0
         with:
           java-version: '21'
@@ -40,7 +40,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Business Release
-        run: ./gradlew assembleBusinessRelease
+        run: ./gradlew assembleBusinessRelease packageZygiskModule
 
       - name: Upload APK
         uses: actions/upload-artifact@v7
@@ -48,8 +48,8 @@ jobs:
           name: WaEnhancer-Business
           path: app/build/outputs/apk/business/release/WaEnhancer-Business*.apk
 
-      - name: Upload Proguard mapping
+      - name: Upload Zygisk module ZIP
         uses: actions/upload-artifact@v7
         with:
-          name: WaEnhancer-Business-mapping
-          path: app/build/outputs/mapping/businessRelease/mapping.txt
+          name: WaEnhancer-Zygisk
+          path: app/build/outputs/zygisk/WaEnhancer-*-zygisk.zip

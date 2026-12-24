@@ -10,7 +10,7 @@ body:
 
         **Before opening:**
         - "Unofficial WhatsApp", "download the official WhatsApp" or "your number is no longer registered" is not a WaEnhancer bug: install Tricky Store with a valid keybox and make sure the device passes the **Device** integrity in Google Play Integrity.
-        - "Module disabled", "Bridge failed" or settings not being applied: enable WaEnhancer for WhatsApp **and the System Framework** in LSPosed/Vector, reboot, and run **Root Diagnostics** on the WaEnhancer home screen.
+        - "Module disabled", "Bridge failed" or settings not being applied: enable WaEnhancer in your Zygisk manager, reboot, and run **Root Diagnostics** on the WaEnhancer home screen.
   - type: checkboxes
     id: checks
     attributes:
@@ -58,9 +58,9 @@ body:
   - type: input
     id: root
     attributes:
-      label: Root solution and Xposed framework
+      label: Root solution and Zygisk manager
       description: Include the versions.
-      placeholder: e.g. Magisk 30.2 + Zygisk Next 1.3 + Vector 2.0 (API 101)
+      placeholder: e.g. Magisk 30.2 + Zygisk Next 1.3 (API 101)
     validations:
       required: true
   - type: input
@@ -97,7 +97,7 @@ body:
         - **"Error detected" dialog**: tap **Copy to clipboard** and paste here.
         - **WhatsApp crash report** screen shown by WaEnhancer after a crash: copy the whole text.
         - **Root Diagnostics** output from the WaEnhancer home screen.
-        - **LSPosed/Vector logs**: in the manager, open Logs, save the **verbose** log and attach the file here (keep "Verbose Logs for Debugger" enabled in WaEnhancer > General).
+        - **Zygisk manager logs**: save the module/Zygisk log from your root manager or Zygisk provider and attach it here.
         Large logs can be attached as a .txt or .zip file.
       render: shell
     validations:

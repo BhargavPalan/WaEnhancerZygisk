@@ -3,7 +3,7 @@
 # WaEnhancer
 
 <div align="center">
-  <p><strong>WaEnhancer é um módulo Xposed que melhora sua experiência no WhatsApp.</strong></p>
+  <p><strong>WaEnhancer é um módulo Zygisk independente que melhora sua experiência no WhatsApp.</strong></p>
   <p><strong>Aviso:</strong> Este módulo é destinado apenas para fins educacionais. Você pode ter problemas com sua conta do WhatsApp, incluindo risco de banimento! Use por sua conta e risco.</p>
   <p>Observe que este projeto está atualmente em desenvolvimento, então bugs e falhas podem ocorrer. Se encontrar algum problema, reporte em nosso grupo ou crie um <a href="https://github.com/Waenhancer-Dev/WaEnhancer/issues">relatório de problema</a> aqui.</p>
 </div>
@@ -136,13 +136,27 @@
 </details>
 
 ## Instalação
-1. Certifique-se de que seu dispositivo está com root.
-2. Instale um destes frameworks Xposed no seu dispositivo:
-   * [Vector](https://github.com/JingMatrix/Vector/releases) (código aberto)
-   * [LSPosed IT](https://lsposed.org/) (código fechado)
-3. Baixe o WaEnhancer na aba [Actions](https://github.com/Waenhancer-Dev/WaEnhancer/actions).
-4. Instale o APK do WaEnhancer.
-5. Ative o módulo WaEnhancer no gerenciador do Vector ou do LSPosed.
+
+### Zygisk (Magisk, ZygiskNext, ReZygisk, KernelSU, FinaSU FolkZygisk, etc.)
+O WaEnhancer é um **módulo Zygisk independente** e não requer LSPosed, Xposed ou YukiHook. Funciona com qualquer gerenciador compatível com Zygisk:
+
+1. Certifique-se de que seu dispositivo está com root e tem um gerenciador compatível com Zygisk:
+   * [Magisk](https://github.com/topjohnwu/Magisk) com Zygisk ativado
+   * [ZygiskNext](https://github.com/ZygiskNext/ZygiskNext)
+   * [ReZygisk](https://github.com/ReZygisk/ReZygisk)
+   * [KernelSU](https://kernelsu.org/) (modo Zygisk)
+   * [FinaSU](https://github.com/LyraVoid/FinaSU) (motor FolkZygisk embutido)
+2. Escolha e baixe um dos ZIPs Zygisk na aba [Actions](https://github.com/Waenhancer-Dev/WaEnhancer/actions) ou em uma release:
+   * `WaEnhancer-WhatsApp-*-zygisk.zip` — ativa apenas o WhatsApp.
+   * `WaEnhancer-Business-*-zygisk.zip` — ativa apenas o WhatsApp Business.
+   * `WaEnhancer-*-zygisk.zip` — ativa WhatsApp e WhatsApp Business.
+3. Instale o ZIP como módulo no seu gerenciador Zygisk (por exemplo: app do Magisk -> Módulos -> Instalar do armazenamento -> selecione o ZIP).
+4. O instalador instala automaticamente o APK do WaEnhancer correspondente incluído em `apk/`. Não é necessário extrair nem instalar manualmente.
+5. Ative o módulo e reinicie. O WhatsApp será aprimorado na próxima inicialização.
+
+Cada ZIP do módulo contém `module.prop`, a biblioteca nativa Zygisk de cada ABI em `zygisk/`, os arquivos dex do módulo e o APK correspondente em `apk/`.
+### O que é instalado
+Os APKs são estritamente o app de configurações/módulo do WaEnhancer, **não** um aplicativo WhatsApp modificado. Todas as modificações são feitas dinamicamente na memória do WhatsApp no seu dispositivo.
 
 ## Suporte
 Se você encontrar algum problema ou tiver dúvidas sobre o WaEnhancer, por favor [Visite o Telegram](https://t.me/waenhancer).

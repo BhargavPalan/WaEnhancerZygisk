@@ -2,7 +2,7 @@
 
 # WaEnhancer
 <div align="center">
-  <p><strong>WaEnhancer is an Xposed module that enhances your WhatsApp experience.</strong></p>
+  <p><strong>WaEnhancer is a standalone Zygisk module that enhances your WhatsApp experience.</strong></p>
   <p><strong>Warning:</strong> This module is intended for educational purposes only, you may have problems with your WhatsApp account, risk of banning! Use it at your own risk.</p>
   <p>Please note that this project is currently in development, so bugs and crashes may occur. If you encounter any issues report them in our group or create an <a href="https://github.com/Waenhancer-Dev/WaEnhancer/issues">issue</a> here.</p>
 </div>
@@ -14,12 +14,12 @@
 To avoid any misunderstanding regarding the nature, goals, and scope of this project, we explicitly state that:
 
 *   **Zero Proprietary Code:** This repository **DOES NOT** contain, host, or distribute any source code belonging to WhatsApp Inc., Meta Platforms, Inc., or any of their affiliates.
-*   **No APK Distribution:** We **DO NOT** distribute, host, or provide links to modified WhatsApp binary files (APKs). The APKs generated in the GitHub Actions tab are strictly the Xposed module itself, not a messaging application.
+*   **No APK Distribution:** We **DO NOT** distribute, host, or provide links to modified WhatsApp binary files (APKs). The APKs generated in the GitHub Actions tab are strictly the WaEnhancer module itself, not a messaging application.
 *   **No Piracy or Bypasses:** WaEnhancer **DOES NOT** bypass premium accounts or subscriptions, does not unlock paid features illegally, and does not facilitate any form of piracy.
 *   **Security and Integrity:** This project **DOES NOT** provide tools to break, bypass, or weaken the encryption, security, or server infrastructure of WhatsApp.
 *   **User Responsibility:** This is an educational research project. The use of this tool is entirely at the end user's own risk. We are not responsible for any account bans or violations of third-party Terms of Service that the user may commit when using modifications on their own device.
 
-All modifications are made dynamically in the memory of the user's own device through the Xposed framework, without tampering with the original application package.
+All modifications are made dynamically in the memory of the user's own device through Zygisk, without tampering with the original application package.
 
 ---
 
@@ -155,13 +155,28 @@ All modifications are made dynamically in the memory of the user's own device th
 </details>
 
 ## Installation
-1. Ensure that your device is rooted.
-2. Install one of these Xposed frameworks on your device:
-   * [Vector](https://github.com/JingMatrix/Vector/releases) (open source)
-   * [LSPosed IT](https://lsposed.org/) (closed source)
-3. Download the WaEnhancer from the [Actions](https://github.com/Waenhancer-Dev/WaEnhancer/actions) section.
-4. Install the WaEnhancer APK.
-5. Enable the WaEnhancer module in the Vector or LSPosed manager.
+
+### Zygisk (Magisk, ZygiskNext, ReZygisk, KernelSU, FinaSU FolkZygisk, etc.)
+WaEnhancer is a **standalone Zygisk module** and does not require LSPosed, Xposed, or YukiHook. It works with any Zygisk-compatible manager:
+
+1. Ensure that your device is rooted and has a Zygisk-compatible manager installed:
+   * [Magisk](https://github.com/topjohnwu/Magisk) with Zygisk enabled
+   * [ZygiskNext](https://github.com/ZygiskNext/ZygiskNext)
+   * [ReZygisk](https://github.com/ReZygisk/ReZygisk)
+   * [KernelSU](https://kernelsu.org/) (Zygisk mode)
+   * [FinaSU](https://github.com/LyraVoid/FinaSU) (built-in FolkZygisk engine)
+2. Choose and download one of the Zygisk ZIPs from the [Actions](https://github.com/Waenhancer-Dev/WaEnhancer/actions) section or a release:
+   * `WaEnhancer-WhatsApp-*-zygisk.zip` — hooks WhatsApp only.
+   * `WaEnhancer-Business-*-zygisk.zip` — hooks WhatsApp Business only.
+   * `WaEnhancer-*-zygisk.zip` — hooks both WhatsApp and WhatsApp Business.
+3. Flash the ZIP in your Zygisk manager as a module (for example: Magisk app -> Modules -> Install from storage -> select the ZIP).
+4. The installer automatically installs the matching WaEnhancer app APK that is bundled under `apk/`. There is no need to extract or install it manually.
+5. Reboot after enabling the module. WhatsApp will be enhanced on next launch.
+
+Each module ZIP contains `module.prop`, the Zygisk native library for each ABI under `zygisk/`, the module dex files, and the matching APK under `apk/`.
+
+### What gets installed
+The APKs are strictly the WaEnhancer settings/module app, **not** a modified WhatsApp application. All modifications are made dynamically in the memory of WhatsApp on your device.
 
 ## Support
 If you encounter any issues or have questions about WaEnhancer, please [Visit Telegram](https://t.me/waenhancer).

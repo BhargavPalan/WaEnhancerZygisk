@@ -24,6 +24,11 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
         val releaseUrl: String,
     )
 
+    data class UpdateCheckResult(
+        val info: UpdateInfo?,
+        val failed: Boolean,
+    )
+
     companion object {
         const val REPOSITORY = "BhargavPalan/WaEnhancerZygisk"
         const val RELEASE_PAGE_URL = "https://github.com/$REPOSITORY/releases"
@@ -45,7 +50,7 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
             return parts.getOrNull(1)?.trim()?.takeIf { it.isNotEmpty() } ?: tagName.trim()
         }
 
-        fun fetchLatestReleaseInfo(): UpdateInfo? {
+        fun fetchLatestReleaseInfo(): UpdateCheckResult {
             val releaseRequest = Request.Builder()
                 .url(LATEST_RELEASE_API)
                 .header("Accept", "application/vnd.github+json")
@@ -55,17 +60,20 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
                     val release = JSONObject(response.body.string())
                     val tagName = release.optString("tag_name", "").trim()
                     if (tagName.isNotEmpty()) {
-                        return UpdateInfo(
-                            tagName = tagName,
-                            hash = hashFromTag(tagName),
-                            changelog = release.optString("body", "No changelog available.").trim(),
-                            publishedAt = release.optString("published_at", ""),
-                            releaseUrl = release.optString("html_url", "").trim()
-                                .takeIf { it.isNotEmpty() } ?: RELEASE_PAGE_URL,
+                        return UpdateCheckResult(
+                            info = UpdateInfo(
+                                tagName = tagName,
+                                hash = hashFromTag(tagName),
+                                changelog = release.optString("body", "No changelog available.").trim(),
+                                publishedAt = release.optString("published_at", ""),
+                                releaseUrl = release.optString("html_url", "").trim()
+                                    .takeIf { it.isNotEmpty() } ?: RELEASE_PAGE_URL,
+                            ),
+                            failed = false,
                         )
                     }
                 } else if (response.code != 404) {
-                    return null
+                    return UpdateCheckResult(null, failed = true)
                 }
             }
 
@@ -75,20 +83,24 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
                 .header("Accept", "application/vnd.github+json")
                 .build()
             httpClient.newCall(tagsRequest).execute().use { response ->
-                if (!response.isSuccessful) return null
+                if (!response.isSuccessful) return UpdateCheckResult(null, failed = true)
                 val tags = JSONArray(response.body.string())
                 val names = ArrayList<String>(tags.length())
                 for (i in 0 until tags.length()) {
                     val name = tags.optJSONObject(i)?.optString("name", "")?.trim().orEmpty()
                     if (name.isNotEmpty()) names.add(name)
                 }
-                val tagName = selectLatestTag(names) ?: return null
-                return UpdateInfo(
-                    tagName = tagName,
-                    hash = hashFromTag(tagName),
-                    changelog = "",
-                    publishedAt = "",
-                    releaseUrl = RELEASE_PAGE_URL,
+                val tagName = selectLatestTag(names)
+                    ?: return UpdateCheckResult(null, failed = false)
+                return UpdateCheckResult(
+                    info = UpdateInfo(
+                        tagName = tagName,
+                        hash = hashFromTag(tagName),
+                        changelog = "",
+                        publishedAt = "",
+                        releaseUrl = RELEASE_PAGE_URL,
+                    ),
+                    failed = false,
                 )
             }
         }
@@ -142,7 +154,7 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
 
     override fun run() {
         try {
-            val info = fetchLatestReleaseInfo() ?: return
+            val info = fetchLatestReleaseInfo().info ?: return
             if (info.hash.isBlank()) return
 
             val isIgnored = WppCore.getPrivString("ignored_version", "") == info.hash

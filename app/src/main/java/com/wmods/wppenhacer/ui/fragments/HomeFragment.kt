@@ -519,9 +519,14 @@ class HomeFragment : BaseFragment() {
 
         lifecycleScope.launch(Dispatchers.IO) {
             try {
-                val info = UpdateChecker.fetchLatestReleaseInfo()
-                if (info == null) {
+                val result = UpdateChecker.fetchLatestReleaseInfo()
+                if (result.failed) {
                     updateCardState(success = false, isUpToDate = false, newVersion = null)
+                    return@launch
+                }
+                val info = result.info
+                if (info == null) {
+                    updateCardState(success = true, isUpToDate = true, newVersion = null)
                     return@launch
                 }
                 val isNewVersion = UpdateChecker.isNewerVersion(info.tagName)

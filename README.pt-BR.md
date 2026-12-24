@@ -189,11 +189,14 @@ Este projeto está licenciado sob a **GNU General Public License v3.0 (GPL-3.0)*
 **Aviso importante para forks e obras derivadas:**
 Esta é uma licença copyleft forte. Qualquer obra derivada, fork ou software compilado junto com este código (incluindo via submódulos Git) **deve** também ser open-source e distribuído sob os mesmos termos da GPL-3.0. Tentar usar este código para criar modificações proprietárias, de código fechado ou comercializadas sem liberar o código-fonte completo viola diretamente os direitos autorais e os termos da GPL-3.0.
 
-## Agradecimentos
+## Créditos
 
-* Spoofer de Bootloader (Agradecimentos a [chiteroman](https://github.com/chiteroman))
-* Patch Core do Framework LSPosed (agradecimentos à equipe [LSPosed](https://github.com/LSPosed))
-* Cliente e Servidor Bridge (Agradecimentos a [rhunk](https://github.com/rhunk/))
+O WaEnhancer Zygisk é baseado no projeto original [WaEnhancer](https://github.com/Waenhancer-Dev/WaEnhancer), criado por [Dev4Mod](https://github.com/Dev4Mod) e seus contribuidores, adaptado como um módulo Zygisk independente.
+
+Projetos adicionais usados pelo WaEnhancer:
+* Spoofer de Bootloader - [chiteroman](https://github.com/chiteroman)
+* Patch Core do Framework LSPosed - [LSPosed](https://github.com/LSPosed)
+* Cliente e Servidor Bridge - [rhunk](https://github.com/rhunk/)
 
 ---
 

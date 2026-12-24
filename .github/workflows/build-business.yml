@@ -35,10 +35,10 @@ jobs:
           set -euo pipefail
           if [ -n "${KEY_STORE:-}" ]; then
             {
-              echo "androidStorePassword='${KEY_STORE_PASSWORD}'"
-              echo "androidKeyAlias='${KEY_ALIAS}'"
-              echo "androidKeyPassword='${KEY_PASSWORD}'"
-              echo "androidStoreFile='key.jks'"
+              echo "androidStorePassword=${KEY_STORE_PASSWORD}"
+              echo "androidKeyAlias=${KEY_ALIAS}"
+              echo "androidKeyPassword=${KEY_PASSWORD}"
+              echo "androidStoreFile=key.jks"
             } >> gradle.properties
             echo "$KEY_STORE" | base64 --decode > key.jks
           fi

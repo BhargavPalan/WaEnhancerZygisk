@@ -213,7 +213,7 @@ cd WaEnhancerZygisk
 ./gradlew :app:packageZygiskModule :app:testWhatsappDebugUnitTest
 ```
 
-Set `ANDROID_HOME` or create `local.properties` with `sdk.dir=/path/to/android-sdk` if Gradle cannot find the SDK. Release builds use the debug signing key unless the `androidStoreFile`, `androidStorePassword`, `androidKeyAlias` and `androidKeyPassword` properties are configured.
+Set `ANDROID_HOME` or create `local.properties` with `sdk.dir=/path/to/android-sdk` if Gradle cannot find the SDK. Release builds require signing: set `androidStoreFile`, `androidStorePassword`, `androidKeyAlias` and `androidKeyPassword` in `gradle.properties` or as `ORG_GRADLE_PROJECT_*` environment variables. Release builds fail when signing is missing and never fall back to the debug key. The release workflows also require the `KEY_STORE`, `KEY_STORE_PASSWORD`, `ALIAS` and `KEY_PASSWORD` repository secrets.
 
 Build outputs:
 * `app/build/outputs/zygisk/` - the three flashable Zygisk ZIP variants.

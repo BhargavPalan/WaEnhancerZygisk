@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.net.Uri
 import android.provider.Settings
 import com.wmods.wppenhacer.BuildConfig
+import com.wmods.wppenhacer.provider.HookPrefsAllowlist
 import com.wmods.wppenhacer.provider.PrefsProvider
 import com.wmods.wppenhacer.xposed.utils.WaeLog
 import androidx.core.net.toUri
@@ -36,6 +37,16 @@ class RemotePrefs(
             if (gen == generation) snapshot = loaded
         }
         return loaded
+    }
+
+    fun getSecret(key: String): String {
+        if (key !in HookPrefsAllowlist.SECRET_KEYS) return ""
+        val result = runCatching {
+            resolver.call(Settings.System.CONTENT_URI, "WaEnhancer", "getSecret:$key", null)
+        }.getOrNull() ?: runCatching {
+            resolver.call(URI, PrefsProvider.METHOD_GET_SECRET, key, null)
+        }.getOrNull()
+        return result?.getString(PrefsProvider.KEY_VALUE).orEmpty()
     }
 
     private fun loadProvider(): Map<String, Any?>? = try {

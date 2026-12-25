@@ -63,15 +63,21 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          if [ -n "${KEY_STORE:-}" ]; then
-            {
-              echo "androidStorePassword=${KEY_STORE_PASSWORD}"
-              echo "androidKeyAlias=${KEY_ALIAS}"
-              echo "androidKeyPassword=${KEY_PASSWORD}"
-              echo "androidStoreFile=key.jks"
-            } >> gradle.properties
-            echo "$KEY_STORE" | base64 --decode > key.jks
+          if [ -z "${KEY_STORE:-}" ] || [ -z "${KEY_STORE_PASSWORD:-}" ] || [ -z "${KEY_ALIAS:-}" ] || [ -z "${KEY_PASSWORD:-}" ]; then
+            echo "::error::Release signing secrets are not configured (KEY_STORE, KEY_STORE_PASSWORD, ALIAS, KEY_PASSWORD)." >&2
+            exit 1
           fi
+          echo "$KEY_STORE" | base64 --decode > key.jks
+          if [ ! -s key.jks ]; then
+            echo "::error::Decoded key.jks is empty; check the KEY_STORE secret." >&2
+            exit 1
+          fi
+          {
+            echo "androidStorePassword=${KEY_STORE_PASSWORD}"
+            echo "androidKeyAlias=${KEY_ALIAS}"
+            echo "androidKeyPassword=${KEY_PASSWORD}"
+            echo "androidStoreFile=key.jks"
+          } >> gradle.properties
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew

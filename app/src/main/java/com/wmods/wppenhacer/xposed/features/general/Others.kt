@@ -42,6 +42,7 @@ import java.util.Collections
 import java.util.Properties
 import java.util.WeakHashMap
 import java.util.concurrent.CompletableFuture
+import java.util.concurrent.TimeUnit
 import kotlin.math.max
 
 class Others(loader: ClassLoader, preferences: SharedPreferences) : Feature(loader, preferences) {
@@ -484,19 +485,24 @@ class Others(loader: ClassLoader, preferences: SharedPreferences) : Feature(load
             .append("\n")
 
         val ip = ReflectionUtils.getObjectField(wamCall, "callPeerIpStr") as String?
-        if (ip != null) {
-            val client = OkHttpClient.Builder().build()
-            val url = "http://ip-api.com/json/$ip"
-            val request = Request.Builder().url(url).build()
-            val content = client.newCall(request).execute().body.string()
-            val json = JSONObject(content)
-            val country = json.getString("country")
-            val city = json.getString("city")
-            sb.append(String.format(Utils.application.getString(R.string.country_s), country))
-                .append("\n")
-                .append(String.format(Utils.application.getString(R.string.city_s), city))
-                .append("\n")
-                .append(String.format(Utils.application.getString(R.string.ip_s), ip)).append("\n")
+        if (!ip.isNullOrBlank()) {
+            if (xprefs.getBoolean("call_info_ip_lookup", false)) {
+                val location = lookupIpLocation(ip)
+                if (location != null) {
+                    val (country, city) = location
+                    if (country.isNotEmpty()) {
+                        sb.append(
+                            String.format(Utils.application.getString(R.string.country_s), country)
+                        ).append("\n")
+                    }
+                    if (city.isNotEmpty()) {
+                        sb.append(
+                            String.format(Utils.application.getString(R.string.city_s), city)
+                        ).append("\n")
+                    }
+                }
+            }
+            sb.append(String.format(Utils.application.getString(R.string.ip_s), ip)).append("\n")
         }
         val platform = ReflectionUtils.getObjectField(wamCall, "callPeerPlatform") as String?
         if (platform != null)
@@ -515,6 +521,35 @@ class Others(loader: ClassLoader, preferences: SharedPreferences) : Feature(load
             Utils.application.getString(R.string.call_information),
             sb.toString()
         )
+    }
+
+    private fun lookupIpLocation(ip: String): Pair<String, String>? {
+        val address = ip.trim()
+        if (address.length > 45 || !IP_ADDRESS_PATTERN.matches(address)) return null
+        return try {
+            val client = OkHttpClient.Builder()
+                .connectTimeout(5, TimeUnit.SECONDS)
+                .readTimeout(5, TimeUnit.SECONDS)
+                .callTimeout(8, TimeUnit.SECONDS)
+                .build()
+            val request = Request.Builder()
+                .url("https://ipwho.is/$address")
+                .header("Accept", "application/json")
+                .build()
+            client.newCall(request).execute().use { response ->
+                if (!response.isSuccessful) return null
+                val content = response.body.string()
+                val json = JSONObject(content)
+                if (!json.optBoolean("success", false)) return null
+                Pair(
+                    json.optString("country", ""),
+                    json.optString("city", "")
+                )
+            }
+        } catch (e: Exception) {
+            logDebug(e)
+            null
+        }
     }
 
     private fun alwaysOnline() {
@@ -819,5 +854,9 @@ class Others(loader: ClassLoader, preferences: SharedPreferences) : Feature(load
 
     override fun getPluginName(): String {
         return "Others"
+    }
+
+    private companion object {
+        private val IP_ADDRESS_PATTERN = Regex("^[0-9a-fA-F:.]+$")
     }
 }

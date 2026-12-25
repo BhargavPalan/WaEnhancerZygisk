@@ -12,26 +12,42 @@ class PrefsProvider : ContentProvider() {
     override fun onCreate(): Boolean = true
 
     override fun call(method: String, arg: String?, extras: Bundle?): Bundle? {
-        if (method != METHOD_GET_ALL) return null
         val context = context ?: return null
         if (!ProviderCallerGuard.isAllowed(context)) return null
         val prefs = PreferenceManager.getDefaultSharedPreferences(context)
 
-        val values = Bundle()
-        val sets = Bundle()
-        for ((key, value) in prefs.all) {
-            when (value) {
-                is Boolean -> values.putBoolean(key, value)
-                is Int -> values.putInt(key, value)
-                is Long -> values.putLong(key, value)
-                is Float -> values.putFloat(key, value)
-                is String -> values.putString(key, value)
-                is Set<*> -> sets.putStringArrayList(key, ArrayList(value.filterIsInstance<String>()))
+        return when (method) {
+            METHOD_GET_ALL -> {
+                val values = Bundle()
+                val sets = Bundle()
+                for ((key, value) in prefs.all) {
+                    if (key !in HookPrefsAllowlist.PUBLIC_KEYS) continue
+                    when (value) {
+                        is Boolean -> values.putBoolean(key, value)
+                        is Int -> values.putInt(key, value)
+                        is Long -> values.putLong(key, value)
+                        is Float -> values.putFloat(key, value)
+                        is String -> values.putString(key, value)
+                        is Set<*> -> sets.putStringArrayList(
+                            key,
+                            ArrayList(value.filterIsInstance<String>())
+                        )
+                    }
+                }
+                Bundle().apply {
+                    putBundle(KEY_VALUES, values)
+                    putBundle(KEY_SETS, sets)
+                }
             }
-        }
-        return Bundle().apply {
-            putBundle(KEY_VALUES, values)
-            putBundle(KEY_SETS, sets)
+
+            METHOD_GET_SECRET -> {
+                val key = arg ?: return null
+                if (key !in HookPrefsAllowlist.SECRET_KEYS) return null
+                val value = prefs.getString(key, null) ?: return null
+                Bundle().apply { putString(KEY_VALUE, value) }
+            }
+
+            else -> null
         }
     }
 
@@ -58,7 +74,9 @@ class PrefsProvider : ContentProvider() {
 
     companion object {
         const val METHOD_GET_ALL = "getAll"
+        const val METHOD_GET_SECRET = "getSecret"
         const val KEY_VALUES = "values"
         const val KEY_SETS = "sets"
+        const val KEY_VALUE = "value"
     }
 }

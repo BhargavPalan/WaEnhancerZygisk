@@ -6,6 +6,7 @@ import android.widget.Toast
 import com.wmods.wppenhacer.hook.HookParam
 import com.wmods.wppenhacer.R
 import com.wmods.wppenhacer.xposed.core.Feature
+import com.wmods.wppenhacer.xposed.core.RemotePrefs
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
@@ -112,10 +113,8 @@ class AudioTranscript(
     }
 
     private fun getApiKey(provider: String): String {
-        return when (provider) {
-            PROVIDER_GROQ -> xprefs.getString(PREF_GROQ_API_KEY, "").orEmpty()
-            else -> xprefs.getString(PREF_ASSEMBLY_AI_KEY, "").orEmpty()
-        }
+        val key = if (provider == PROVIDER_GROQ) PREF_GROQ_API_KEY else PREF_ASSEMBLY_AI_KEY
+        return (xprefs as? RemotePrefs)?.getSecret(key).orEmpty()
     }
 
     @Throws(Exception::class)
@@ -183,7 +182,7 @@ class AudioTranscript(
 
     @Throws(Exception::class)
     private fun transcriptionAssemblyAI(fileOpus: File): JSONObject {
-        val apiKey = xprefs.getString(PREF_ASSEMBLY_AI_KEY, "").orEmpty()
+        val apiKey = getApiKey(PROVIDER_ASSEMBLY_AI)
 
         if (TextUtils.isEmpty(apiKey)) {
             throw Exception("API key not provided")
@@ -289,7 +288,7 @@ class AudioTranscript(
 
     @Throws(Exception::class)
     private fun transcriptionGroqAI(fileAudio: File): JSONObject {
-        val apiKey = xprefs.getString(PREF_GROQ_API_KEY, "").orEmpty()
+        val apiKey = getApiKey(PROVIDER_GROQ)
 
         if (TextUtils.isEmpty(apiKey)) {
             throw Exception("Groq API key not provided")

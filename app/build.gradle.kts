@@ -60,7 +60,17 @@ android {
 
         signingConfigs.create("config") {
             val androidStoreFile = project.findProperty("androidStoreFile") as String?
-            if (!androidStoreFile.isNullOrEmpty()) {
+            if (!androidStoreFile.isNullOrBlank()) {
+                val missing = listOf(
+                    "androidStorePassword",
+                    "androidKeyAlias",
+                    "androidKeyPassword"
+                ).filter { (project.findProperty(it) as String?).isNullOrBlank() }
+                if (missing.isNotEmpty()) {
+                    throw GradleException(
+                        "Incomplete release signing configuration: missing ${missing.joinToString(", ")}"
+                    )
+                }
                 storeFile = rootProject.file(androidStoreFile)
                 storePassword = project.property("androidStorePassword") as String
                 keyAlias = project.property("androidKeyAlias") as String
@@ -123,8 +133,9 @@ android {
             // reflection/hook runtimes are kept explicitly in proguard-rules.pro.
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig =
-                if (signingConfigs["config"].storeFile != null) signingConfigs["config"] else signingConfigs["debug"]
+            // Never fall back to the debug key for release builds. Missing signing
+            // configuration fails the build in the task-graph check below.
+            signingConfig = signingConfigs["config"]
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -277,6 +288,25 @@ tasks.register("zygisk") {
 
 afterEvaluate {
     tasks.matching { it.name == "assembleRelease" }.configureEach { dependsOn("packageZygiskModule") }
+}
+
+gradle.taskGraph.whenReady {
+    val releaseTask = allTasks.firstOrNull { task ->
+        task.project == project && (
+            task.name.endsWith("Release") ||
+                task.name == "packageZygiskModule" ||
+                task.name == "zygisk"
+            )
+    } ?: return@whenReady
+    val storeFile = android.signingConfigs.findByName("config")?.storeFile
+    if (storeFile == null || !storeFile.isFile) {
+        throw GradleException(
+            "Release signing is not configured (required for ${releaseTask.path}). " +
+                "Set androidStoreFile, androidStorePassword, androidKeyAlias and " +
+                "androidKeyPassword in gradle.properties or as ORG_GRADLE_PROJECT_* " +
+                "environment variables."
+        )
+    }
 }
 
 androidComponents {

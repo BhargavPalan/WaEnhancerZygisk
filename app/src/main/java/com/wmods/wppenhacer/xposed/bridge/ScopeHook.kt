@@ -13,6 +13,7 @@ import com.wmods.wppenhacer.hook.BaseHooker
 import com.wmods.wppenhacer.xposed.utils.WaeLog
 import com.wmods.wppenhacer.BuildConfig
 import com.wmods.wppenhacer.provider.PrefsProvider
+import com.wmods.wppenhacer.provider.ProviderCallerGuard
 import com.wmods.wppenhacer.xposed.core.FeatureLoader
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
@@ -76,13 +77,26 @@ object ScopeHook : BaseHooker() {
                             val method = args[0] as? String ?: return@before
                             val arg = args[1] as? String ?: return@before
                             if (method != "WaEnhancer") return@before
-                            val (authority, providerMethod) = when (arg) {
-                                "getHookBinder" -> "hookprovider" to "getHookBinder"
-                                "getPrefs" -> "preferences" to PrefsProvider.METHOD_GET_ALL
+                            val (authority, providerMethod) = when {
+                                arg == "getHookBinder" ->
+                                    "hookprovider" to "getHookBinder"
+                                arg == "getPrefs" ->
+                                    "preferences" to PrefsProvider.METHOD_GET_ALL
+                                arg.startsWith("getSecret:") ->
+                                    "preferences" to PrefsProvider.METHOD_GET_SECRET
                                 else -> return@before
+                            }
+                            val providerArg = if (providerMethod == PrefsProvider.METHOD_GET_SECRET) {
+                                arg.removePrefix("getSecret:")
+                            } else {
+                                null
                             }
 
                             val ctx = instance<ContentProvider>().context ?: return@before
+                            if (!ProviderCallerGuard.isAllowed(ctx)) {
+                                WaeLog.debug(msg = "Wa Enhancer: blocked unauthorized settings bridge call")
+                                return@before
+                            }
                             WaeLog.debug(msg = "Wa Enhancer: Trying to allow blocking")
                             runCatching {
                                 Binder::class.java.getMethod("allowBlockingForCurrentThread")
@@ -91,7 +105,7 @@ object ScopeHook : BaseHooker() {
                             result = Utils.binderLocalScope<Bundle?> {
                                 val uri =
                                     "content://${BuildConfig.APPLICATION_ID}.$authority".toUri()
-                                ctx.contentResolver.call(uri, providerMethod, null, null)
+                                ctx.contentResolver.call(uri, providerMethod, providerArg, null)
                             }
                             runCatching {
                                 Binder::class.java.getMethod("defaultBlockingForCurrentThread")

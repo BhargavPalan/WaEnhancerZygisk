@@ -196,7 +196,7 @@ cd WaEnhancerZygisk
 ./gradlew :app:packageZygiskModule :app:testWhatsappDebugUnitTest
 ```
 
-Defina `ANDROID_HOME` ou crie `local.properties` com `sdk.dir=/caminho/para/android-sdk` se o Gradle não encontrar o SDK. Builds de release usam a chave de depuração a menos que as propriedades `androidStoreFile`, `androidStorePassword`, `androidKeyAlias` e `androidKeyPassword` estejam configuradas.
+Defina `ANDROID_HOME` ou crie `local.properties` com `sdk.dir=/caminho/para/android-sdk` se o Gradle não encontrar o SDK. Builds de release exigem assinatura: defina `androidStoreFile`, `androidStorePassword`, `androidKeyAlias` e `androidKeyPassword` em `gradle.properties` ou como variáveis de ambiente `ORG_GRADLE_PROJECT_*`. Builds de release falham quando a assinatura não está configurada e nunca usam a chave de depuração como fallback. Os workflows de release também exigem os secrets `KEY_STORE`, `KEY_STORE_PASSWORD`, `ALIAS` e `KEY_PASSWORD`.
 
 Arquivos gerados:
 * `app/build/outputs/zygisk/` - as três variantes de ZIP Zygisk para instalação.

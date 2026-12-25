@@ -10,6 +10,7 @@ import com.wmods.wppenhacer.xposed.bridge.service.HookBinder
 
 class HookProvider : ContentProvider() {
     override fun onCreate(): Boolean {
+        context?.applicationContext?.let { HookBinder.attach(it) }
         return true
     }
 

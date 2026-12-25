@@ -455,6 +455,8 @@
     <string name="platform_s">Platform: %s</string>
     <string name="wpp_version_s">WhatsApp Version: %s</string>
     <string name="call_information">Call Information</string>
+    <string name="call_info_ip_lookup">Look up IP location</string>
+    <string name="call_info_ip_lookup_sum">Send the call peer IP to ipwho.is over HTTPS to show country and city</string>
     <string name="update_check">Automatically Check for Update</string>
     <string name="update_available">Update Available</string>
     <string name="update_available_summary">New version %s is available!</string>

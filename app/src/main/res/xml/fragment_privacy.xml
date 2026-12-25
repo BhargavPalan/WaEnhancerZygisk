@@ -138,6 +138,13 @@
             app:summary="@string/additional_call_information_sum"
             app:title="@string/additional_call_information" />
 
+        <rikka.material.preference.MaterialSwitchPreference
+            android:defaultValue="false"
+            app:dependency="call_info"
+            app:key="call_info_ip_lookup"
+            app:summary="@string/call_info_ip_lookup_sum"
+            app:title="@string/call_info_ip_lookup" />
+
         <ListPreference
             app:entries="@array/call_blocker_buttons"
             app:entryValues="@array/call_blocker_values"
